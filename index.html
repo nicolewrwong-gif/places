@@ -559,7 +559,7 @@ details.days[open] summary::after{transform:rotate(90deg)}
 .ltaddr{margin:0}.ltmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:3px 0 0}
 .pt img,.lpt img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}.pt,.lpt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.lpt{cursor:grab}
 .pgrid[hidden]{display:none}
-#form>#loBanner{order:-100!important}.lobanner .lotabs{margin:0 0 6px}.lobanner .ltab{color:var(--muted)}.lobanner .ltab.on{color:var(--accent)}.lodot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:2px}.lodiff{display:inline-flex;align-items:center;gap:8px;margin-left:8px;flex-wrap:wrap}.lotag{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}.lodiff .loreset{font-size:12px;text-decoration:underline;padding:0}.lobanner{background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:9px 12px;margin:0 0 12px}.lobanner[hidden]{display:none}.lobrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lobt{font-size:13.5px;font-weight:600}.lobanner .linkbtn{font-size:13px;text-decoration:underline;align-self:auto}.lobsub{font-size:12px;margin:4px 0 0;color:var(--fg);opacity:.75}
+#form>#loBanner{order:-100!important}.lobanner .lotabs{margin:0 0 6px}.lobanner .ltab{color:var(--muted)}.lobanner .ltab.on{color:var(--accent)}.lodot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:2px}.lodiff{display:inline-flex;align-items:center;gap:8px;margin-left:8px;flex-wrap:wrap}.lotag{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}.lodiff .loreset{font-size:12px;text-decoration:underline;padding:0}.dlopts{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:2px 14px}.dlopts li{overflow-wrap:anywhere}.dwnote{font-size:12px;color:var(--muted);padding:0 2px}#form .dshared textarea.dtxt:not(:focus){color:var(--muted)}.lodiff.losm{font-size:11.5px;color:var(--muted);font-weight:500}#form .losame input:not(:focus),#form .losame textarea:not(:focus),#form textarea.losame:not(:focus),#form .losame .dcard,#form .losame .mrow,#form .losame .chip{color:var(--muted)}#form .losame input:not(:focus)::placeholder{color:var(--muted)}.lobanner{background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:9px 12px;margin:0 0 12px}.lobanner[hidden]{display:none}.lobrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lobt{font-size:13.5px;font-weight:600}.lobanner .linkbtn{font-size:13px;text-decoration:underline;align-self:auto}.lobsub{font-size:12px;margin:4px 0 0;color:var(--fg);opacity:.75}
 .loask{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 #dealsTxt.boxgone{display:none}
 .topdeal .tdh{display:block;font-weight:700}.topdeal .tdl{display:block;font-weight:500}.topdeal.multi{border-radius:10px;padding:5px 10px}
@@ -2370,6 +2370,8 @@ function locHcEd(l,wrap){var hc=l.hc||(l.hc=[]),chg=function(){touched();paintVi
   function focusLast(){var b=$('locsEd'),cs=b&&b.querySelectorAll('.lhcard');var last=null;if(cs)for(var j=0;j<cs.length;j++)if(cs[j].dataset.lo===String(l._k))last=cs[j];if(last)last.querySelector('input').focus()}
   wrap.appendChild(row)}
 function paintLocsEd(){var box=$('locsEd');if(!box||!E)return;if(box.contains(document.activeElement))return;clearLocsEd(box);var d=E.data,ls=d.locs||(d.locs=[]);
+  if(E.lo&&ls[E.lo.i]){var l0=ls[E.lo.i],c0=el('div','loccard'),h0=el('div','lochd'),n0=el('input');n0.type='text';n0.maxLength=40;n0.placeholder='Location name';n0.setAttribute('aria-label','Location name');n0.value=l0.n||'';n0.className='locin';n0.addEventListener('input',function(){l0.n=n0.value;touched();paintView();paintLoBanner()});h0.appendChild(n0);c0.appendChild(h0);
+    c0.appendChild(el('div','lphead',(l0.n||suburbOf(l0.loc)||'This location')+' photos'));c0.appendChild(locPhotoRow(l0.ph||(l0.ph=[]),'Photos for '+(l0.n||suburbOf(l0.loc)||'this location')));box.appendChild(c0);return}
   if(ls.length){var mn=el('input');mn.type='text';mn.maxLength=40;mn.placeholder='Name for this location';mn.setAttribute('aria-label','Name for the main location');mn.value=d.locName||'';mn.className='locin';mn.addEventListener('input',function(){d.locName=mn.value;touched();paintView()});box.appendChild(mn);
     var mainNm=d.locName||suburbOf(d.loc)||'Main location';
     if(!E.lo){var pm=$('hoursMain'),he=$('hoursEd');if(pm&&he){box.appendChild(el('div','lphead',mainNm+' hours'));pm.placeholder='When is it open?';box.appendChild(pm);box.appendChild(he);var sh=$('sec-hours');if(sh)sh.classList.add('hmoved')}}
@@ -2419,7 +2421,9 @@ function chargeLines(t){return String(t||'').split(/\n+/).map(function(l){return
 function cardOk(c){return !!(c&&((c.n&&c.n.trim())||(c.i&&c.i.trim())))}
 function hasDayWord(t){return HDAYW.test(t)||/\b(?:daily|every ?day|weekends?|weekdays?)\b/i.test(t)}
 function dealCardLine(c){var w=(c.w||'').trim(),body=[(c.n||'').trim(),(c.i||'').trim()].filter(Boolean).join(', ');if(!hasDayWord(w)){if(!w&&hasDayWord(body))return body;w=('Every day '+w).trim()}return w+': '+body}
-function dealsRecalc(){if(!E)return;var lines=String(rawOf('deals')||'').split('\n').filter(function(l){return l.trim()&&!isAddon(l)});(E.data.dealc||[]).filter(cardOk).forEach(function(c){lines.push(dealCardLine(c))});E.data.deals=parseDaysText(lines.join('\n'),false)}
+function dealsRecalc(){if(!E)return;var lines=String(rawOf('deals')||'').split('\n').filter(function(l){return l.trim()&&!isAddon(l)});(E.data.dealc||[]).filter(cardOk).forEach(function(c){lines.push(dealCardLine(c))});E.data.deals=parseDaysText(lines.join('\n'),false);loShareList('dealc','deals')}
+// on a location's tab the deals/events list is the shared one, so the place's own copy is updated too
+function loShareList(k,dk){if(!E||!E.lo)return;var p=S.places.get(E.id);if(p&&E.data[k]===p[k])p[dk]=JSON.parse(JSON.stringify(E.data[dk]))}
 // a deals line ("Tue: $15.00 pasta") as a card: When = the days part, What it is = the rest, exactly as written
 var DEAL_WHEN=/((?:every\s*day|daily|weekends?|weekdays?|(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?(?:\s*(?:-|–|to|&|and|,)\s*(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?)*)(?:\s+(?:from\s+)?\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm)?(?:\s*(?:-|–|to|until|till)\s*\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm))?)?)/i;
 function dealLineCard(l){l=l.trim();var m=l.match(/^\s*((?:every\s*day|daily|weekends?|weekdays?|(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?)[^:]{0,40}?)\s*:\s*(.+)$/i);if(m&&hasDayWord(m[1]))return {n:'',w:m[1].trim(),i:m[2].trim(),x:'',xc:''};
@@ -2454,7 +2458,7 @@ function dealBlockCards(text){var ls=String(text||'').split('\n').map(function(l
 function absorbOldDeals(){if(!E)return false;var rd=rawOf('deals');if(rd&&rd.trim())return absorbDealsBox(rd);
   if(!(E.data.dealc||[]).length&&DAYS.some(function(x){return ((E.data.deals||{})[x]||'').trim()}))return absorbDealsBox(fmtDays(E.data.deals));return false}
 function evcEvents(cs){return (cs||[]).filter(function(c){return c&&c.n&&c.n.trim()}).map(function(c){var p=parseEvents(((c.w||'')+' '+((c.i||'').match(/\$\s?\d[\d,]*(?:\.\d\d)?(?:\s*(?:pp|per (?:person|head|child|kid|adult)|each))?|\bfree(?:\s+entry)?\b/i)||[''])[0]).trim())[0]||{s:'',e:'',days:[],t:'',p:''};return {n:c.n.trim(),s:p.s,e:p.e,days:p.days,t:p.t,p:p.p,i:(c.i||'').trim(),x:(c.x||'').trim(),xc:(c.xc||'').trim(),o:(c.o||'').trim(),l:cardLocs(c)}})}
-function eventsRecalc(){if(!E)return;var ta=$('eventsTxt'),t=ta?ta.value:(rawOf('events')||'');E.data.events=cleanEvents(parseEvents(t).concat(evcEvents(E.data.evc)))}
+function eventsRecalc(){if(!E)return;var ta=$('eventsTxt'),t=ta?ta.value:(rawOf('events')||'');E.data.events=cleanEvents(parseEvents(t).concat(evcEvents(E.data.evc)));loShareList('evc','events')}
 function dealCardItems(d){var tk=DAYS.indexOf(todayKey()),sp=(E&&d===E.data&&sharedPlace())||d,lsx=(sp.locs||[]).length?allLocs(sp):[],pk=lsx.length?pickedLoc(d):null;return (d.dealc||[]).filter(cardOk).map(function(c){var pdx=parseDaysText(dealCardLine(c),false),days=[];DAYS.forEach(function(x,i){if((pdx[x]||'').trim())days.push(i)});
   var tm=(c.w||'').match(/\b(?:from\s+)?\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm)?(?:\s*(?:-|–|to)\s*\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm)|\s*(?:am|pm))/i),sub=tm?normHours(tm[0].replace(/^from\s+/i,'')):'';if(sub&&!/[–-]/.test(sub))sub='From '+sub;
   var prs=[],ppAll=true;String(c.i||'').replace(/\$\s?(\d[\d,]*(?:\.\d\d)?)(\s*(?:pp|p\.p\.?|per person|per head|a head)(?![a-z]))?/gi,function(m,a,q){prs.push(parseFloat(a.replace(/,/g,'')));if(!q)ppAll=false;return m});
@@ -2483,19 +2487,26 @@ function paintCardsEd(kind,force){var box=$(kind+'Ed');if(!box||!E)return;var ke
   if(!force&&box.dataset.for===String(E.id||'draft')+(E.lo?'@'+E.lo.i:'')&&box.children.length)return;if(!force&&box.contains(document.activeElement))return;box.dataset.for=String(E.id||'draft')+(E.lo?'@'+E.lo.i:'');box.textContent='';
   var recalc=function(){if(kind==='deals')dealsRecalc();else eventsRecalc();paintView();touched()},word=kind==='deals'?'deal':'event';
   var fit=function(ta){ta.rows=6;setTimeout(function(){fitBox(ta)},0)};
-  cs.forEach(function(c,i){var cd=el('div','loccard dcard'),hd=el('div','lochd dchd'),x=el('button','locx','×');x.type='button';x.setAttribute('aria-label','Remove this '+word);
-    x.addEventListener('click',function(){cs.splice(i,1);recalc();paintCardsEd(kind,true)});
+  var sp=sharedPlace(),lsx=(sp&&(sp.locs||[]).length)?allLocs(sp):[],li=E.lo?E.lo.i:null,allIdx=lsx.map(function(x){return x.i});
+  // on a location's tab: a card shared with other locations shows greyed; changing it makes a copy for this location only
+  var only=function(c){var l=cardLocs(c);return li!=null&&l.length===1&&l[0]===li},here=function(c){var l=cardLocs(c);return !l.length||l.indexOf(li)>=0};
+  var notHere=function(c){var l=cardLocs(c);if(!l.length)l=allIdx.slice();l=l.filter(function(x){return x!==li});if(l.length)c.l=l;else delete c.l;return l.length>0};
+  cs.forEach(function(c0,i){if(li!=null&&!here(c0))return;var c=c0;var cd=el('div','loccard dcard'+(li!=null&&!only(c)?' dshared':'')),hd=el('div','lochd dchd'),x=el('button','locx','×');x.type='button';x.setAttribute('aria-label','Remove this '+word+(li!=null&&!only(c)?' here':''));
+    x.addEventListener('click',function(){if(li!=null&&!only(c)){if(!notHere(c))cs.splice(cs.indexOf(c),1)}else cs.splice(cs.indexOf(c),1);recalc();paintCardsEd(kind,true)});
     var ta=el('textarea');ta.className='locin dtxt';ta.maxLength=1600;ta.spellcheck=true;ta.setAttribute('aria-label',(kind==='deals'?'Deal':'Event')+' details');ta.value=c.t!=null&&String(c.t).trim()?c.t:(cardEmpty(c)?CARD_TPL:cardText(c));fit(ta);
-    ta.addEventListener('input',function(){c.t=ta.value;var f=cardParse(ta.value);Object.keys(f).forEach(function(k){c[k]=f[k]});fit(ta);recalc()});
+    ta.addEventListener('input',function(){if(li!=null&&!only(c)){var cp=JSON.parse(JSON.stringify(c));cp.l=[li];var k=cs.indexOf(c);if(!notHere(c)){cs.splice(k,1,cp)}else cs.splice(k+1,0,cp);c=cp;cd.classList.remove('dshared');if(nt)nt.remove()}
+      c.t=ta.value;var f=cardParse(ta.value);Object.keys(f).forEach(function(k){c[k]=f[k]});fit(ta);recalc()});
     ta.addEventListener('paste',function(ev){var t=(ev.clipboardData||window.clipboardData);t=t?t.getData('text'):'';if(!/\n/.test(t.trim()))return;
       var adds=[];if(cardHasLabels(t)){var ch=cardChunks(t);if(ch.length<2)return;adds=ch.map(function(x){var o=cardParse(x);o.t=x.trim();return o})}
       else{var bc=dealBlockCards(t);if(!bc)return;adds=bc}
-      ev.preventDefault();var first=0;if(cardEmpty(c)){var a=adds[0];['n','w','i','o','x','xc'].forEach(function(k){c[k]=a[k]||''});if(a.t)c.t=a.t;else delete c.t;first=1}
+      ev.preventDefault();if(li!=null)adds.forEach(function(a){a.l=[li]});var first=0;if(cardEmpty(c)&&(li==null||only(c))){var a=adds[0];['n','w','i','o','x','xc'].forEach(function(k){c[k]=a[k]||''});if(a.t)c.t=a.t;else delete c.t;first=1}
       adds.slice(first).forEach(function(a){cs.push(a)});recalc();paintCardsEd(kind,true);toast(adds.length>1?adds.length+' '+word+'s filled in':(word==='deal'?'Deal':'Event')+' filled in')});
     hd.appendChild(ta);hd.appendChild(x);cd.appendChild(hd);
-    cd.appendChild(whereRow(c,function(){recalc();paintCardsEd(kind,true)}));
+    var nt=null,cl=cardLocs(c);
+    if(li!=null&&!only(c)){nt=el('div','dwnote',cl.length?'Also at other locations. Changing it here changes it for '+loNameOf(sp,li)+' only.':'At all locations. Changing it here changes it for '+loNameOf(sp,li)+' only.');cd.appendChild(nt)}
+    else if(li==null&&cl.length&&lsx.length){cd.appendChild(el('div','dwnote',lsx.filter(function(x){return cl.indexOf(x.i)>=0}).map(function(x){return x.n}).join(', ')+' only'))}
     box.appendChild(cd)});
-  var row=el('div','addrow');row.appendChild(addMoreBtn(kind==='deals'?'Add deal':'Add event',function(){cs.push({n:'',w:'',i:'',o:'',x:'',xc:''});paintCardsEd(kind,true);var tas=box.querySelectorAll('.dtxt'),ta=tas[tas.length-1];ta.focus();var e1=ta.value.indexOf('\n');ta.setSelectionRange(e1,e1)}));box.appendChild(row)}
+  var row=el('div','addrow');row.appendChild(addMoreBtn((kind==='deals'?'Add deal':'Add event')+(li!=null&&lsx.length?' for '+loNameOf(sp,li):''),function(){var nc={n:'',w:'',i:'',o:'',x:'',xc:''};if(li!=null)nc.l=[li];cs.push(nc);paintCardsEd(kind,true);var tas=box.querySelectorAll('.dtxt'),ta=tas[tas.length-1];ta.focus();var e1=ta.value.indexOf('\n');ta.setSelectionRange(e1,e1)}));box.appendChild(row)}
 // Where: which locations a deal is at. All = every location (nothing saved)
 function sharedPlace(){return (E&&E.kind==='saved'&&S.places.get(E.id))||(E&&E.data)}
 function whereRow(c,done){var p=sharedPlace(),ls=allLocs(p);var wr=el('div','dwhere');if(!(p.locs||[]).length){wr.hidden=true;return wr}
@@ -2702,7 +2713,7 @@ function paintEvents(d){var v=$('v-events');if(!v)return;v.textContent='';var li
     if(st.single)det.push(['cal',evWd(st.s)+' '+evShort(st.s)]);else if(st.s&&st.e)det.push(['cal',evRange(st.s,st.e)]);else if(st.e)det.push(['cal','Until '+evShort(st.e)]);else if(st.s)det.push(['cal','From '+evShort(st.s)]);
     if(ev.days.length&&!st.single&&tag!==dayTag(ev.days))det.push(['repeat',dayWords(ev.days)]);
     det=det.filter(function(r){return !(r[0]==='cal'&&norm(r[1])===norm(tag))&&!(r[0]==='cal'&&st.single)});
-    if(ev.t)det.push(['clock',ev.t]);if(ev.p&&!(ev.i&&ev.i.indexOf(ev.p.split(' ')[0])>=0))det.push(['ticket',ev.p]);if(ev.i)det.push(['info',ev.i]);var eo=optList(ev.o);if(eo.length)det.push(['opts',eo.join(' \u00b7 ')]);chargeLines(ev.xc).forEach(function(l){det.push(['charge',l])});if(ev.x)det.push(['extra',ev.x]);
+    if(ev.t)det.push(['clock',ev.t]);if(ev.p&&!(ev.i&&ev.i.indexOf(ev.p.split(' ')[0])>=0))det.push(['ticket',ev.p]);if(ev.i)det.push(['info',ev.i]);var eo=optList(ev.o);if(eo.length)det.push(['opts',eo]);chargeLines(ev.xc).forEach(function(l){det.push(['charge',l])});if(ev.x)det.push(['extra',ev.x]);
     if(!st.on&&st.next&&(st.started||ev.days.length))det.push(['next','Next: '+(+st.next===+tm?'tomorrow':evWd(st.next)+' '+evShort(st.next))]);
     var rw=dlRow('e:'+ev.n,tag,st.on&&!x.away,ev.n,ev.t,det);if(x.away){rw.classList.add('dlaway');rw.querySelector('.dlname').appendChild(el('span','dlat',' \u00b7 '+x.away))}wrap.appendChild(rw)});
   v.appendChild(wrap)}
@@ -2718,7 +2729,7 @@ function dlRow(key,tag,on,name,right,details){var row=el('div','dlrow'+(on?' on'
   var hd=el(has?'button':'div','dlhead');if(has){hd.type='button';hd.setAttribute('aria-expanded',open?'true':'false')}
   hd.appendChild(el('span','dltag'+(on?'':' off'),tag));hd.appendChild(el('span','dlname',name));if(right)hd.appendChild(el('span','dlright',right));
   var ch=el('span','dlchev');if(has)ch.innerHTML=dlSvg(open?'up':'down',14);hd.appendChild(ch);row.appendChild(hd);
-  if(open){var bd=el('div','dlbody');details.forEach(function(x){if(x[0]==='list'){var g=el('div','dlplist');x[1].forEach(function(r){g.appendChild(el('span',null,r[0]));g.appendChild(el('span','dlpp',r[1]))});bd.appendChild(g);return}var r=el('div','dlic'),i=el('span','dli');i.innerHTML=dlSvg(x[0]);r.appendChild(i);r.appendChild(el('span',null,x[1]));bd.appendChild(r)});row.appendChild(bd)}
+  if(open){var bd=el('div','dlbody');details.forEach(function(x){if(x[0]==='opts'&&Array.isArray(x[1])){var ro=el('div','dlic'),io=el('span','dli');io.innerHTML=dlSvg('opts');ro.appendChild(io);var ul=el('ul','dlopts');ul.setAttribute('aria-label','Food and drink options');x[1].forEach(function(o){ul.appendChild(el('li',null,o))});ro.appendChild(ul);bd.appendChild(ro);return}if(x[0]==='list'){var g=el('div','dlplist');x[1].forEach(function(r){g.appendChild(el('span',null,r[0]));g.appendChild(el('span','dlpp',r[1]))});bd.appendChild(g);return}var r=el('div','dlic'),i=el('span','dli');i.innerHTML=dlSvg(x[0]);r.appendChild(i);r.appendChild(el('span',null,x[1]));bd.appendChild(r)});row.appendChild(bd)}
   if(has)hd.addEventListener('click',function(){DL_OPEN[key]=!DL_OPEN[key];paintView()});
   return row}
 // deals from the per-day lists: the same deal on several days becomes one row
@@ -2750,7 +2761,7 @@ function dealItemsRaw(d,raw){var tk=DAYS.indexOf(todayKey()),items=[],byName={};
 function paintDealRows(v,items){var wrap=el('div','dllist');items.forEach(function(it){var det=[],times=it.times||[[it.days,it.sub]];
     var oneDays=times.every(function(t){return String(t[0])===String(it.days)});
     times.forEach(function(t){if(oneDays){if(t[1])det.push(['clock',t[1]])}else det.push([t[1]?'clock':'repeat',dayWords(t[0])+(t[1]?' '+t[1].replace(/^From /,'from '):'')])});
-    if(it.list&&it.list.length)det.push(['list',it.list]);if(it.info)det.push(['info',it.info]);if(it.opts&&it.opts.length)det.push(['opts',it.opts.join(' \u00b7 ')]);chargeLines(it.charges).forEach(function(l){det.push(['charge',l])});if(it.extra)det.push(['extra',it.extra]);
+    if(it.list&&it.list.length)det.push(['list',it.list]);if(it.info)det.push(['info',it.info]);if(it.opts&&it.opts.length)det.push(['opts',it.opts]);chargeLines(it.charges).forEach(function(l){det.push(['charge',l])});if(it.extra)det.push(['extra',it.extra]);
     var worth=det.length>0;
     var rw=dlRow('d:'+it.main+it.sub,dayTag(it.days),it.on,it.name,it.price,worth?det:[]);if(it.away){rw.classList.add('dlaway');rw.querySelector('.dlname').appendChild(el('span','dlat',' \u00b7 '+it.away))}wrap.appendChild(rw)});v.appendChild(wrap)}
 function syncMLinks(){if(!E)return;var d=E.data,old=d.menu||'';d.mlinks=cleanMLinks(d.mlinks);d.menu=firstMenuLink(d.mlinks);if(d.menu!==old)d.menuAt=d.menu?Date.now():0}
@@ -4611,7 +4622,7 @@ function startDraft(init){
 var LO_HOURS_RAW=/^(?:hours|hmain|kitchen|ohours)$/,LO_SHARE_RAW=/^(?:types|cuisine|keepmv)$/,LO_BUSY=false;
 function loHoursText(d){var r=d.raw||{};return r.hmain!=null?String(r.hmain):fmtAllHours(d)}
 function buildLo(p,i){var l=(p.locs||[])[i];if(!l)return null;var m=JSON.parse(JSON.stringify(p));m.locs=p.locs;m.photos=p.photos;m.menus=p.menus;m.raw=Object.assign({},p.raw||{});
-  var ov=l.ov||{};OV_KEYS.forEach(function(k){if(k in ov)m[k]=JSON.parse(JSON.stringify(ov[k]))});if(ov.raw)Object.keys(ov.raw).forEach(function(k){m.raw[k]=ov.raw[k]});
+  var ov=l.ov||{};OV_KEYS.forEach(function(k){if(k in ov)m[k]=JSON.parse(JSON.stringify(ov[k]))});['dealc','evc'].forEach(function(k){if(!(k in ov)){if(!Array.isArray(p[k]))p[k]=[];m[k]=p[k]}});if(ov.raw)Object.keys(ov.raw).forEach(function(k){m.raw[k]=ov.raw[k]});
   var lht=locHoursText(l);if(lht){m.ohours=[];m.season=[];applyAllHours(m,lht);m.raw.hmain=String(l.h||'');delete m.raw.hours}
   m.loc=l.loc||'';m.lat=l.lat;m.lng=l.lng;return {i:i,m:m,h0:loHoursText(m),c0:JSON.stringify(cleanLocHc(l.hc)),a0:[m.loc,m.lat,m.lng].join('|')}}
 function foldLo(){if(!E||!E.lo)return;var p=S.places.get(E.id),m=E.data,lo=E.lo;if(!p)return;
@@ -4640,12 +4651,14 @@ function paintLoBanner(){var b=$('loBanner');if(!b){b=el('div','lobanner');b.id=
   else{var own=(p.locs||[]).map(function(l,i){var n=ovNames(l).filter(function(x){return x!=='Opening hours'});return n.length?loNameOf(p,i)+' ('+n.join(', ')+')':''}).filter(Boolean);
     b.appendChild(el('p','lobsub',loNameOf(p,-1)+' and every other location use this info'+(own.length?', except where they have their own: '+own.join('; ')+'.':'.')))}}
 // boxes that can differ by location: section, data keys, box text keys
-var LO_SECS=[['desc',['desc'],[]],['phone',['phone'],[]],['url',['url'],[]],['book',['book'],[]],['time',['time'],[]],['menu',['menu','mlinks','menuAt'],[]],['pricing',['prices'],['pricing']],['food',['food','dishes','fsrc','foodAt'],['food','menutxt']],['vibe',['vibe'],['vibe']],['features',['features'],['features','mfeatures']],['tips',['tips'],['tips','mtips']],['deals',['deals','dealc'],['deals']],['events',['events','evc'],['events']]];
+var LO_SECS=[['desc',['desc'],[]],['phone',['phone'],[]],['url',['url'],[]],['book',['book'],[]],['time',['time'],[]],['menu',['menu','mlinks','menuAt'],[]],['pricing',['prices'],['pricing']],['food',['food','dishes','fsrc','foodAt'],['food','menutxt']],['vibe',['vibe'],['vibe']],['features',['features'],['features','mfeatures']],['tips',['tips'],['tips','mtips']]];
 function loDiffSecs(){if(!E||!E.lo)return [];var p=S.places.get(E.id);if(!p)return [];return LO_SECS.filter(function(x){return x[1].some(function(k){return JSON.stringify(E.data[k]==null?null:E.data[k])!==JSON.stringify(p[k]==null?null:p[k])})})}
 function loUseSame(x){var p=S.places.get(E.id);if(!p||!E.lo)return;x[1].forEach(function(k){if(k in p)E.data[k]=JSON.parse(JSON.stringify(p[k]));else delete E.data[k]});E.data.raw=E.data.raw||{};x[2].forEach(function(k){var pr=p.raw||{};if(k in pr)E.data.raw[k]=pr[k];else delete E.data.raw[k]});
   touched();paintForm();if(x[0]==='deals')paintCardsEd('deals',true);if(x[0]==='events')paintCardsEd('events',true);paintView();toast('Same as all locations again')}
 // "Different here" next to each box that differs at this location, with a way back
-function paintLoDiff(){Array.prototype.forEach.call(document.querySelectorAll('#form .lodiff'),function(n){n.remove()});if(!E||!E.lo||!$('form').classList.contains('editall'))return;
+function loSecBox(k){return k==='desc'?$('fDesc'):$('sec-'+k)}
+function paintLoDiff(){Array.prototype.forEach.call(document.querySelectorAll('#form .lodiff'),function(n){n.remove()});Array.prototype.forEach.call(document.querySelectorAll('#form .losame'),function(n){n.classList.remove('losame')});if(!E||!E.lo||!$('form').classList.contains('editall'))return;
+  var dif=loDiffSecs().map(function(x){return x[0]});LO_SECS.forEach(function(x){if(dif.indexOf(x[0])>=0)return;var b=loSecBox(x[0]);if(b)b.classList.add('losame');var hd=x[0]==='desc'?document.querySelector('#form .desclab'):document.querySelector('#sec-'+x[0]+'>.sec-head');if(!hd)return;var w=el('span','lodiff losm','Same as all locations');if(x[0]==='desc')hd.appendChild(w);else{var lab=hd.querySelector('.lab');if(lab&&lab.nextSibling)hd.insertBefore(w,lab.nextSibling);else hd.appendChild(w)}});
   var p=S.places.get(E.id),nm=p?loNameOf(p,E.lo.i):'';loDiffSecs().forEach(function(x){var hd=x[0]==='desc'?document.querySelector('#form .desclab'):document.querySelector('#sec-'+x[0]+'>.sec-head');if(!hd)return;
     var w=el('span','lodiff');w.appendChild(el('span','lotag','Different at '+nm));var r=el('button','linkbtn loreset','Use the same as all');r.type='button';r.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();loUseSame(x)});w.appendChild(r);
     if(x[0]==='desc')hd.appendChild(w);else{var lab=hd.querySelector('.lab');if(lab&&lab.nextSibling)hd.insertBefore(w,lab.nextSibling);else hd.appendChild(w)}})}
