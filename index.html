@@ -4624,7 +4624,7 @@ function foldLo(){if(!E||!E.lo)return;var p=S.places.get(E.id),m=E.data,lo=E.lo;
   p.editedAt=m.editedAt||Date.now()}
 function loSwap(data,lo){E.data=data;E.lo=lo;E.ck=null;E.hc=null;E.hcFor=null;E.tkept={};E.mv=null;E.mvSnap=null}
 function syncLocView(){if(LO_BUSY||!E||E.kind!=='saved')return;var p=S.places.get(E.id);if(!p)return;var editing=$('form').classList.contains('editall');
-  var want=null;if((p.locs||[]).length&&!E.allEdit){var pk=pickedLoc(p);if(pk&&pk.i>=0&&(E.loEdit===pk.i||(!editing&&hasOv(p.locs[pk.i]))))want=pk.i}
+  var want=null;if((p.locs||[]).length&&!E.allEdit){var pk=pickedLoc(p);if(pk&&pk.i>=0&&(E.loEdit===pk.i||(!editing&&(hasOv(p.locs[pk.i])||locHoursText(p.locs[pk.i])))))want=pk.i}
   if(want===(E.lo?E.lo.i:null))return;LO_BUSY=true;try{if(E.lo)foldLo();if(want==null)loSwap(p,null);else{var b=buildLo(p,want);loSwap(b.m,b)}paintForm()}finally{LO_BUSY=false}}
 // banner while editing a place with several locations
 // editing a place with several locations: tabs at the top switch between all locations and one location's own info
