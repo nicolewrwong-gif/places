@@ -559,7 +559,7 @@ details.days[open] summary::after{transform:rotate(90deg)}
 .ltaddr{margin:0}.ltmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:3px 0 0}
 .pt img,.lpt img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}.pt,.lpt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.lpt{cursor:grab}
 .pgrid[hidden]{display:none}
-#form>#loBanner{order:-100!important}.lobanner{background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:9px 12px;margin:0 0 12px}.lobanner[hidden]{display:none}.lobrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lobt{font-size:13.5px;font-weight:600}.lobanner .linkbtn{font-size:13px;text-decoration:underline;align-self:auto}.lobsub{font-size:12px;margin:4px 0 0;color:var(--fg);opacity:.75}
+#form>#loBanner{order:-100!important}.lobanner .lotabs{margin:0 0 6px}.lobanner .ltab{color:var(--muted)}.lobanner .ltab.on{color:var(--accent)}.lodot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:2px}.lodiff{display:inline-flex;align-items:center;gap:8px;margin-left:8px;flex-wrap:wrap}.lotag{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}.lodiff .loreset{font-size:12px;text-decoration:underline;padding:0}.lobanner{background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:9px 12px;margin:0 0 12px}.lobanner[hidden]{display:none}.lobrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lobt{font-size:13.5px;font-weight:600}.lobanner .linkbtn{font-size:13px;text-decoration:underline;align-self:auto}.lobsub{font-size:12px;margin:4px 0 0;color:var(--fg);opacity:.75}
 .loask{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 #dealsTxt.boxgone{display:none}
 .topdeal .tdh{display:block;font-weight:700}.topdeal .tdl{display:block;font-weight:500}.topdeal.multi{border-radius:10px;padding:5px 10px}
@@ -3369,7 +3369,7 @@ $('undoAll').addEventListener('click',function(){
 });
 function paintPick(){if(!E)return;Array.prototype.forEach.call($('pricePick').querySelectorAll('button'),function(b){var on=Number(b.dataset.lv)===E.data.price;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')})}
 $('pricePick').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!E)return;var lv=Number(b.dataset.lv);E.data.price=E.data.price===lv?0:lv;E.pricePicked=true;$('pricePick').classList.remove('need');paintPick();paintView();touched()});
-function paintView(){syncLocView();dealsIdleAbsorb();if(E)$('form').classList.toggle('drafting',E.kind==='draft');setTimeout(fitBoxes,0);try{paintMenus()}catch(e){}try{paintLocsEd()}catch(e){}try{paintHoursEd()}catch(e){}try{paintCardsEd('deals');paintCardsEd('events')}catch(e){}try{paintCkEd()}catch(e){}try{paintTidy()}catch(e){}try{paintCkTidy()}catch(e){}try{paintDescTidy()}catch(e){}
+function paintView(){syncLocView();try{paintLoDiff();if(E&&E.lo)paintLoBanner()}catch(e){}dealsIdleAbsorb();if(E)$('form').classList.toggle('drafting',E.kind==='draft');setTimeout(fitBoxes,0);try{paintMenus()}catch(e){}try{paintLocsEd()}catch(e){}try{paintHoursEd()}catch(e){}try{paintCardsEd('deals');paintCardsEd('events')}catch(e){}try{paintCkEd()}catch(e){}try{paintTidy()}catch(e){}try{paintCkTidy()}catch(e){}try{paintDescTidy()}catch(e){}
   if(!E)return;var d=E.data,tk=todayKey(),v;CUR_STATE=placeState(d);
   paintPick();paintPhotos();paintDup();
   $('undoAll').hidden=!(E.kind==='saved'&&E.snap&&$('form').classList.contains('editall')&&snapPlace(E.data)!==E.snap);
@@ -4627,14 +4627,29 @@ function syncLocView(){if(LO_BUSY||!E||E.kind!=='saved')return;var p=S.places.ge
   var want=null;if((p.locs||[]).length&&!E.allEdit){var pk=pickedLoc(p);if(pk&&pk.i>=0&&(E.loEdit===pk.i||(!editing&&hasOv(p.locs[pk.i]))))want=pk.i}
   if(want===(E.lo?E.lo.i:null))return;LO_BUSY=true;try{if(E.lo)foldLo();if(want==null)loSwap(p,null);else{var b=buildLo(p,want);loSwap(b.m,b)}paintForm()}finally{LO_BUSY=false}}
 // banner while editing a place with several locations
+// editing a place with several locations: tabs at the top switch between all locations and one location's own info
+function loNameOf(p,i){var a=allLocs(p).filter(function(x){return x.i===i})[0];return a?a.n:'this location'}
 function paintLoBanner(){var b=$('loBanner');if(!b){b=el('div','lobanner');b.id='loBanner';var f=$('form');f.insertBefore(b,f.firstChild)}
   var p=E&&S.places.get(E.id),on=!!(E&&E.kind==='saved'&&p&&(p.locs||[]).length&&$('form').classList.contains('editall')&&(E.loEdit!=null||E.allEdit));b.hidden=!on;if(!on)return;b.textContent='';
-  var pk=pickedLoc(p),nm=function(i){var a=allLocs(p).filter(function(x){return x.i===i})[0];return a?a.n:'this location'},row=el('div','lobrow');
-  if(E.loEdit!=null){row.appendChild(el('span','lobt','Editing '+nm(E.loEdit)+' only'));var sw=el('button','linkbtn','Edit all instead');sw.type='button';sw.addEventListener('click',function(){loMode('all')});row.appendChild(sw);b.appendChild(row);
-    b.appendChild(el('p','lobsub','Name, type, cuisine and photos are the same everywhere.'))}
-  else{row.appendChild(el('span','lobt','Editing all locations'));if(pk&&pk.i>=0){var s2=el('button','linkbtn','Edit '+pk.n+' only instead');s2.type='button';s2.addEventListener('click',function(){loMode('one',pk.i)});row.appendChild(s2)}b.appendChild(row);
-    var own=(p.locs||[]).map(function(l,i){var n=ovNames(l).filter(function(x){return x!=='Opening hours'});return n.length?nm(i)+' ('+n.join(', ')+')':''}).filter(Boolean);if(own.length)b.appendChild(el('p','lobsub','Not changed here, they have their own: '+own.join('; ')))}}
-function loMode(kind,i){if(!E)return;if(E.lo)foldLo();if(kind==='all'){E.loEdit=null;E.allEdit=true}else{E.allEdit=false;E.loEdit=i}E.snap=null;syncLocView();E.snap=snapPlace(E.data);paintForm();paintView();paintLoBanner();toast(kind==='all'?'Editing all locations':'Editing one location only')}
+  var tabs=el('div','ltabs lotabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Edit info for');
+  var mk=function(lab,act,own,fn){var t=el('button','ltab'+(act?' on':''));t.type='button';t.setAttribute('role','tab');t.setAttribute('aria-selected',act?'true':'false');t.appendChild(document.createTextNode(lab));if(own){var dt=el('span','lodot');dt.setAttribute('aria-hidden','true');t.appendChild(dt);t.setAttribute('aria-label',lab+', has its own info')}t.addEventListener('click',function(){if(!act)fn()});tabs.appendChild(t)};
+  mk('All locations',E.loEdit==null,false,function(){loMode('all')});
+  (p.locs||[]).forEach(function(l,i){var own=E.loEdit===i&&E.lo?loDiffSecs().length>0:ovNames(l).filter(function(x){return x!=='Opening hours'}).length>0;mk(loNameOf(p,i),E.loEdit===i,own,function(){loMode('one',i)})});
+  b.appendChild(tabs);
+  if(E.loEdit!=null)b.appendChild(el('p','lobsub','Change a box to make it different at '+loNameOf(p,E.loEdit)+'. Name, type, cuisine and photos are the same everywhere.'));
+  else{var own=(p.locs||[]).map(function(l,i){var n=ovNames(l).filter(function(x){return x!=='Opening hours'});return n.length?loNameOf(p,i)+' ('+n.join(', ')+')':''}).filter(Boolean);
+    b.appendChild(el('p','lobsub',loNameOf(p,-1)+' and every other location use this info'+(own.length?', except where they have their own: '+own.join('; ')+'.':'.')))}}
+// boxes that can differ by location: section, data keys, box text keys
+var LO_SECS=[['desc',['desc'],[]],['phone',['phone'],[]],['url',['url'],[]],['book',['book'],[]],['time',['time'],[]],['menu',['menu','mlinks','menuAt'],[]],['pricing',['prices'],['pricing']],['food',['food','dishes','fsrc','foodAt'],['food','menutxt']],['vibe',['vibe'],['vibe']],['features',['features'],['features','mfeatures']],['tips',['tips'],['tips','mtips']],['deals',['deals','dealc'],['deals']],['events',['events','evc'],['events']]];
+function loDiffSecs(){if(!E||!E.lo)return [];var p=S.places.get(E.id);if(!p)return [];return LO_SECS.filter(function(x){return x[1].some(function(k){return JSON.stringify(E.data[k]==null?null:E.data[k])!==JSON.stringify(p[k]==null?null:p[k])})})}
+function loUseSame(x){var p=S.places.get(E.id);if(!p||!E.lo)return;x[1].forEach(function(k){if(k in p)E.data[k]=JSON.parse(JSON.stringify(p[k]));else delete E.data[k]});E.data.raw=E.data.raw||{};x[2].forEach(function(k){var pr=p.raw||{};if(k in pr)E.data.raw[k]=pr[k];else delete E.data.raw[k]});
+  touched();paintForm();if(x[0]==='deals')paintCardsEd('deals',true);if(x[0]==='events')paintCardsEd('events',true);paintView();toast('Same as all locations again')}
+// "Different here" next to each box that differs at this location, with a way back
+function paintLoDiff(){Array.prototype.forEach.call(document.querySelectorAll('#form .lodiff'),function(n){n.remove()});if(!E||!E.lo||!$('form').classList.contains('editall'))return;
+  var p=S.places.get(E.id),nm=p?loNameOf(p,E.lo.i):'';loDiffSecs().forEach(function(x){var hd=x[0]==='desc'?document.querySelector('#form .desclab'):document.querySelector('#sec-'+x[0]+'>.sec-head');if(!hd)return;
+    var w=el('span','lodiff');w.appendChild(el('span','lotag','Different at '+nm));var r=el('button','linkbtn loreset','Use the same as all');r.type='button';r.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();loUseSame(x)});w.appendChild(r);
+    if(x[0]==='desc')hd.appendChild(w);else{var lab=hd.querySelector('.lab');if(lab&&lab.nextSibling)hd.insertBefore(w,lab.nextSibling);else hd.appendChild(w)}})}
+function loMode(kind,i){if(!E)return;if(E.lo)foldLo();if(kind==='all'){E.loEdit=null;E.allEdit=true}else{E.allEdit=false;E.loEdit=i}E.snap=null;syncLocView();E.snap=snapPlace(E.data);paintForm();paintView();paintLoBanner()}
 // asked when Edit is tapped while looking at another location
 function askLoEdit(p,pk,go){var ov=el('div','fixwrap'),sh=el('div','fixsheet');sh.setAttribute('role','dialog');sh.setAttribute('aria-label','What do you want to edit?');sh.appendChild(el('p','fixq','What do you want to edit?'));sh.appendChild(el('p','gtkalso','You’re looking at '+pk.n+'.'));
   var col=el('div','loask'),b1=el('button','btn primary','Only '+pk.n),b2=el('button','btn','All locations'),b3=el('button','btn','Cancel');[b1,b2,b3].forEach(function(b){b.type='button';col.appendChild(b)});
