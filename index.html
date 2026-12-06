@@ -122,15 +122,12 @@ ul.places{list-style:none;margin:0;padding:0}
 .where button{border:0;background:transparent;padding:2px 6px;margin-left:-6px;border-radius:6px;font-size:12px;color:var(--muted)}
 .where button:hover{background:var(--field);color:var(--fg)}
 .cats{display:flex;flex-wrap:wrap;gap:6px}
-.stars{display:flex;gap:2px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags:empty{display:none}
 .field input#fFood+.tags{margin-top:8px}
 .chip.tag{background:var(--accent-soft);border-color:transparent;height:26px}
 .chip.tag:hover{background:var(--line)}
 .chip.sug{border-style:dashed;color:var(--muted);height:26px}
-.stars button{border:0;background:transparent;font-size:22px;line-height:1;padding:2px 3px;color:var(--line)}
-.stars button.on{color:var(--star)}
 .urlrow{display:flex;gap:8px;align-items:center}
 .urlrow a{flex:none;font-size:12.5px;color:var(--accent)}
 .note{font-size:12.5px;color:var(--muted);background:var(--field);border-radius:9px;padding:8px 10px}
@@ -174,8 +171,16 @@ ul.places{list-style:none;margin:0;padding:0}
 .tagdrop .kids{display:block;font-size:12px;color:var(--muted);margin-top:1px}
 .tagdrop .none{padding:10px 12px;color:var(--muted);font-size:13px}
 .item .meta .dist{font-size:12px;color:var(--fg);font-weight:500;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;line-height:1.35}
-.vdist{margin:4px 0 0;font-size:13px;color:var(--muted)}.vseason{margin:6px 0 0;font-size:13px;color:var(--muted)}.vlocrow:first-child{border-top:0;padding-top:2px}
-.vlocn{display:flex;align-items:center;gap:8px;font-size:14px}.vlopen{font-size:11.5px;font-weight:600;color:#2f8a4f}.vlshut{font-size:11.5px;font-weight:600;color:#c2513f}.locsec{margin:6px 0 4px}.locsec[hidden],#form.editall .locsec,#form.drafting .locsec{display:none}.locsech{margin:0 0 8px;padding:0 0 6px;font:700 12px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border-bottom:2px solid var(--accent-soft)}.locsall{width:100%;justify-content:center;display:flex;align-items:center;gap:6px;margin:2px 0 6px}.locslist{display:flex;flex-direction:column}.locsrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:9px 2px;font:inherit;color:inherit;cursor:pointer}.locsrow:first-child{border-top:0}.locsrow.on .locsn{color:var(--accent)}.locsa{display:flex;flex-direction:column;min-width:0}.locsn{font-weight:600;font-size:14px}.locsad{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}.locsb{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none;font-size:12.5px}.locsh{color:var(--muted)}.nmloc{font-weight:400;color:var(--muted)}.hdlocn{font-weight:600}.vlnext{font-size:11.5px;font-weight:600;color:var(--muted)}.hdmore{color:var(--muted);font-weight:500}.hdlocsh{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:4px;margin-bottom:6px}
+.vdist{margin:4px 0 0;font-size:13px;color:var(--muted)}.vseason{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.vlocn{display:flex;align-items:center;gap:8px;font-size:14px}.vlopen{font-size:11.5px;font-weight:600;color:#2f8a4f}.vlshut{font-size:11.5px;font-weight:600;color:#c2513f}.locsec{margin:6px 0 4px}.locsec[hidden],#form.editall .locsec,#form.drafting .locsec{display:none}.locsech{margin:0 0 8px;padding:0 0 6px;font:700 12px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border-bottom:2px solid var(--accent-soft)}.locsall{width:100%;justify-content:center;display:flex;align-items:center;gap:6px;margin:2px 0 6px}.locslist{display:flex;flex-direction:column}.locsrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:9px 2px;font:inherit;color:inherit;cursor:pointer}.locsrow:first-child{border-top:0}.locsrow.on .locsn{color:var(--accent)}.locsa{display:flex;flex-direction:column;min-width:0}.locsn{font-weight:600;font-size:14px}.locsad{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}.locsb{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none;font-size:12.5px}.locsh{color:var(--muted)}.nmloc{font-weight:400;color:var(--muted)}.hdlocn{font-weight:600}.addrwarn{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#c27a00;margin:2px 0 0}.addrwarn svg{flex:none}.addrwslot:empty{display:none}[data-theme="dark"] .addrwarn{color:#f0b54a}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .addrwarn{color:#f0b54a}}.lopen{font-size:12.5px;color:var(--muted);margin-top:1px}.lopen .vlopen,.lopen .vlshut{font-size:12.5px}.locsad{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.pasteprev{margin:6px 0 4px}.ppt{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}.pplist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:2px 12px;max-height:45vh;overflow:auto;background:var(--bg)}.ppsec{padding:6px 0 8px;border-top:1px solid var(--line)}.ppsec:first-child{border-top:0}.pph{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}.ppl{font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.ppl.ppdup{color:var(--muted)}.ppgap{height:6px}.plsub.plrep{color:#c27a00}.locaddrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plsheet{max-width:520px}.pltxt{width:100%;min-height:9em;resize:vertical;margin:6px 0 8px;background:var(--field);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;line-height:1.45;box-sizing:border-box}.plprev{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto;margin-bottom:8px}.plcard{border:1px solid var(--line);border-radius:10px;padding:7px 10px}.pldup{opacity:.6}.pln{font-weight:600;font-size:14px}.plsub{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}.pldupn{color:#c27a00}.plnone{font-size:13px;color:var(--muted);margin:0}.dealsl{display:flex;flex-direction:column;gap:1px;margin-top:2px}.dealsl .dl1{display:flex;align-items:baseline;gap:5px;font-size:12.5px;color:var(--accent);min-width:0}.dealsl .dlic{flex:none;width:12px;display:inline-flex;align-self:center}.dealsl .dln{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dealsl .dlwhen{font-size:11.5px;color:var(--muted);padding-left:17px}.item.pick{position:relative;padding-left:40px}.item.pick::before{content:'';position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:5px;border:2px solid var(--muted);box-sizing:border-box}.item.picked{background:var(--accent-soft)}.item.picked::before{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--accent)}
+#listView .item{-webkit-touch-callout:none}
+.selbar[hidden]{display:none!important}.selbar{display:flex;flex-direction:column;gap:6px;background:var(--panel);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.seltop{display:flex;align-items:center;gap:10px}.selcnt{font-weight:700;font-size:14px;color:var(--accent);flex:1}.selall{font-size:13px}
+.selacts{display:flex;gap:6px}.selb{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:var(--field);color:var(--accent);border-radius:10px;padding:8px 6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.selb:disabled{opacity:.45;cursor:default}.selb.seldel{color:#d0423b}.selb.seldel[data-arm]{background:#d0423b;color:#fff;border-color:#d0423b}
+.selb.selx{flex:none;padding:6px;border:0;background:none;color:var(--muted)}.selb.selx span:empty{display:none}
+#listView{position:relative}@media (max-width:820px){.selbar{position:fixed;left:0;right:0;bottom:0;z-index:150}#listView.selmode{padding-bottom:110px}}
+.fixsheet.cmpsheet{max-width:760px}.cmphd{display:flex;justify-content:space-between;align-items:center}.cmpwrap{overflow-x:auto;margin:0 -4px}.cmptbl{border-collapse:collapse;width:100%;font-size:13px;min-width:max-content}.cmptbl th,.cmptbl td{text-align:left;vertical-align:top;padding:7px 8px;border-top:1px solid var(--line)}.cmptbl tr:first-child th{border-top:0}.cmptbl th[scope=row]{color:var(--muted);font-weight:600;font-size:12px;white-space:nowrap}.cmptbl td{min-width:120px;max-width:190px}.cmpname{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--accent);text-align:left;cursor:pointer}.cmpbest{background:rgba(46,160,90,.14)}.cmpmu{color:var(--muted)}.cmpdeal{color:var(--accent)}
+.vlnext{font-size:11.5px;font-weight:600;color:var(--muted)}.hdmore{color:var(--muted);font-weight:500}
 #form.editall #sec-hours.hmoved,#form.drafting #sec-hours.hmoved{display:none!important}#locsEd .lhwrap{display:flex;flex-direction:column;gap:6px}#locsEd .lhcard{border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}#locsEd .lhadd .addmore,#locsEd>#hoursEd .addmore{padding:7px;font-size:13px}#locsEd>#hoursMain{width:100%}#locsEd{margin-top:10px;display:flex;flex-direction:column;gap:8px}.loccard{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}.lochd{display:flex;gap:6px;align-items:center}.lochd .locin{flex:1}.locx{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;padding:2px 6px;cursor:pointer}.locst{font-size:12px;color:var(--muted)}.locin{width:100%}.hfull{display:none!important}.pastebtn{display:inline-flex;margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent);align-items:center;justify-content:center;cursor:pointer}.pastebtn[hidden]{display:none}.pastebtn:not([hidden])+.mappeek{margin-left:6px}.pastesheet textarea{width:100%;min-height:220px;box-sizing:border-box;margin:6px 0 10px;border:1px solid transparent;border-radius:9px;background:var(--field);padding:9px 10px;font:inherit;font-size:15px;line-height:1.45;color:var(--fg);resize:vertical}.pastesheet .prow{display:flex;gap:8px}.addmore[hidden]{display:none}#form.donebot #sec-name>.sec-head .editbtn{display:none!important}/* section order. Editing: Info (name, address, cuisine, type, photos, vibe, description, phone, website, booking), then hours, menu, food, good to know (+ time), features, price, pricing, deals, events */.form.eorder>*,.form.eorder :where(#sec-name>*,#sec-name>.sec-edit>*,#g-info>*,#slot-types>*,#sec-types>*,#e-types>*){order:30}.form.eorder #sec-name,.form.eorder #sec-name>.sec-edit,.form.eorder #g-info,.form.eorder #slot-types,.form.eorder #sec-types,.form.eorder #e-types{display:contents}.form.eorder #jumpBar,.form.eorder #edNote,.form.eorder #pWrap{order:0}.form.eorder #g-info>.ghead{display:none}.form.eorder #sec-name>.sec-head{margin-top:14px}.form.eorder #sec-name>.sec-head{order:2}.form.eorder #sec-name>.sec-edit>.tagsearch,.form.eorder #dupBar{order:3}.form.eorder #sec-addr{order:4}.form.eorder #e-types>.tplabel,.form.eorder #cuisineTxt{order:5}.form.eorder :where(#sec-types>*,#e-types>*){order:6}.form.eorder #e-types>.tplabel,.form.eorder #e-types>#cuisineTxt{order:5}.form.eorder #pGrid{order:7;margin:10px 0}.form.eorder #slot-vibe{order:8}.form.eorder #sec-name>.sec-edit>.descrow,.form.eorder #fDesc,.form.eorder #sec-name>.sec-edit>.desclab{order:7}.form.eorder #sec-phone{order:10}.form.eorder #sec-url{order:11}.form.eorder #sec-book{order:12}.form.eorder #g-need{order:13}.form.eorder #slot-hours{order:14}.form.eorder #sec-menu{order:15}.form.eorder #g-food{order:30}.form.eorder #g-tips{order:19}.form.eorder #sec-time{order:20}.form.eorder #slot-features{order:18}.form.eorder #pricePick{order:16;margin:12px 0}.form.eorder #g-pricing{order:17}.form.eorder #g-deals{order:22}.form.eorder #g-events{order:23}/* place page: name, address, type and vibe, photos, description, buttons, need to know, hours, food, good to know, features, pricing, deals, events */.form:not(.eorder)>*,.form:not(.eorder) :where(#sec-name>*,#vHdr>*,#g-info>*){order:30}.form:not(.eorder) #sec-name,.form:not(.eorder) #vHdr,.form:not(.eorder) #g-info:not(.allempty):not(.novis){display:contents}.form:not(.eorder) #edNote{order:0}.form:not(.eorder) :where(#sec-name>*){order:1}.form:not(.eorder) #vDeal,.form:not(.eorder) #vSurch{order:2}.form:not(.eorder) :where(#vHdr>*){order:3}.form:not(.eorder) #vTv,.form:not(.eorder) #vGood{order:4}.form:not(.eorder) #pWrap{order:5;margin-top:8px}.form:not(.eorder) #vDesc{order:6}.form:not(.eorder) #vHdr>.hbtns{order:7}#vHdr>.hdfee{order:7}.form:not(.eorder) #g-need,.form:not(.eorder) #slot-types{order:8}.form:not(.eorder) :where(#g-info>*){order:9}.form:not(.eorder) #g-info>.ghead{display:none}.form:not(.eorder) #g-food{order:30}.form:not(.eorder) #g-tips{order:12}.form:not(.eorder) #g-info>#slot-features{order:11}.form:not(.eorder) #g-pricing{order:10}.form:not(.eorder) #g-deals{order:14}.form:not(.eorder) #g-events{order:15}#sec-addr.inname{border:0;padding:0;margin:10px 0 12px}#sec-addr.inname>.sec-head{display:flex}#sec-addr.inname .editbtn{display:none!important}.tidyask{margin:8px 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:14px}.tidyaskrow{display:flex;gap:8px}.tidyaskrow .btn{flex:1}.lphead{font-size:12px;font-weight:600;color:var(--muted);margin:8px 0 6px}.lprow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.lpt{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--field)}.lpt img{width:100%;height:100%;object-fit:cover;display:block}#locsEd .lpt button.px{position:absolute;top:4px;right:4px;width:22px;height:22px;min-height:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:22px;text-align:center;border:0;padding:0;cursor:pointer;display:block}#locsEd>.lprow{margin-bottom:10px}#locsEd .lprow button.lpadd{aspect-ratio:1;width:auto;height:auto;border:2px dashed var(--line);border-radius:10px;background:none;color:var(--accent);font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}#locsEd .lprow button.lpadd b{font-size:22px;line-height:1}#hoursMain,#pm-pricing,#pm-tips,#pm-features{field-sizing:content}.descrow{display:flex;align-items:center}.descrow .tidybtn{margin-left:auto}.tidybtn{margin-left:auto;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--accent);font-size:14px;font-weight:600;padding:2px 0;cursor:pointer}.ckico{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:none}.ckbox{display:flex;flex-direction:column;gap:8px;margin:8px 0}.ckbox:empty{display:none}.ckcard .ckname{font-weight:600}.cklab{font-weight:600;white-space:nowrap}.ckrow .lochd .locin{min-width:0}#hoursEd,#dealsEd,#eventsEd{display:flex;flex-direction:column;gap:8px;margin-top:8px}#hoursEd:empty{display:none}.sec-edit>.addmore{margin-top:8px}.app .sec-edit .loccard textarea.locin,.loccard textarea.locin{min-height:44px;height:auto;field-sizing:content;max-height:9em}.addrow{display:flex;gap:8px;flex-wrap:wrap}.addrow .addmore{flex:1 1 140px}
 .addmore{width:100%;background:none;border:1.5px dashed var(--line);border-radius:12px;padding:10px;color:var(--muted);font:600 14px inherit;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}.addmore:hover,.addmore:focus-visible{color:var(--accent);border-color:var(--accent)}.seashd{flex:1;font-weight:600;font-size:13px;color:var(--muted)}.seasrow{display:flex;gap:6px;align-items:center}.seasrow .locin{flex:1}.seasto{color:var(--muted);font-size:13px}#form.editall #sec-ohours,#form.all-open #sec-ohours,#form.drafting #sec-ohours{display:none}
 .fbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg);font-weight:600}
@@ -215,7 +220,6 @@ details.days summary .sum{margin-left:auto;font-size:12.5px;color:var(--fg)}
 details.days summary::after{content:'\203A';color:var(--muted);font-size:18px;line-height:1;transition:transform .15s}
 details.days[open] summary::after{transform:rotate(90deg)}
 .daygrid .dlab{font-size:12.5px;color:var(--muted);font-weight:500}
-.tagfields{display:flex;flex-direction:column;gap:14px}
 @media (max-width:820px){
   .field input,.field textarea,#q{font-size:16px}
   .app.editing{grid-template-rows:minmax(130px,26%) minmax(0,1fr)}
@@ -290,8 +294,7 @@ details.days[open] summary::after{transform:rotate(90deg)}
 .vfeat{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;list-style:none;padding:0;margin:0;font-size:14px;line-height:1.45}
 .vfeat li{display:flex;gap:6px;align-items:flex-start}
 .vfeat .femo{flex:none;color:var(--accent);margin-top:2px;line-height:0}
-.dllist{display:flex;flex-direction:column}.dchd{align-items:flex-start}.app .sec-edit .loccard textarea.locin.dtxt,.loccard textarea.locin.dtxt{resize:vertical;line-height:1.5;min-height:9em;max-height:none}.dlaway .dltag,.dlaway .dltag.off{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:color-mix(in srgb,var(--muted) 42%,transparent)}.dlaway .dlname,.dlaway .dlright,.dlaway .dlat{color:color-mix(in srgb,var(--muted) 42%,transparent);font-weight:400}.dlaway .dlchev{color:color-mix(in srgb,var(--muted) 42%,transparent)}.dlat{font-size:12.5px}.dwlab{font-size:12.5px;color:var(--muted);margin-right:2px}.dlrow{border-bottom:1px solid var(--line)}.dlhead{display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}div.dlhead{cursor:default}.dltag{flex:none;min-width:44px;text-align:center;font-size:11px;font-weight:700;border-radius:7px;padding:3px 6px;line-height:1.25;background:var(--accent-soft);color:var(--accent);white-space:nowrap}.dltag.off{background:var(--field);color:var(--muted)}.dlname{flex:1;min-width:0;font-size:14px;font-weight:500}.dlrow.on .dlname{font-weight:600}.dlright{flex:none;font-weight:600;font-size:13.5px}.dlchev{flex:none;width:14px;color:var(--muted);display:flex}.dlbody{margin:0 0 10px 54px}.dlic{display:flex;align-items:flex-start;gap:7px;font-size:13px;margin-top:4px}.dlic:first-child{margin-top:0}.dli{color:var(--accent);display:flex;margin-top:2px}.dlplist{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px;margin:6px 0 2px 20px}.dlpp{text-align:right}
-.evlist{display:flex;flex-direction:column;gap:8px}.evb{font-size:13px;font-weight:700;line-height:1.15}.evon{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:600}.evtag svg{color:var(--muted)}
+.dllist{display:flex;flex-direction:column}.dchd{align-items:flex-start}.app .sec-edit .loccard textarea.locin.dtxt,.loccard textarea.locin.dtxt{resize:vertical;line-height:1.5;min-height:9em;max-height:none}.dlaway .dltag,.dlaway .dltag.off{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:color-mix(in srgb,var(--muted) 42%,transparent)}.dlaway .dlname,.dlaway .dlright,.dlaway .dlat{color:color-mix(in srgb,var(--muted) 42%,transparent);font-weight:400}.dlaway .dlchev{color:color-mix(in srgb,var(--muted) 42%,transparent)}.dlat{font-size:12.5px}.dlrow{border-bottom:1px solid var(--line)}.dlhead{display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}div.dlhead{cursor:default}.dltag{flex:none;min-width:44px;text-align:center;font-size:11px;font-weight:700;border-radius:7px;padding:3px 6px;line-height:1.25;background:var(--accent-soft);color:var(--accent);white-space:nowrap}.dltag.off{background:var(--field);color:var(--muted)}.dlname{flex:1;min-width:0;font-size:14px;font-weight:500}.dlrow.on .dlname{font-weight:600}.dlright{flex:none;font-weight:600;font-size:13.5px}.dlchev{flex:none;width:14px;color:var(--muted);display:flex}.dlbody{margin:0 0 10px 54px}.dlic{display:flex;align-items:flex-start;gap:7px;font-size:13px;margin-top:4px}.dlic:first-child{margin-top:0}.dli{color:var(--accent);display:flex;margin-top:2px}.dlplist{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px;margin:6px 0 2px 20px}.dlpp{text-align:right}.evb{font-size:13px;font-weight:700;line-height:1.15}.evtag svg{color:var(--muted)}
 .vfeat li.cafecard{grid-column:1/-1;display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:2px 0 8px}.vfeat li.cafecard.ccbare{padding-bottom:10px}.cchead{display:flex;align-items:center;gap:10px}.ccbadge{width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}.cctitle{flex:1;min-width:0}.ccname{font-weight:600;font-size:15px;color:var(--accent);line-height:1.3}.ccloc{font-size:12.5px;color:var(--muted);line-height:1.35}.ccrow{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-top:6px}.ccrow:first-of-type{margin-top:8px}.ccic{color:var(--accent);display:flex;flex:none}
 .vfeat .fsub{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
 .sec-edit textarea{width:100%;border:1px solid transparent;border-radius:9px;background:var(--field);padding:9px 10px;line-height:1.45;resize:vertical;font-size:16px}
@@ -303,14 +306,11 @@ details.days[open] summary::after{transform:rotate(90deg)}
 .namesec.open .topsurch{display:none}
 .topdeal{display:inline-block;margin:6px 6px 0 0;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;color:var(--c-see);background:color-mix(in srgb,var(--c-see) 14%,transparent)}
 .namesec.open .topdeal{display:none}
-.foodmore{border:0;background:none;padding:0;color:var(--accent);font-weight:600;font-size:14px;cursor:pointer}
 .foodul{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
 .foodul li{margin:2px 0}.foodul{columns:2;column-gap:28px}.foodul li{break-inside:avoid;margin:0;padding:2px 0}.ccopen{flex-wrap:wrap}.ccweek{flex-basis:100%;padding-left:23px;font-size:12.5px;color:var(--muted)}.cccols{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:6px}.cccol{min-width:0}.ccit{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;padding:1px 0}.ccit .ccic{width:15px;flex:none;margin-top:2px}.ccit.ccgap{margin-top:8px}.cclist{columns:2;column-gap:16px;flex:1;min-width:0}.cclist>span{display:block;break-inside:avoid;padding:1px 0}.ccrow.cctop{align-items:flex-start}.ccrow.cctop .ccic{margin-top:2px}
 .foodul b{font-weight:400}
 .fvar{display:block;color:var(--muted);font-size:13px;line-height:1.4}
-.foodlist{margin:6px 0 0;font-size:14px;line-height:1.55}
 .namesec.open .placeasof,.all-open .placeasof{display:none}
-.menulink{display:inline-flex;flex-direction:column;align-items:center;gap:1px}
 .vempty{margin:0;font-size:13px;color:var(--muted)}
 .btag{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;white-space:nowrap;font-size:12px;font-weight:800;color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent);padding:3px 9px;border-radius:999px;line-height:1.3}
 .btag svg{flex:none}
@@ -352,8 +352,7 @@ details.days[open] summary::after{transform:rotate(90deg)}
 .dots i{border-bottom:2px dotted color-mix(in srgb,var(--muted) 40%,transparent);margin-bottom:5px;min-width:12px}
 .dots .dp{white-space:nowrap;justify-self:end;text-align:right}.dotsgap{height:14px}.dotshi{display:flex;justify-content:space-between;align-items:center}.dishbtn{border:0;background:none;padding:2px 4px;margin:-2px -4px -2px 0;color:var(--muted);opacity:.55;cursor:pointer;display:inline-flex}.dishbtn:hover,.dishbtn:focus-visible{opacity:1}.dishlist{display:flex;flex-wrap:wrap;gap:6px;max-height:50vh;overflow:auto;margin:4px 0 12px}.dishlist span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}.dots .dsub{color:var(--muted);font-size:13px}.dots .dn.dsub{padding-left:12px}.dots .dnote{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:-3px}.dots .dp.ask{font-style:italic;color:var(--muted)}
 .ohead{font-size:13px;font-weight:600;color:var(--fg);margin:14px -0px 8px;padding-top:12px;border-top:1px solid var(--line)}#sec-ohours .vlab{display:none}#sec-ohours.hasv .vlab{display:inline}#sec-ohours.hasv .lab:not(.vlab){display:none}.dotsh{font-size:13px;font-weight:700;margin:12px 0 2px}.dotsh:first-child{margin-top:0}
-.pghead{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;border:0;background:var(--field);color:var(--fg);padding:10px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-align:left}
-.pgit small{color:var(--muted);font-size:12px}.pgit.off .pgp{font-weight:600}
+.pgit small{color:var(--muted);font-size:12px}
 .pgtab td:first-child,.pgtab th:first-child{text-align:left}
 .item .name .btag{font-size:10.5px;padding:2px 7px;margin-left:6px;position:relative;top:-1px}
 .vname .btag{margin-left:8px;font-size:12px;position:relative;top:-2px}
@@ -367,14 +366,12 @@ details.days[open] summary::after{transform:rotate(90deg)}
 .dupbar{margin:10px 0 0;background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:14px}
 .dupbar p{margin:0 0 8px}
 .dupbar .dupbtns{display:flex;gap:8px}
-.fixable{cursor:pointer;border-radius:4px}
-.fixable:hover{background:var(--accent-soft)}
 .fixwrap{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:210;display:flex;align-items:flex-end;justify-content:center}
 .fixsheet{background:var(--panel);color:var(--fg);width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;max-height:80vh;overflow:auto}
 .fixq{margin:0 0 6px;font-weight:700;font-size:16px}
 .fixbtn{text-align:left;border:0;background:var(--field);border-radius:10px;padding:11px 12px;font:inherit;font-weight:600;color:var(--fg);cursor:pointer}
 .fixbtn.danger{color:var(--danger)}
-.fixrow{display:flex;gap:6px}.fixrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--field);color:var(--fg)}
+.fixrow{display:flex;gap:6px}
 .fixmove{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px}
 .fixclose{border:0;background:none;color:var(--accent);font:inherit;font-weight:600;padding:8px;cursor:pointer}
 #sec-cuisine{display:none!important}
@@ -415,7 +412,6 @@ details.days[open] summary::after{transform:rotate(90deg)}
 .sec-edit .chip.tag.rm{height:20px;width:20px;padding:0;justify-content:center;border-radius:50%;background:var(--field);border-color:transparent;color:var(--muted);font-size:13px;margin-left:2px}
 .tagsearch{position:relative}
 .findplace{background:var(--accent-soft);border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.findplace input:focus{outline:none;border-color:var(--accent)}
 .addrsearch{display:block;flex:1;min-width:0}
 .placedrop .sug{line-height:1.3}
 .placedrop .pn{display:block;font-weight:600}
@@ -497,11 +493,9 @@ details.days[open] summary::after{transform:rotate(90deg)}
   .attrib{display:none}
 }
 .vclose{margin:8px 0 0;font-size:14px;color:var(--muted)}
-.dline+.dline{margin-top:6px}
-.tpill{display:inline-block;font-size:12px;padding:0 7px;margin-right:6px;border-radius:999px;background:var(--field);color:var(--muted);vertical-align:1px}.dtabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}.dtlist .dline{margin:4px 0}
-.dealbtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:999px;flex:none}.dealbtn.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}.item .deal svg{vertical-align:-1px;margin-right:4px}.item .deal.deals{white-space:normal;overflow:visible;grid-column:1/-1;margin-top:-2px}.item .deals .dl1{margin-top:3px;display:flex;align-items:baseline;white-space:nowrap;min-width:0}.item .deals .tpill{flex:none}.item .deals .dln{overflow:hidden;text-overflow:ellipsis;min-width:0}.item .deals .dlp{flex:none;margin-left:4px}
-.pkwrap{position:relative}.typeline{scroll-margin-top:120px;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 6px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--fg);box-sizing:border-box}.typeline.on{border-color:var(--accent);background:var(--panel)}#form .typeline input.tpq,#form .typeline input.tpq:focus{flex:1;min-width:0;width:auto;height:auto;border:0;border-radius:0;background:transparent;outline:none;font:inherit;font-size:14px;color:var(--fg);padding:11px 0;margin:0;box-shadow:none}.typeline.on{box-shadow:0 0 0 3px var(--accent-soft)}.typeline .tpdone{flex:none}.typeline svg{flex:none;color:var(--muted)}.typeline.on>svg{display:none}.tplabel{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}#form input.cuisinein{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px}.tplist{max-height:320px;overflow:auto;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:0 12px 4px;background:var(--panel)}.tpnone{font-size:13px;color:var(--muted);margin:10px 0}.tpo{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:14px;text-align:left;cursor:pointer}.tpo.on{color:var(--accent);font-weight:600}.tpo .tpt{color:var(--accent)}.tpown{color:var(--accent);font-weight:600}.tphint{color:var(--muted);font-weight:400}
-.typeadd{display:inline-flex;align-items:center;gap:5px;margin-top:8px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}.tpdone{font:inherit;font-size:13px;font-weight:600;color:var(--accent);background:none;border:0;cursor:pointer;padding:4px}.tpq{width:100%;box-sizing:border-box;margin-bottom:8px}.tpbody{max-height:340px;overflow:auto}.tpgh{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:12px 0 2px}.tpchips .chip svg{margin-right:-2px}
+.dline+.dline{margin-top:6px}.dtabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.dealbtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:999px;flex:none}.item .deal svg{vertical-align:-1px;margin-right:4px}.item .deal.deals{white-space:normal;overflow:visible;grid-column:1/-1;margin-top:-2px}.item .deals .dl1{margin-top:3px;display:flex;align-items:baseline;white-space:nowrap;min-width:0}.item .deals .dln{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pkwrap{position:relative}.typeline{scroll-margin-top:120px;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 6px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--fg);box-sizing:border-box}.typeline.on{border-color:var(--accent);background:var(--panel)}#form .typeline input.tpq,#form .typeline input.tpq:focus{flex:1;min-width:0;width:auto;height:auto;border:0;border-radius:0;background:transparent;outline:none;font:inherit;font-size:14px;color:var(--fg);padding:11px 0;margin:0;box-shadow:none}.typeline.on{box-shadow:0 0 0 3px var(--accent-soft)}.typeline .tpdone{flex:none}.typeline svg{flex:none;color:var(--muted)}.typeline.on>svg{display:none}.tplabel{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}#form input.cuisinein{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px}.tplist{max-height:320px;overflow:auto;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:0 12px 4px;background:var(--panel)}.tpnone{font-size:13px;color:var(--muted);margin:10px 0}.tpo{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:14px;text-align:left;cursor:pointer}.tpo.on{color:var(--accent);font-weight:600}.tpo .tpt{color:var(--accent)}.tpown{color:var(--accent);font-weight:600}.tphint{color:var(--muted);font-weight:400}.tpdone{font:inherit;font-size:13px;font-weight:600;color:var(--accent);background:none;border:0;cursor:pointer;padding:4px}.tpq{width:100%;box-sizing:border-box;margin-bottom:8px}.tpbody{max-height:340px;overflow:auto}.tpgh{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:12px 0 2px}.tpchips .chip svg{margin-right:-2px}
 #form.tpopen .actions{display:none}
 .item .bestfor{color:var(--accent);font-weight:600;white-space:nowrap}.item .bestfor svg{vertical-align:-2px;margin-right:3px}
 .mtag{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;background:var(--field);color:var(--muted);vertical-align:1px}
@@ -520,10 +514,9 @@ details.days[open] summary::after{transform:rotate(90deg)}
 .ltaddr{margin:0}.ltmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:3px 0 0}
 .pt img,.lpt img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}.pt,.lpt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.lpt{cursor:grab}
 .pgrid[hidden]{display:none}
-#form>#loBanner{order:-100!important}#form>#loStrip{order:0!important;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;margin:0 0 8px;border-radius:10px;background:var(--field);color:var(--fg);font-size:13.5px;font-weight:600}#form>#loStrip.one{background:var(--accent-soft);color:var(--accent)}#form>#loStrip[hidden]{display:none}#loStrip{position:relative}.lostxt{display:flex;align-items:center;gap:6px;flex:1;min-width:0}.lossel option{background:var(--panel);color:var(--fg)}.lossel{color-scheme:light dark;flex:1;min-width:0;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;padding:2px 22px 2px 0;cursor:pointer;text-overflow:ellipsis}.lossel:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}.loschev{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;display:flex}.lobanner .ltab{color:var(--muted)}.lobanner .ltab.on{color:var(--accent)}.lodot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:2px}.lodiff{display:inline-flex;align-items:center;gap:8px;margin-left:8px;flex-wrap:wrap}.lotag{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}.lodiff .loreset{font-size:12px;text-decoration:underline;padding:0}.dlopts{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:2px 14px}.dlopts li{overflow-wrap:anywhere}.dwnote{font-size:12px;color:var(--muted);padding:0 2px}#form .dshared textarea.dtxt:not(:focus){color:var(--muted)}.lodiff.losm{font-size:11.5px;color:var(--muted);font-weight:500}#form .losame input:not(:focus),#form .losame textarea:not(:focus),#form textarea.losame:not(:focus),#form .losame .dcard,#form .losame .mrow,#form .losame .chip{color:var(--muted)}#form .losame input:not(:focus)::placeholder{color:var(--muted)}.lobanner{background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:9px 12px;margin:0 0 12px}.lobanner[hidden]{display:none}.lobanner .linkbtn{font-size:13px;text-decoration:underline;align-self:auto}
+#form>#loBanner{order:-100!important}#form>#loStrip{order:0!important;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;margin:0 0 8px;border-radius:10px;background:var(--field);color:var(--fg);font-size:13.5px;font-weight:600}#form>#loStrip.one{background:var(--accent-soft);color:var(--accent)}#form>#loStrip[hidden]{display:none}#loStrip{position:relative}.lostxt{display:flex;align-items:center;gap:6px;flex:1;min-width:0}.lossel option{background:var(--panel);color:var(--fg)}.lossel{color-scheme:light dark;flex:1;min-width:0;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;padding:2px 22px 2px 0;cursor:pointer;text-overflow:ellipsis}.lossel:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}.loschev{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;display:flex}.lobanner .ltab{color:var(--muted)}.lobanner .ltab.on{color:var(--accent)}.lodiff{display:inline-flex;align-items:center;gap:8px;margin-left:8px;flex-wrap:wrap}.lotag{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}.lodiff .loreset{font-size:12px;text-decoration:underline;padding:0}.dlopts{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:2px 14px}.dlopts li{overflow-wrap:anywhere}.dwnote{font-size:12px;color:var(--muted);padding:0 2px}#form .dshared textarea.dtxt:not(:focus){color:var(--muted)}.lodiff.losm{font-size:11.5px;color:var(--muted);font-weight:500}#form .losame input:not(:focus),#form .losame textarea:not(:focus),#form textarea.losame:not(:focus),#form .losame .dcard,#form .losame .mrow,#form .losame .chip{color:var(--muted)}#form .losame input:not(:focus)::placeholder{color:var(--muted)}.lobanner{background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:9px 12px;margin:0 0 12px}.lobanner[hidden]{display:none}.lobanner .linkbtn{font-size:13px;text-decoration:underline;align-self:auto}
 .loask{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-#dealsTxt.boxgone{display:none}
-.topdeal .tdh{display:block;font-weight:700}.topdeal .tdl{display:block;font-weight:500}.topdeal.multi{border-radius:10px;padding:5px 10px}
+#dealsTxt.boxgone{display:none}.topdeal .tdl{display:block;font-weight:500}.topdeal.multi{border-radius:10px;padding:5px 10px}
 </style>
 
 </head>
@@ -552,7 +545,6 @@ details.days[open] summary::after{transform:rotate(90deg)}
         <button type="button" class="fbtn" id="filtBtn" aria-expanded="false" aria-controls="filtPanel">Filters</button>
         <button type="button" class="fbtn" id="openBtn" aria-pressed="false">Open now</button>
         <button type="button" class="fbtn" id="dealTodayBtn" aria-pressed="false">Deals today</button>
-        <button type="button" class="fbtn dealbtn" id="dealShowBtn" aria-pressed="false" aria-label="Show each deal" title="Show each deal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4.172a2 2 0 0 0 .586 1.414l5.71 5.71a2.41 2.41 0 0 0 3.408 0l3.592 -3.592a2.41 2.41 0 0 0 0 -3.408l-5.71 -5.71a2 2 0 0 0 -1.414 -.586h-4.172a2 2 0 0 0 -2 2"/><path d="M18 19l1.592 -1.592a4.82 4.82 0 0 0 0 -6.816l-4.592 -4.592"/><path d="M7 10h-.01"/></svg></button>
         <div class="seg sortseg" id="sortSeg" role="group" aria-label="Sort places">
           <button type="button" data-sort="new" aria-pressed="true">Newest</button>
           <button type="button" data-sort="near" aria-pressed="false">Nearest</button>
@@ -990,33 +982,17 @@ function mustTry(d){var o=[];(d.tips||[]).forEach(function(t){var m=String(t).ma
 function withMust(d,list){var mt=mustTry(d);if(!mt.length)return list;var mk=mt.map(norm);return mt.concat((list||[]).filter(function(x){var n=norm(x);return !mk.some(function(k){return k===n||n.indexOf(k)>=0||k.indexOf(n)>=0})}))}
 // ---- fixes (for one place) ----
 // A fix is keyed "section|tag key": d = leave out, r = new wording, m = move to section
-var FIX_KEYS=['types','vibe','features','food','tips'],FIX_NAMES={types:'Type',cuisine:'Type',vibe:'Vibe',features:'Features',food:'Food & drinks',tips:'Good to know'};
-function cleanFix(f){var o={d:{},r:{},m:{},t:{}};if(!f||typeof f!=='object')return o;
-  if(f.t&&typeof f.t==='object')Object.keys(f.t).slice(0,300).forEach(function(k){if(typeof f.t[k]==='string'&&f.t[k].length<120)o.t[k]=f.t[k]});
-  ['d','r','m'].forEach(function(t){var src=f[t];if(src&&typeof src==='object')Object.keys(src).slice(0,300).forEach(function(k){if(typeof k==='string'&&k.length<120&&/^[a-z]+\|/.test(k)){var v=src[k];if(t==='d')o.d[k]=1;else if(typeof v==='string'&&v.length<120&&(t==='r'||FIX_KEYS.indexOf(v)>=0))o[t][k]=v}})});return o}
-// the app no longer learns rules across places; any rules it saved before are deleted
-try{localStorage.removeItem('place-pins:learn')}catch(e){}
-function dropLearnRemote(){try{var ld=FB.user&&FB.fs?FB.fs.collection('users').doc(FB.user.uid).collection('meta').doc('learn'):null;if(ld&&ld.delete)ld.delete().catch(function(){})}catch(e){}}
-function fixKey(key,t){return (key==='cuisine'?'types':key)+'|'+tagKey(t)}
-function fixFind(kind,k,d){var ps=[d&&d.fix];for(var i=0;i<ps.length;i++){var R=ps[i];if(R&&R[kind]&&k in R[kind])return R[kind][k]}return undefined}
-// apply fixes to one section's list; moved items are returned separately
-function applyFix(key,list,d){
-  var out=[],moved=[];
-  (list||[]).forEach(function(t){var k=fixKey(key,t);
-    if(fixFind('d',k,d))return;
-    var nw=fixFind('r',k,d);if(typeof nw==='string'){if(!nw)return;t=nw}
-    var mv=fixFind('m',k,d);if(mv&&mv!==key){moved.push([mv,t]);return}
-    if(out.map(norm).indexOf(norm(t))<0)out.push(t)});
-  return {list:out,moved:moved};
-}
-function addTo(d,key,t){d[key]=d[key]||[];if(d[key].map(norm).indexOf(norm(t))<0)d[key]=d[key].concat([t])}
-// after a box changes: fixes for that box, plus anything other boxes move into it
-function fixSection(key){
-  if(!E||FIX_KEYS.indexOf(key)<0)return;var d=E.data;
-  var r=applyFix(key,d[key],d);d[key]=r.list;r.moved.forEach(function(m){addTo(d,m[0],m[1])});
-  FIX_KEYS.forEach(function(k2){if(k2===key)return;var rw=rawOf(k2);if(rw==null||!rw.trim())return;
-    applyFix(k2,parseTagText(k2,rw),d).moved.forEach(function(m){if(m[0]===key)addTo(d,key,m[1])})});
-}
+// Fixes made with the old tap-a-tag sheet (rename / move / remove for one place) are undone:
+// each word goes back to how it reads in your box. Only works where the box text is still saved.
+function undoFixes(o,fx){var K=function(sec,t){return sec+'|'+tagKey(t)},lists=function(sec){return sec==='types'?['types','cuisine']:[sec]};
+  var orig={},origOf=function(sec){if(sec in orig)return orig[sec];var t=o.raw&&o.raw[sec];var r=[];if(t&&String(t).trim()){var e0=E;E=null;try{r=parseTagText(sec,t)||[]}catch(e){r=[]}finally{E=e0}}return orig[sec]=r};
+  var find=function(k){var sec=k.split('|')[0];return origOf(sec).filter(function(t){return K(sec,t)===k})[0]||null};
+  var listFor=function(sec,t){if(sec!=='types')return sec;try{return findCuisines(t).length?'cuisine':'types'}catch(e){return 'types'}};
+  var add=function(key,t){o[key]=o[key]||[];if(o[key].map(norm).indexOf(norm(t))<0)o[key]=o[key].concat([t])};
+  var dropK=function(keys,k){var tk=k.split('|')[1];keys.forEach(function(key){if(Array.isArray(o[key]))o[key]=o[key].filter(function(x){return tagKey(x)!==tk})})};
+  Object.keys(fx.d||{}).forEach(function(k){var t=find(k);if(t)add(listFor(k.split('|')[0],t),t)});
+  Object.keys(fx.r||{}).forEach(function(k){var sec=k.split('|')[0],t=find(k),nw=fx.r[k];if(!t)return;if(typeof nw==='string'&&nw)lists(sec).forEach(function(key){if(Array.isArray(o[key]))o[key]=o[key].filter(function(x){return norm(x)!==norm(nw)})});add(listFor(sec,t),t)});
+  Object.keys(fx.m||{}).forEach(function(k){var sec=k.split('|')[0],to=fx.m[k],t=find(k);if(typeof to!=='string'||!/^(types|vibe|features|food|tips)$/.test(to))return;dropK(lists(to),k);if(t)add(listFor(sec,t),t)})}
 // ---- already saved? merge ----
 function nameToks(n){return norm(n).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w&&!/^(?:the|and|co|cafe|bakery|restaurant|bar|kitchen|eatery|house|shop|store|studio|melbourne|sydney)$/.test(w)})}
 function findDup(d){
@@ -1072,7 +1048,7 @@ function inSeason(z,now){now=now||new Date();var md=('0'+(now.getMonth()+1)).sli
 // the hours that apply right now: seasonal hours replace the usual ones during their dates
 function hoursNow(p,now){var z=(p.season||[]).filter(function(x){return inSeason(x,now)})[0];return z?z.h:(p.hours||{})}
 // boxes a location can have its own version of ("Only Chadstone" while editing)
-var OV_KEYS=['desc','phone','url','book','menu','mlinks','menuAt','prices','food','foodAt','fsrc','vibe','features','tips','time','deals','events','dealc','evc','price','dishes'];
+var OV_KEYS=['desc','phone','url','book','menu','mlinks','prices','food','fsrc','vibe','features','tips','time','deals','events','dealc','evc','price','dishes'];
 
 function cleanOv(o){var r={};if(!o||typeof o!=='object')return r;OV_KEYS.forEach(function(k){if(k in o&&o[k]!==undefined)r[k]=JSON.parse(JSON.stringify(o[k]))});if(o.raw&&typeof o.raw==='object'){var rw=cleanRaw(o.raw);if(Object.keys(rw).length)r.raw=rw}if(JSON.stringify(r).length>60000)return {};return r}
 function hasOv(l){return !!(l&&l.ov&&Object.keys(l.ov).length)}
@@ -1095,18 +1071,18 @@ function suburbOf(a){var ps=String(a||'').split(/\s*,\s*/).filter(Boolean).filte
 function allLocs(d){var main={i:-1,n:d.locName||suburbOf(d.loc)||'Main',loc:d.loc||'',lat:d.lat,lng:d.lng,hours:d.hours||{},own:true};
   return [main].concat((d.locs||[]).map(function(l,i){var lht=locHoursText(l),hh=null;if(lht){var tmp={hours:{},kitchen:{},ohours:[],season:[],tips:[]};applyAllHours(tmp,lht);if(DAYS.some(function(x){return (tmp.hours[x]||'').trim()}))hh=tmp.hours}return {i:i,n:l.n||suburbOf(l.loc)||'Location '+(i+2),loc:l.loc,lat:l.lat,lng:l.lng,hours:hh||d.hours||{},own:!!hh}}))}
 function nearestLoc(d){if(!ME||!(d.locs||[]).length)return d;var best=d,bm=distM(ME,d);(d.locs||[]).forEach(function(l){if(l.lat==null)return;var m=distM(ME,l);if(m<bm){bm=m;best={lat:l.lat,lng:l.lng,loc:l.loc,name:d.name}}});return best}
-function clean(id,x){
+function clean(id,x){var o=clean0(id,x);if(o&&x&&x.fix&&typeof x.fix==='object')try{undoFixes(o,x.fix)}catch(e){}return o}
+function clean0(id,x){
   var lat=Number(x.lat),lng=Number(x.lng);
   if(!isFinite(lat)||!isFinite(lng))return null;
-  var r=Math.round(Number(x.rating)||0);
   var types=oneType(Array.isArray(x.types)?cleanFood(x.types,6):typesFromOld(x));
-  return {id:id,name:String(x.name||''),types:types,cat:types.length?typeColor(types[0]):'other',status:x.status==='been'?'been':'want',
-    rating:Math.max(0,Math.min(5,r)),price:Math.max(0,Math.min(4,Math.round(Number(x.price)||0))),photos:cleanPhotos(x.photos),menus:cleanMenus(x.menus),events:cleanEvents(x.events),dealc:cleanCards(x.dealc),evc:cleanCards(x.evc),fix:cleanFix(x.fix),desc:typeof x.desc==='string'?x.desc.slice(0,240):'',prices:cleanPrices(x.prices),food:x.fsrc==='menu'?cleanFood(x.food,20):[],cuisine:cleanFood(x.cuisine,12),vibe:cleanFood(x.vibe,12),features:cleanFood(x.features,20,140).map(function(f){return /^booths?$/i.test(f)?'Booth seating':f}),time:String(x.time||'').slice(0,40),tips:cleanTips(x.tips),
-    notes:String(x.notes||''),url:String(x.url||''),book:String(x.book||''),menu:firstMenuLink(cleanMLinks(x.mlinks,x.menu,x.mlk)),mlinks:cleanMLinks(x.mlinks,x.menu,x.mlk),menuAt:Number(x.menuAt)||0,foodAt:Number(x.foodAt)||0,editedAt:Number(x.editedAt)||0,phone:String(x.phone||''),raw:(function(r){if(x.fsrc!=='menu')delete r.food;return r})(cleanRaw(x.raw)),hours:cleanDays(x.hours),kitchen:cleanDays(x.kitchen),ohours:cleanOHours(x.ohours),deals:cleanDays(x.deals),
-    lat:lat,lng:wrapLng(lng),loc:String(x.loc||''),locName:String(x.locName||'').slice(0,40),locs:cleanLocs(x.locs),hnotes:cleanHNotes(x.hnotes),season:cleanSeason(x.season),fsrc:x.fsrc==='menu'?'menu':'',dishes:cleanDishes(x.dishes),ts:Number(x.ts)||0};
+  var o={id:id,name:String(x.name||''),types:types,cat:types.length?typeColor(types[0]):'other',
+    price:Math.max(0,Math.min(4,Math.round(Number(x.price)||0))),photos:cleanPhotos(x.photos),menus:cleanMenus(x.menus),events:cleanEvents(x.events),dealc:cleanCards(x.dealc),evc:cleanCards(x.evc),desc:typeof x.desc==='string'?x.desc.slice(0,240):'',prices:cleanPrices(x.prices),food:x.fsrc==='menu'?cleanFood(x.food,20):[],cuisine:cleanFood(x.cuisine,12),vibe:cleanFood(x.vibe,12),features:cleanFood(x.features,20,140).map(function(f){return /^booths?$/i.test(f)?'Booth seating':f}),time:String(x.time||'').slice(0,40),tips:cleanTips(x.tips),
+    url:String(x.url||''),book:String(x.book||''),menu:firstMenuLink(cleanMLinks(x.mlinks,x.menu,x.mlk)),mlinks:cleanMLinks(x.mlinks,x.menu,x.mlk),editedAt:Number(x.editedAt)||0,phone:String(x.phone||''),raw:(function(r){if(x.fsrc!=='menu')delete r.food;return r})(cleanRaw(x.raw)),hours:cleanDays(x.hours),kitchen:cleanDays(x.kitchen),ohours:cleanOHours(x.ohours),deals:cleanDays(x.deals),
+    lat:lat,lng:wrapLng(lng),loc:String(x.loc||''),locName:String(x.locName||'').slice(0,40),locs:cleanLocs(x.locs),hnotes:cleanHNotes(x.hnotes),season:cleanSeason(x.season),fsrc:x.fsrc==='menu'?'menu':'',dishes:cleanDishes(x.dishes),ts:Number(x.ts)||0};if(typeof x.notes==='string'&&x.notes.trim())o.notes=x.notes;return o;
 }
-function payload(p){return JSON.parse(JSON.stringify({name:p.name||'',types:oneType(p.types),cat:placeColor(p),status:p.status||'want',rating:p.rating||0,price:p.price||0,photos:cleanPhotos(p.photos),menus:cleanMenus(p.menus),events:cleanEvents(p.events),dealc:cleanCards(p.dealc),evc:cleanCards(p.evc),desc:String(p.desc||'').replace(/\s+/g,' ').trim().slice(0,240),fix:cleanFix(p.fix),prices:cleanPrices(p.prices).map(function(g){return {n:g.n,w:g.w,it:g.it.map(function(r){return {a:r[0],b:r[1],c:r[2]}})}}),food:p.food||[],cuisine:p.cuisine||[],vibe:p.vibe||[],features:p.features||[],time:p.time||'',tips:p.tips||[],notes:p.notes||'',url:p.url||'',
-  book:p.book||'',menu:firstMenuLink(cleanMLinks(p.mlinks,p.menu)),mlinks:cleanMLinks(p.mlinks,p.menu),menuAt:p.menuAt||0,foodAt:p.foodAt||0,editedAt:p.editedAt||0,phone:p.phone||'',raw:cleanRaw(p.raw),hours:cleanDays(p.hours),kitchen:cleanDays(p.kitchen),ohours:cleanOHours(p.ohours),deals:cleanDays(p.deals),lat:p.lat,lng:p.lng,loc:p.loc||'',locName:p.locName||'',locs:cleanLocs(p.locs),hnotes:cleanHNotes(p.hnotes),season:cleanSeason(p.season),fsrc:p.fsrc==='menu'?'menu':'',dishes:cleanDishes(p.dishes),ts:p.ts||Date.now()}))}
+function payload(p){return JSON.parse(JSON.stringify({name:p.name||'',types:oneType(p.types),cat:placeColor(p),price:p.price||0,photos:cleanPhotos(p.photos),menus:cleanMenus(p.menus),events:cleanEvents(p.events),dealc:cleanCards(p.dealc),evc:cleanCards(p.evc),desc:String(p.desc||'').replace(/\s+/g,' ').trim().slice(0,240),prices:cleanPrices(p.prices).map(function(g){return {n:g.n,w:g.w,it:g.it.map(function(r){return {a:r[0],b:r[1],c:r[2]}})}}),food:p.food||[],cuisine:p.cuisine||[],vibe:p.vibe||[],features:p.features||[],time:p.time||'',tips:p.tips||[],notes:p.notes||undefined,url:p.url||'',
+  book:p.book||'',menu:firstMenuLink(cleanMLinks(p.mlinks,p.menu)),mlinks:cleanMLinks(p.mlinks,p.menu),editedAt:p.editedAt||0,phone:p.phone||'',raw:cleanRaw(p.raw),hours:cleanDays(p.hours),kitchen:cleanDays(p.kitchen),ohours:cleanOHours(p.ohours),deals:cleanDays(p.deals),lat:p.lat,lng:p.lng,loc:p.loc||'',locName:p.locName||'',locs:cleanLocs(p.locs),hnotes:cleanHNotes(p.hnotes),season:cleanSeason(p.season),fsrc:p.fsrc==='menu'?'menu':'',dishes:cleanDishes(p.dishes),ts:p.ts||Date.now()}))}
 function loadLocal(){
   var m=new Map();
   try{var arr=JSON.parse(localStorage.getItem(LS_KEY)||'[]');arr.forEach(function(x){var p=clean(x.id||('p_'+Math.random().toString(36).slice(2)),x);if(p)m.set(p.id,p)})}catch(e){}
@@ -1726,7 +1702,7 @@ var TAGS={
   food:{label:'Dishes & drinks',max:40,len:48,eatOnly:true,sugN:12,ph:'What to eat and drink',
     sug:['Cocktails','Wine','Beer','Coffee','Dumplings','Burgers','Pizza','Pasta','Seafood','Oysters','Sushi','Ramen','Tacos','Steak','Dessert','Crepes','Brunch','Gelato']},
   vibe:{label:'Vibe',max:12,eatOnly:false,sugN:14,ph:'What\u2019s it like?',
-    sug:['Date night','Casual','Lively','Cosy','Fancy','Late night','Rooftop','Outdoor seating','Great views','Good for groups','Live music','Hidden gem','Cheap eats','Quick bite']},
+    sug:['Date night','Casual','Lively','Cosy','Fancy','Late night','Rooftop','Outdoor seating','Great views','Group dining','Live music','DJs','Hidden gem','Cheap eats','Quick bite']},
   features:{label:'Features',max:20,len:120,eatOnly:false,sugN:12,ph:'What do they have?',sug:['Pool','Hot mineral pools','Cold plunges','Saunas','Steam rooms','Spa treatments','Massages','Private bathing','Yoga','Pool tables','Arcade games','Dance floor','Beer garden','Private rooms','Playground']},
   tips:{label:'Good to know',max:40,eatOnly:false,sugN:8,ph:'Write anything useful',len:200,
     sug:['BYO','Cash only','Card only','Bookings recommended','Walk-ins only','Queue early','Kid friendly','Dog friendly','Wheelchair accessible','Vegan options','Gluten free options','Vegetarian options','Free wifi','Free parking','Kitchen closes early','Open late','Happy hour','Minimum spend','Set menu only','Cakeage fee']}
@@ -1744,7 +1720,7 @@ function searchExtras(p){
 }
 function dishHay(p){var have=(p.food||[]).concat(String((p.raw&&p.raw.food)||'').split('\n')).map(norm);return (p.dishes||[]).filter(function(d){return have.indexOf(norm(d.n))>=0}).map(function(d){return d.n+' '+d.a.join(' ')+' '+d.t.join(' ')}).join(' ')}
 function placeHay(p){
-  return norm([p.name,dishHay(p),(p.dealc||[]).map(function(c){return [c.n,c.i,c.o,c.xc,c.x].join(' ')}).join(' '),p.desc||'',p.notes,p.loc,(p.raw&&p.raw.food)||'',(p.features||[]).join(' '),p.types.join(' '),p.food.join(' '),p.cuisine.join(' '),p.vibe.join(' '),(p.tips||[]).join(' '),
+  return norm([p.name,dishHay(p),(p.dealc||[]).concat(p.evc||[]).map(function(c){return [c.n,c.i,c.o,c.xc,c.x].join(' ')}).join(' '),p.desc||'',p.notes,p.loc,p.locName||'',(p.locs||[]).map(function(l){return (l.n||'')+' '+(l.loc||'')}).join(' '),(p.raw&&p.raw.food)||'',(p.raw&&p.raw.menutxt)||'',(p.raw&&p.raw.vibe)||'',(p.features||[]).join(' '),p.types.join(' '),p.food.join(' '),p.cuisine.join(' '),p.vibe.join(' '),(p.tips||[]).join(' '),
     searchExtras(p),DAYS.map(function(d){return dealOn(p,d)}).join(' '),(p.prices||[]).map(function(g){return g.n+' '+g.it.map(function(r){return r[0]}).join(' ')}).join(' '),p.phone].join(' '));
 }
 function hasTag(arr,f){return f==='all'||(arr||[]).some(function(x){return x.toLowerCase()===f})}
@@ -1807,7 +1783,7 @@ function dealQuery(q){
   if(!gen&&!(days&&rest.length))return null;
   return {days:days||DAYS.slice(),rest:rest,gen:gen,lab:lab};
 }
-function dqDayOf(p,dq){for(var i=0;i<dq.days.length;i++){var x=dq.days[i],t=norm(dealOn(p,x));if(t&&dq.rest.every(function(r){return t.indexOf(r)>=0||t.indexOf(sing(r))>=0}))return x}return null}
+function dqDayOf(p,dq){var t0=DAYS.indexOf(todayKey()),ds=dq.days.slice().sort(function(a,b){return (DAYS.indexOf(a)-t0+7)%7-(DAYS.indexOf(b)-t0+7)%7});for(var i=0;i<ds.length;i++){var x=ds[i],t=norm(dealOn(p,x));if(t&&dq.rest.every(function(r){return t.indexOf(r)>=0||t.indexOf(sing(r))>=0}))return x}return null}
 // "open late", "late night fri", "$$", "cheap", "splurge" in the search box
 var PRICE_Q=[[1,/^(?:\$|cheap|cheapest|budget|inexpensive|affordable|cheap eats)$/],[2,/^(?:\$\$|mid[- ]?range|moderate|moderately priced)$/],[3,/^(?:\$\$\$|pricey|expensive|upmarket|upscale|fancy)$/],[4,/^(?:\$\$\$\$|splurge|luxury|fine dining|special occasion)$/]];
 function searchParts(q){
@@ -1833,7 +1809,7 @@ function visiblePlaces(){
     if(!hasTag(p.cuisine,S.fCuisine)||!hasFoodGroup(p,S.fFood)||!hasTag(p.vibe,S.fVibe)||!hasTag(tipTags(p),S.fTips))return false;
     if(S.fFoodQ){var fq=norm(S.fFoodQ);if(!p.food.some(function(f){return norm(f).indexOf(fq)>=0})&&!(p.tips||[]).some(function(t){return /^dietary\b|vegan|vegetarian|gluten|dairy|nut[- ]free|halal|kosher|coeliac/i.test(t)&&norm(t).indexOf(fq)>=0}))return false}
     if(S.fDeal!=='all'&&!dealOn(p,S.fDeal))return false;
-    if(S.fOpen&&!isOpenNow(p))return false;
+    if(S.fOpen&&!((p.locs||[]).length?allLocs(p).some(function(x){return x.hours&&isOpenNow({hours:x.hours})}):isOpenNow(p)))return false;
     if(S.fDealToday&&!dealOn(p,todayKey()))return false;
     if(sp.price&&p.price!==sp.price)return false;
     if(sp.late&&!lateOn(p,sp.late))return false;
@@ -1866,15 +1842,15 @@ function cardFood(food,raw){
   });
   return out;
 }
-function stars(n){return '★★★★★'.slice(0,n)}
 function itemEl(p){
-  var li=el('li'),b=el('button','item'+(p.id===S.selId?' on':''));
+  var li=el('li'),b=el('button','item'+(SEL?' pick'+(SEL.has(p.id)?' picked':''):(p.id===S.selId?' on':'')));if(SEL)b.setAttribute('aria-pressed',SEL.has(p.id)?'true':'false');
   b.type='button';b.dataset.id=p.id;
   var dot=el('span','dot');dot.style.background='var(--c-'+placeColor(p)+')';
   var body=el('div');
   var nmEl=el('div','name',(p.name||'').trim()||'Untitled place'),cbt=bookTagEl(p),cst=sellTagEl(p),cmt=minTagEl(p);if(p.price)nmEl.appendChild(priceEl(p.price));if(p.time){var ctm=el('span','ptime',shortTime(p.time));ctm.setAttribute('aria-label','Time needed '+p.time);nmEl.appendChild(ctm)}if(cbt)nmEl.appendChild(cbt);if(cst)nmEl.appendChild(cst);if(cmt)nmEl.appendChild(cmt);body.appendChild(nmEl);
   // several locations: the nearest one after the name ("Bar Totti's · Chadstone"), and its address below
   var nlc=null;if(ME&&(p.locs||[]).length){allLocs(p).forEach(function(x){if(x.lat==null)return;var m=distM(ME,x);if(!nlc||m<nlc.m)nlc={l:x,m:m}})}
+  var qn=(p.locs||[]).length&&S.q?norm(searchParts(S.q).rest||S.q).trim():'';if(qn){var qm=allLocs(p).filter(function(x){return norm((x.n||'')+' '+(x.loc||'')).indexOf(qn)>=0})[0];if(qm)nlc={l:qm,m:ME&&qm.lat!=null?distM(ME,qm):0}}
   if(nlc){var nls=el('span','nmloc',' \u00b7 '+nlc.l.n);nmEl.insertBefore(nls,nmEl.firstChild.nextSibling)}
   // the address, then cuisine and type under it ("Chinese · Dumpling house")
   var cu=hasFood(p.types)?p.cuisine.slice(0,2):[],tl=p.types[0]?typeLabel(p.types[0]):'';
@@ -1889,15 +1865,20 @@ function itemEl(p){
     var fl=el('div','ifood');bf.forEach(function(x,i){var b=el('span','bestfor');b.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/><path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889"/><path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889"/></svg>';b.appendChild(el('span','sr-only','Best for '));b.appendChild(document.createTextNode(x));fl.appendChild(b);if(i<bf.length-1||cf.length)fl.appendChild(document.createTextNode(', '))});
     var more=Math.max(0,cf.length-Math.max(1,5-bf.length));fl.appendChild(document.createTextNode(cf.slice(0,Math.max(1,5-bf.length)).join(', ')+(more?' +'+more+' more':'')));body.appendChild(fl);
   }
+  var ohh=nlc?nlc.l.hours:p.hours;if(ohh&&DAYS.some(function(x){return ohh[x]})){var oon=isOpenNow({hours:ohh}),onx=openNote({hours:ohh}),orow=el('div','lopen');orow.appendChild(el('span',oon?'vlopen':'vlshut',oon?'Open':'Closed'));if(onx)orow.appendChild(document.createTextNode(' \u00b7 '+onx));body.appendChild(orow)}
   var sc=todaySurcharges(p);if(sc.length)body.appendChild(el('div','surch',sc.join(', ')+' today'));
   var cdq=dealQuery(searchParts(S.q).rest),dk=cdq&&dqDayOf(p,cdq)||(S.fDeal!=='all'?S.fDeal:todayKey()),deal=dealOn(p,dk);
   if(deal){var dl0=dealLines(dealParts(p,dk).map(dealShort).filter(Boolean)),dwhen=dk===todayKey()?'today':dk===DAYS[(DAYS.indexOf(todayKey())+1)%7]&&cdq?'tomorrow':'on '+DAY_SHORT[dk];
-    if(S.showDeals){var dbx=el('div','deal deals');dl0.forEach(function(f){var ln=el('div','dl1');if(f.sub)ln.appendChild(el('span','tpill',f.sub));var pm=f.main.match(/^(.*?)\s+(\$[\d.,]+(?:\s*-\s*\$[\d.,]+)?(?:\s+(?:each|per person))?)$/);ln.appendChild(el('span','dln',pm?pm[1]:f.main));if(pm)ln.appendChild(el('span','dlp',pm[2]));ln.title=(f.sub?f.sub+' ':'')+f.main;dbx.appendChild(ln)});var fullDeals=dbx}
-    else{var dc=el('div','deal');dc.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=\"M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/><path d=\"M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z\"/></svg>';dc.appendChild(document.createTextNode(dl0.length+(dl0.length===1?' deal ':' deals ')+dwhen));body.appendChild(dc)}}
+    // each of the day's deals on its own short line: "Don Day · 15% off"
+    // deals added as cards: name and price, like on the place page
+    var dki=DAYS.indexOf(dk),cit=(p.dealc||[]).length?dealCardItems(p).filter(function(it){return it.days.indexOf(dki)>=0&&!it.away}):[];if(cit.length)dl0=cit.map(function(it){return {sub:'',main:it.name+(it.price?' '+it.price:''),nm:it.name,pr:it.price}});
+    var dbx=el('div','deal dealsl');dl0.forEach(function(f,k){var ln=el('div','dl1');if(k===0){var ic=el('span','dlic');ic.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z"/></svg>';ln.appendChild(ic)}else ln.appendChild(el('span','dlic'));
+      var pm=f.nm!=null?[0,f.nm,f.pr]:f.main.match(/^(.*?)\s+(\$[\d.,]+(?:\s*[-–]\s*\$[\d.,]+)?(?:\s+(?:each|per person|pp))?)$/);var dup=pm&&pm[2]&&norm(pm[1]).indexOf(norm(String(pm[2]).replace(/\.00\b/g,'')))>=0;var tx=(f.sub?f.sub+' ':'')+(pm?pm[1]+(pm[2]&&!dup?' · '+pm[2]:''):f.main);ln.appendChild(el('span','dln',tx));ln.title=tx;dbx.appendChild(ln)});
+    if(dwhen!=='today')dbx.appendChild(el('div','dlwhen',cap1(dwhen)));body.appendChild(dbx)}
   var meta=el('div','meta');
   if(ME){var tt=el('span','dist');travelTimes(distM(ME,nearestLoc(p))).forEach(function(x){tt.appendChild(el('span',null,x))});meta.appendChild(tt)}
   if(p.photos&&p.photos.length){var th=document.createElement('img');th.className='thumb';th.src=p.photos[0].t;th.alt='';b.appendChild(th);b.classList.add('hasthumb')}else{b.appendChild(el('span','thumb'));b.classList.add('hasthumb')}
-  b.appendChild(body);b.appendChild(meta);if(typeof fullDeals!=='undefined'&&fullDeals)b.appendChild(fullDeals);li.appendChild(b);return li;
+  b.appendChild(body);b.appendChild(meta);li.appendChild(b);return li;
 }
 function tagCounts(key){
   var m=new Map();
@@ -1963,6 +1944,7 @@ function renderList(){
   }
   arr.forEach(function(p){ul.appendChild(itemEl(p))});
   ppWords(ul);
+  if(SEL){SEL.forEach(function(id){if(!S.places.has(id))SEL.delete(id)});if(!SEL.size)selEnd();else paintSelBar()}
 }
 /* ---------- same wording across places ---------- */
 function tagKey(t){return norm(String(t)).replace(/&/g,' and ').split(/[\s\-\/]+/).map(sing).join(' ').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim()}
@@ -2035,8 +2017,61 @@ function refilter(fit){renderFilters();renderList();invalidate();if(fit)fitPlace
 $('list').addEventListener('click',function(e){
   if(e.target.closest('#emptyClear')){clearFilters();S.q='';$('q').value='';$('qClear').hidden=true;refilter(true);return}
   var b=e.target.closest('.item');if(!b)return;
+  if(selHeld){var hid=selHeld;selHeld=false;if(hid===b.dataset.id)return}
+  if(SEL){selToggle(b.dataset.id);return}
   openPlace(b.dataset.id);
 });
+// ---- selecting several places: press and hold a place (right-click on a computer) ----
+var SEL=null,selHeld=false;
+function selStart(id){SEL=new Set();SEL.add(id);$('listView').classList.add('selmode');renderList();paintSelBar()}
+function selEnd(){SEL=null;$('listView').classList.remove('selmode');var sb=$('selBar');if(sb)sb.hidden=true;renderList()}
+function selToggle(id){if(!SEL)return;if(SEL.has(id))SEL.delete(id);else SEL.add(id);if(!SEL.size){selEnd();return}var b=document.querySelector('#list .item[data-id="'+id+'"]');if(b){b.classList.toggle('picked',SEL.has(id));b.setAttribute('aria-pressed',SEL.has(id)?'true':'false')}paintSelBar()}
+(function(){var t=null,sx=0,sy=0,lst=$('list');var stop=function(){clearTimeout(t);t=null};
+  lst.addEventListener('pointerdown',function(e){var b=e.target.closest('.item');if(!b||e.button>0)return;sx=e.clientX;sy=e.clientY;stop();t=setTimeout(function(){t=null;selHeld=b.dataset.id;if(navigator.vibrate)navigator.vibrate(15);if(SEL)selToggle(b.dataset.id);else selStart(b.dataset.id)},500)});
+  lst.addEventListener('pointermove',function(e){if(t&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8))stop()});['pointerup','pointercancel','pointerleave'].forEach(function(ev){lst.addEventListener(ev,stop)});
+  // the tap that ends a hold may land on a redrawn row, so the 'ignore next tap' only lasts a moment
+  lst.addEventListener('pointerup',function(){if(selHeld)setTimeout(function(){selHeld=false},400)});
+  lst.addEventListener('contextmenu',function(e){var b=e.target.closest('.item');if(!b)return;e.preventDefault();if(t){stop();return}if(SEL)selToggle(b.dataset.id);else selStart(b.dataset.id)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&SEL&&!document.querySelector('.fixwrap'))selEnd()})})();
+function paintSelBar(){var sb=$('selBar');if(!sb){sb=el('div','selbar');sb.id='selBar';sb.setAttribute('role','toolbar');sb.setAttribute('aria-label','Selected places')}
+  var lv=$('listView');if(sb.parentNode!==lv)lv.appendChild(sb);
+  sb.hidden=!SEL;if(!SEL)return;sb.textContent='';var n=SEL.size,vis=visiblePlaces();
+  var mk=function(cls,ico,lab,fn,aria){var b=el('button','selb '+cls);b.type='button';b.innerHTML=ico;b.appendChild(el('span',null,lab));if(aria)b.setAttribute('aria-label',aria);b.addEventListener('click',fn);return b};
+  var top=el('div','seltop');top.appendChild(el('span','selcnt',n+' selected'));
+  var all=el('button','linkbtn selall',vis.every(function(p){return SEL.has(p.id)})?'Select none':'Select all');all.type='button';all.addEventListener('click',function(){if(vis.every(function(p){return SEL.has(p.id)})){selEnd();return}vis.forEach(function(p){SEL.add(p.id)});renderList();paintSelBar()});top.appendChild(all);
+  var acts=el('div','selacts');
+  acts.appendChild(mk('','<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M18 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg>','Share list',function(){selShare()}));
+  var cb=mk('','<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M19 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 7v12h4"/><path d="M19 17v-12h-4"/><path d="M13 7l2 -2l-2 -2"/><path d="M11 17l-2 2l2 2"/></svg>','Compare',function(){selCompare()});if(n<2){cb.disabled=true;cb.title='Pick 2 or more to compare'}acts.appendChild(cb);
+  var db=mk('seldel','<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/></svg>','Delete',function(){if(!db.dataset.arm){db.dataset.arm='1';db.querySelector('span').textContent='Tap again to delete '+n;setTimeout(function(){if(db.isConnected){delete db.dataset.arm;db.querySelector('span').textContent='Delete'}},3500);return}selDelete()});acts.appendChild(db);
+  var x=mk('selx','<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>','',function(){selEnd()},'Stop selecting');
+  top.appendChild(x);sb.appendChild(top);sb.appendChild(acts)}
+function selPlaces(){return Array.from(SEL||[]).map(function(id){return S.places.get(id)}).filter(Boolean)}
+function selNear(p){if(ME&&(p.locs||[]).length){var b=null;allLocs(p).forEach(function(x){if(x.lat==null)return;var m=distM(ME,x);if(!b||m<b.m)b={l:x,m:m}});if(b)return b.l}return {n:'',loc:p.loc,lat:p.lat,lng:p.lng,hours:p.hours}}
+function selShare(){var ps=selPlaces(),txt=ps.map(function(p){var l=selNear(p);return p.name+(l.loc?' \u2014 '+l.loc:'')}).join('\n');
+  var done=function(){toast(ps.length===1?'Copied 1 place':'Copied '+ps.length+' places')};
+  if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({title:'Places',text:txt}).catch(function(){})}
+  else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){toast('Couldn\u2019t copy')});else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}}
+function selDelete(){var ps=selPlaces(),n=ps.length;ps.forEach(function(p){allPhotoList(p).forEach(function(x){deletePhotoData(x.i)});(p.menus||[]).forEach(function(x){deleteFileData(x.i,x.c)});S.places.delete(p.id);removePersisted(p.id)});selEnd();renderFilters();invalidate();toast(n===1?'1 place deleted':n+' places deleted')}
+// compare: one column per place
+function selCompare(){var ps=selPlaces();if(ps.length<2)return;var ov=el('div','fixwrap'),sh=el('div','fixsheet cmpsheet');sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Compare places');
+  var hd=el('div','cmphd');hd.appendChild(el('p','fixq','Compare'));var xb=el('button','icon-btn');xb.type='button';xb.setAttribute('aria-label','Close');xb.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>';hd.appendChild(xb);sh.appendChild(hd);
+  var di=(new Date().getDay()+6)%7,tk=DAYS[di];
+  var cols=ps.map(function(p){var l=selNear(p),hh=l.hours||p.hours||{},anyH=DAYS.some(function(x){return hh[x]}),dm=ME&&l.lat!=null?distM(ME,l):null;
+    var dl=(p.dealc||[]).length?dealCardItems(p).filter(function(it){return it.days.indexOf(di)>=0&&!it.away}).map(function(it){return it.name+(it.price?' \u00b7 '+it.price:'')}):(dealOn(p,tk)?[String(dealOn(p,tk)).split(/\n|, /)[0]]:[]);
+    return {p:p,l:l,now:anyH?{on:isOpenNow({hours:hh}),nx:openNote({hours:hh})}:null,dm:dm,price:p.price||0,type:[].concat(hasFood(p.types)?p.cuisine||[]:[],p.types||[]).slice(0,2).join(' \u00b7 '),deals:dl,book:p.book?'Book online':''}});
+  var minD=Math.min.apply(null,cols.filter(function(c){return c.dm!=null}).map(function(c){return c.dm}).concat([Infinity])),pr=cols.filter(function(c){return c.price}).map(function(c){return c.price}),minP=pr.length?Math.min.apply(null,pr):0;
+  var wrap=el('div','cmpwrap'),tb=el('table','cmptbl');var tr=el('tr');tr.appendChild(el('th'));cols.forEach(function(c){var th=el('th');th.setAttribute('scope','col');var nb=el('button','cmpname',c.p.name+(c.l.n?' \u00b7 '+c.l.n:''));nb.type='button';nb.addEventListener('click',function(){close();selEnd();openPlace(c.p.id)});th.appendChild(nb);tr.appendChild(th)});tb.appendChild(tr);
+  var row=function(lab,f){var r=el('tr'),th=el('th',null,lab);th.setAttribute('scope','row');r.appendChild(th);cols.forEach(function(c){var td=el('td');f(c,td);r.appendChild(td)});tb.appendChild(r)};
+  var none=function(td,t){td.appendChild(el('span','cmpmu',t||'\u2014'))};
+  row('Now',function(c,td){if(!c.now)return none(td,'No hours');td.appendChild(el('span',c.now.on?'vlopen':'vlshut',c.now.on?'Open':'Closed'));if(c.now.nx)td.appendChild(document.createTextNode(' \u00b7 '+c.now.nx))});
+  row('Distance',function(c,td){if(c.dm==null)return none(td,ME?'':'Turn on location');var t=travelTimes(c.dm)[0],fd=fmtDist(c.dm);td.textContent=t===fd?fd:fd+' \u00b7 '+t;if(cols.length>1&&c.dm===minD)td.classList.add('cmpbest')});
+  row('Price',function(c,td){if(!c.price)return none(td);td.textContent=Array(c.price+1).join('$');if(pr.length>1&&c.price===minP)td.classList.add('cmpbest')});
+  row('Type',function(c,td){if(!c.type)return none(td);td.textContent=c.type});
+  row('Deals today',function(c,td){if(!c.deals.length)return none(td,'None');c.deals.slice(0,3).forEach(function(d,i){if(i)td.appendChild(el('br'));td.appendChild(el('span','cmpdeal',d))})});
+  row('Booking',function(c,td){if(!c.book)return none(td);td.textContent=c.book});
+  wrap.appendChild(tb);sh.appendChild(wrap);ov.appendChild(sh);
+  function close(){ov.remove();document.removeEventListener('keydown',kd,true)}function kd(e){if(e.key==='Escape'){e.stopImmediatePropagation();close()}}
+  xb.addEventListener('click',close);ov.addEventListener('click',function(e){if(e.target===ov)close()});document.addEventListener('keydown',kd,true);document.body.appendChild(ov);xb.focus()}
 $('catFilters').addEventListener('click',function(e){
   var b=e.target.closest('.chip');if(!b)return;
   if(b.dataset.g){S.fGrp=S.fGrp===b.dataset.g?'all':b.dataset.g;S.fCat='all'}
@@ -2049,7 +2084,7 @@ $('filtPanel').addEventListener('click',function(e){
 $('filtBtn').addEventListener('click',function(){
   var p=$('filtPanel'),open=p.hidden;p.hidden=!open;$('filtBtn').setAttribute('aria-expanded',open?'true':'false');
 });
-(function(){var b=$('dealShowBtn');try{S.showDeals=localStorage.getItem('pp-showDeals')==='1'}catch(e){}b.setAttribute('aria-pressed',S.showDeals?'true':'false');b.classList.toggle('on',!!S.showDeals);b.addEventListener('click',function(){S.showDeals=!S.showDeals;try{localStorage.setItem('pp-showDeals',S.showDeals?'1':'0')}catch(e){}b.setAttribute('aria-pressed',S.showDeals?'true':'false');b.classList.toggle('on',S.showDeals);renderList()})})();
+try{localStorage.removeItem('pp-showDeals')}catch(e){}
 [['dealTodayBtn','fDealToday']].forEach(function(f){$(f[0]).addEventListener('click',function(){S[f[1]]=!S[f[1]];this.setAttribute('aria-pressed',S[f[1]]?'true':'false');this.classList.toggle('on',S[f[1]]);renderList();invalidate()})});
 $('openBtn').addEventListener('click',function(){S.fOpen=!S.fOpen;this.setAttribute('aria-pressed',S.fOpen?'true':'false');this.classList.toggle('on',S.fOpen);renderList();invalidate()});
 $('filtClear').addEventListener('click',function(){S.fCuisine=S.fFood=S.fVibe=S.fTips=S.fDeal='all';S.fFoodQ='';refilter(true)});
@@ -2299,6 +2334,16 @@ function looksLikeAddress(s){return /\d/.test(s||'')&&!/^near /i.test(s||'')}
 function locsInOrder(d){var all=allLocs(d).filter(function(l){return l.loc||l.lat!=null});if(ME)all.sort(function(a,b){return (a.lat==null?1e12:distM(ME,a))-(b.lat==null?1e12:distM(ME,b))});return all}
 function pickedLoc(d){var all=locsInOrder(d);if(!all.length)return null;var want=(E&&S.selId===E.id&&S.locHi!=null)?S.locHi:all[0].i;return all.filter(function(l){return l.i===want})[0]||all[0]}
 // place page, lower down: every location with today's hours, and a small map of where they are
+// two locations with the same address (probably a typo): "Same address as Seddon"
+function addrKey(a){return String(a||'').toLowerCase().replace(/\b(street|st|road|rd|avenue|ave|lane|ln)\b/g,function(w){return w.slice(0,2)}).replace(/[^a-z0-9]/g,'')}
+function sameAddrAs(list,i){var k=addrKey(list[i]&&list[i].loc);if(!k)return '';var o=list.filter(function(x,j){return j!==i&&addrKey(x.loc)===k}).map(function(x){return x.n});return o.length?o.join(', '):''}
+function addrWarnEl(names){var w=el('div','addrwarn');w.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></svg>';w.appendChild(document.createTextNode('Same address as '+names));return w}
+function holdToCopy(n,text,row){var t=null,sx=0,sy=0;var stop=function(){clearTimeout(t);t=null};
+  n.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;stop();t=setTimeout(function(){t=null;row.dataset.held='1';var ok=function(){toast('Address copied')};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,function(){toast('Couldn\u2019t copy')});else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(x){}ta.remove()}
+    if(navigator.vibrate)navigator.vibrate(15)},550)});
+  n.addEventListener('pointermove',function(e){if(t&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8))stop()});['pointerup','pointercancel','pointerleave'].forEach(function(ev){n.addEventListener(ev,stop)});
+  n.addEventListener('contextmenu',function(e){e.preventDefault()})}
 function paintLocsSec(d){var f=$('form'),g=$('vLocsSec');if(!g){g=el('div','locsec');g.id='vLocsSec';var gi=$('g-info');if(gi&&gi.parentNode===f)f.insertBefore(g,gi.nextSibling);else f.appendChild(g)}
   var p=(E&&E.kind==='saved'&&S.places.get(E.id))||d,all=(p.locs||[]).length?locsInOrder(p):[];g.textContent='';g.hidden=all.length<2;if(g.hidden)return;
   var di=(new Date().getDay()+6)%7,cur=pickedLoc(p);g.appendChild(el('h3','locsech','Locations'));
@@ -2307,11 +2352,11 @@ function paintLocsSec(d){var f=$('form'),g=$('vLocsSec');if(!g){g=el('div','locs
   var pts=all.filter(function(l){return l.lat!=null});if(pts.length>=2){var sb=el('button','btn soft locsall');sb.type='button';sb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13"/><path d="M9 4v13"/><path d="M15 7v13"/></svg>';sb.appendChild(document.createTextNode(' Show all '+pts.length+' locations on the map'));
     sb.addEventListener('click',function(){fitLocs(pts);var mp=$('map');if(mp&&mp.getBoundingClientRect().bottom<60&&mp.scrollIntoView)mp.scrollIntoView({block:'start',behavior:'smooth'})});g.appendChild(sb)}
   var ul=el('div','locslist');all.forEach(function(l){var on=cur&&l.i===cur.i,r=el('button','locsrow'+(on?' on':''));r.type='button';r.setAttribute('aria-pressed',on?'true':'false');
-    var a=el('span','locsa');a.appendChild(el('span','locsn',l.n));if(l.loc)a.appendChild(el('span','locsad',l.loc));r.appendChild(a);
+    var a=el('span','locsa');a.appendChild(el('span','locsn',l.n));if(l.loc){var lad=el('span','locsad',l.loc);lad.title='Press and hold to copy';holdToCopy(lad,l.loc,r);a.appendChild(lad)}var sa=sameAddrAs(all,all.indexOf(l));if(sa)a.appendChild(addrWarnEl(sa));r.appendChild(a);
     var b=el('span','locsb'),hh=l.hours||{},th=hh[DAYS[di]]||'',anyH=DAYS.some(function(x){return hh[x]});
     if(anyH){var op=isOpenNow({hours:hh});b.appendChild(el('span',op?'vlopen':'vlshut',op?'Open':'Closed'));b.appendChild(el('span','locsh',th||'Closed today'))}
-    if(ME&&l.lat!=null)b.appendChild(el('span','locsh',travelTimes(distM(ME,l))[0]));r.appendChild(b);
-    r.addEventListener('click',function(){go(l)});ul.appendChild(r)});g.appendChild(ul)}
+    if(ME&&l.lat!=null){var dm=distM(ME,l),tt=travelTimes(dm)[0],fd=fmtDist(dm);b.appendChild(el('span','locsh locsd',tt===fd?fd:fd+' \u00b7 '+tt))}r.appendChild(b);
+    r.addEventListener('click',function(){if(r.dataset.held){delete r.dataset.held;return}go(l)});ul.appendChild(r)});g.appendChild(ul)}
 function paintLocs(v,d){var di=(new Date().getDay()+6)%7,all=locsInOrder(d),cur=pickedLoc(d);if(!cur)return;
   var tabs=el('div','ltabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Locations');
   all.forEach(function(l){var on0=l.i===cur.i;var t=el('button','ltab'+(on0?' on':''),l.n);t.type='button';t.setAttribute('role','tab');t.setAttribute('aria-selected',on0?'true':'false');
@@ -2354,10 +2399,84 @@ function locHcEd(l,wrap){var hc=l.hc||(l.hc=[]),chg=function(){touched();paintVi
   row.appendChild(addMoreBtn('Add seasonal hours',function(){(l.hc||(l.hc=[])).push({k:'s',f:'',t:'',txt:''});repaintLocsEd();focusLast()}));
   function focusLast(){var b=$('locsEd'),cs=b&&b.querySelectorAll('.lhcard');var last=null;if(cs)for(var j=0;j<cs.length;j++)if(cs[j].dataset.lo===String(l._k))last=cs[j];if(last)last.querySelector('input').focus()}
   wrap.appendChild(row)}
+// editor: compare the addresses as typed (main address and every location card)
+function locAddrWarns(){var box=$('locsEd');if(!box||!E)return;var d=E.data,ls=d.locs||[],cards=box.querySelectorAll('.loccard');var list=[{n:d.locName||suburbOf(d.loc)||'Main location',loc:($('fAddr')&&$('fAddr').value)||d.loc}];
+  ls.forEach(function(l,i){var c=cards[i],inp=c&&c.querySelector('input[aria-label="Address"]');list.push({n:l.n||suburbOf(l.loc)||'Location '+(i+1),loc:inp?inp.value:l.loc})});
+  Array.prototype.forEach.call(box.querySelectorAll('.addrwslot'),function(sl){var i=Number(sl.dataset.i)+1,sa=sameAddrAs(list,i);sl.textContent='';if(sa)sl.appendChild(addrWarnEl(sa))});
+  var mw=$('mainAddrWarn');if(mw){mw.textContent='';var sm=sameAddrAs(list,0);if(sm)mw.appendChild(addrWarnEl(sm))}}
+// ---- paste a list of locations: name, address, hours (and phone) for each, separated by blank lines ----
+var PL_DAY=/\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\b|\b(daily|every ?day|weekdays|weekends|public holidays?)\b/i,PL_TIME=/\b\d{1,2}([:.]\d{2})?\s*(am|pm)\b|\b(closed|24 hours|open 24)\b/i,
+  PL_ADDR=/\b(street|st|road|rd|avenue|ave|lane|ln|drive|dr|parade|pde|place|pl|terrace|tce|highway|hwy|boulevard|blvd|way|crescent|cres|court|ct|square|sq|mall|arcade|walk|quay|close)\b\.?|\b(VIC|NSW|QLD|WA|SA|TAS|NT|ACT)\b|\b\d{4}$|^(shop|level|unit|suite|lot|kiosk)\b/i;
+function plKind(l){var t=l.replace(/^\s*[-*\u2022\u00b7]\s*/,'');var m=t.match(/^(name|location|address|addr|hours|opening hours|open|phone|ph|tel|telephone)\s*:\s*(.*)$/i);
+  if(m){var k=m[1].toLowerCase();return {k:/^(name|location)$/.test(k)?'n':/^addr/.test(k)?'a':/hour|open/.test(k)?'h':'p',v:m[2].trim()}}
+  if(/^(\+?61|0)[\d\s()\-]{7,}$/.test(t)||/^\(?0\d\)?[\d\s\-]{6,}$/.test(t))return {k:'p',v:t};
+  if(PL_DAY.test(t)&&(PL_TIME.test(t)||/closed/i.test(t)))return {k:'h',v:t};
+  if(/\d/.test(t)&&PL_ADDR.test(t))return {k:'a',v:t};
+  if(PL_TIME.test(t)&&/\d/.test(t)&&!/[a-z]{4,}\s+\d/i.test(t.replace(/(am|pm)/gi,'')))return {k:'h',v:t};
+  return {k:'n',v:t}}
+function parsePasteLocs(txt){var lines=String(txt||'').split(/\r?\n/),blocks=[],cur=[];lines.forEach(function(l){if(!l.trim()){if(cur.length){blocks.push(cur);cur=[]}}else cur.push(l.trim())});if(cur.length)blocks.push(cur);
+  // no blank lines between entries: a name line followed by an address starts a new one
+  if(blocks.length===1&&blocks[0].length>3){var b=blocks[0],ks=b.map(plKind),out=[],c=[];b.forEach(function(l,i){if(ks[i].k==='n'&&c.length&&(i+1<b.length&&ks[i+1].k==='a')&&c.some(function(x){return plKind(x).k==='a'})){out.push(c);c=[]}c.push(l)});if(c.length)out.push(c);if(out.length>1)blocks=out}
+  return blocks.map(function(b){var o={n:'',loc:'',h:[],ph:''};b.forEach(function(l){
+      // "Kilsyth South: Unit 1, 17 Southfork Drive…" on one line
+      var sp=l.replace(/^\s*[-*\u2022\u00b7]\s*/,'').match(/^([^\d:\u2013\u2014]{2,40}?)\s*(?::|\s[\u2013\u2014-])\s+(.+)$/);if(sp&&!o.n&&!o.loc&&!/^(name|location|address|addr|hours|opening hours|open|phone|ph|tel|telephone)$/i.test(sp[1].trim())&&plKind(sp[2]).k==='a'){o.n=sp[1].trim();o.loc=sp[2].trim();return}
+      var k=plKind(l);if(k.k==='n'){if(!o.n&&!o.loc)o.n=k.v;else if(!o.loc&&/\d/.test(k.v))o.loc=k.v;else if(o.loc&&!o.h.length&&!/\d/.test(k.v)&&k.v.length<40&&/\b(VIC|NSW|QLD|WA|SA|TAS|NT|ACT)\b|\b\d{4}\b/.test(k.v))o.loc+=', '+k.v}
+      else if(k.k==='a'){if(!o.loc)o.loc=k.v;else if(o.h.length===0)o.loc+=', '+k.v}else if(k.k==='h'){if(k.v)o.h.push(k.v)}else if(k.k==='p'){if(!o.ph)o.ph=k.v}});
+    o.n=o.n.replace(/[:\-\u2013\u2014]\s*$/,'').trim().slice(0,40);if(!o.n&&o.loc)o.n=suburbOf(o.loc);return {n:o.n,loc:o.loc.slice(0,200),h:o.h.join('\n').slice(0,1000),ph:o.ph.slice(0,40)}}).filter(function(o){return o.loc||(o.n&&o.h)})}
+// "Docklands: Mon–Fri 11:30am–2:30pm" or "Seddon: Don Day, Wed, 15% off" for a location you already have
+var PL_DEAL=/\$\s?\d|\d\s?%|\boff\b|half[- ]?price|\b2\s*(?:for|4)\s*1\b|\bfree\b|\bdeal\b|\bspecial\b|happy hour|bottomless/i;
+function plDealCard(t){var parts=t.split(/\s*,\s*|\s+[·|]\s+/).map(function(x){return x.trim()}).filter(Boolean),w='',n='',rest=[];
+  parts.forEach(function(x){if(!w&&hasDayWord(x)&&x.split(/\s+/).length<=5&&!PL_DEAL.test(x.replace(/\d{1,2}(:\d\d)?\s*(am|pm)/gi,'')))w=x;else if(!n&&!PL_DEAL.test(x)&&!hasDayWord(x)&&x.split(/\s+/).length<=5)n=x;else rest.push(x)});
+  if(!w&&!n){var c=dealLineCard(t);return {n:'',w:c.w,i:c.i,o:'',x:'',xc:''}}return {n:n,w:w,i:rest.join(', '),o:'',x:'',xc:''}}
+function locPastePlan(txt,known){var adds=[],hours=[],deals=[],rest=[];var kn=known.map(function(k){return {i:k.i,n:k.n,key:norm(k.n)}}).filter(function(k){return k.key});
+  var findK=function(name){var k=norm(String(name||'').replace(/[:\-–—]\s*$/,''));return kn.filter(function(x){return x.key===k})[0]||null};
+  var take=function(k,v){v=v.trim();if(!v)return;if(PL_DEAL.test(v)&&(hasDayWord(v)||!PL_TIME.test(v)))deals.push({i:k.i,name:k.n,card:plDealCard(v)});else if(PL_TIME.test(v)||plKind(v).k==='h')hours.push({i:k.i,name:k.n,h:v});else rest.push(v)};
+  var lines=String(txt||'').replace(/\r/g,'').split('\n'),left=[],curK=null;
+  // several on one line: "Docklands: …, Geelong: …"
+  var names=kn.map(function(k){return k.n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).sort(function(a,b){return b.length-a.length});
+  var splitRe=names.length?new RegExp('[,;]\\s*(?=(?:'+names.join('|')+')\\s*[:\\u2013\\u2014-])','i'):null;
+  lines.forEach(function(raw){var l0=raw.replace(/^\s*[-*•·]\s*/,'').trim();if(!l0){curK=null;left.push('');return}
+    var segs=splitRe?l0.split(splitRe):[l0],used=false;
+    segs.forEach(function(seg){var m=seg.match(/^(.{2,40}?)\s*(?::|\s[–—-])\s*(.+)$/),k=m&&findK(m[1]);
+      if(k&&plKind(m[2]).k!=='a'){take(k,m[2]);used=true;curK=null}});
+    if(used)return;
+    var hk=findK(l0);if(hk){curK=hk;return}                       // a known name on its own line: the lines under it belong to it
+    if(curK&&plKind(l0).k!=='a'&&plKind(l0).k!=='p'){take(curK,l0);return}
+    curK=null;left.push(raw)});
+  // hours for the same location on several lines go together
+  var hm={};hours.forEach(function(h){if(hm[h.i]){hm[h.i].h+='\n'+h.h}else hm[h.i]=h});hours=Object.keys(hm).map(function(k){return hm[k]});
+  adds=parsePasteLocs(left.join('\n'));return {adds:adds,hours:hours,deals:deals}}
+function openPasteLocs(){if(!E)return;var d=E.data,ls=d.locs||(d.locs=[]);var ov=el('div','fixwrap'),sh=el('div','fixsheet plsheet');sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Paste locations');
+  sh.appendChild(el('p','fixq','Paste locations'));sh.appendChild(el('p','gtkalso','New locations: name, address, then hours and phone, with a blank line between them. For locations you already have, start a line with the name: hours or deals.'));
+  var ta=el('textarea');ta.className='locin pltxt';ta.rows=7;ta.setAttribute('aria-label','Locations to add');ta.placeholder='Docklands\n673 La Trobe Street, Docklands VIC 3008\nMon–Fri 11:30am–2:30pm\n\nSeddon: Tue–Sun 12pm–3pm\nSeddon: Don Day, Wed, 15% off';sh.appendChild(ta);
+  var pv=el('div','plprev');sh.appendChild(pv);var col=el('div','loask'),ok=el('button','btn primary','Add'),cn=el('button','btn','Cancel');ok.type=cn.type='button';col.appendChild(ok);col.appendChild(cn);sh.appendChild(col);
+  var mainNm=d.locName||suburbOf(d.loc)||'Main location',known=[{i:-1,n:mainNm}].concat(ls.map(function(l,i){return {i:i,n:l.n||suburbOf(l.loc)}}));
+  var plan={adds:[],hours:[],deals:[]},have=[d.loc].concat(ls.map(function(l){return l.loc})).map(addrKey).filter(Boolean);
+  var curH=function(i){return i<0?(($('hoursMain')&&$('hoursMain').value)||''):String((ls[i]&&ls[i].h)||'')};
+  function card(title,lines,cls){var c=el('div','plcard'+(cls?' '+cls:''));c.appendChild(el('div','pln',title));lines.filter(Boolean).forEach(function(x){c.appendChild(el('div','plsub',x))});pv.appendChild(c);return c}
+  function show(){plan=locPastePlan(ta.value,known);pv.textContent='';var nw=plan.adds.filter(function(f){return have.indexOf(addrKey(f.loc))<0});
+    plan.adds.forEach(function(f){var dup=have.indexOf(addrKey(f.loc))>=0;card(f.n||'(no name)',[f.loc,f.h&&f.h.replace(/\n/g,' · '),f.ph,dup?'Already added, will be skipped':'New location'],dup?'pldup':'')});
+    plan.hours.forEach(function(h){var old=curH(h.i).trim();card('Hours for '+h.name,[h.h.replace(/\n/g,' · '),old&&norm(old)!==norm(h.h)?'Replaces: '+old.replace(/\n/g,' · '):'']).querySelectorAll('.plsub').forEach(function(x,j){if(j===1)x.classList.add('plrep')})});
+    plan.deals.forEach(function(g){var c=g.card;card('Deal at '+g.name,[[c.n,c.w,c.i].filter(Boolean).join(' · ')])});
+    var n=nw.length+plan.hours.length+plan.deals.length;
+    if(!ta.value.trim()){ok.textContent='Add';ok.disabled=true;return}
+    if(!n&&!plan.adds.length){pv.appendChild(el('p','plnone','Nothing found yet. Put each new location’s name and address on their own lines, or start a line with a location name.'));ok.textContent='Add';ok.disabled=true;return}
+    var bits=[];if(nw.length)bits.push(nw.length===1?'1 location':nw.length+' locations');if(plan.hours.length)bits.push(plan.hours.length===1?'1 hours':plan.hours.length+' hours');if(plan.deals.length)bits.push(plan.deals.length===1?'1 deal':plan.deals.length+' deals');
+    ok.disabled=!n;ok.textContent=n?'Add '+bits.join(', ').replace('1 hours','hours for 1').replace(/(\d+) hours/,'hours for $1'):'Nothing new to add'}
+  ta.addEventListener('input',show);show();
+  function close(){ov.remove();document.removeEventListener('keydown',kd,true)}function kd(e){if(e.key==='Escape'){e.stopImmediatePropagation();close()}}
+  cn.addEventListener('click',close);ov.addEventListener('click',function(e){if(e.target===ov)close()});
+  ok.addEventListener('click',function(){var nw=plan.adds.filter(function(f){return have.indexOf(addrKey(f.loc))<0});if(!nw.length&&!plan.hours.length&&!plan.deals.length)return;close();
+    plan.hours.forEach(function(h){if(h.i<0){var pm=$('hoursMain');if(pm){pm.value=h.h;pm.dispatchEvent(new Event('input',{bubbles:true}));pm.dispatchEvent(new FocusEvent('focusout',{bubbles:true}))}}else if(ls[h.i])ls[h.i].h=h.h});
+    if(plan.deals.length){if(!Array.isArray(d.dealc))d.dealc=[];plan.deals.forEach(function(g){var c=g.card;c.l=[g.i];d.dealc.push(c)});dealsRecalc();if($('dealsEd'))paintCardsEd('deals',true)}
+    var added=nw.map(function(f){var l={n:f.n,loc:f.loc,lat:null,lng:null,h:f.h,ph:[],ov:{}};if(f.ph)l.ov.phone=f.ph;ls.push(l);return l});touched();paintView();repaintLocsEd();
+    var bits=[];if(added.length)bits.push(added.length===1?'1 location added':added.length+' locations added');if(plan.hours.length)bits.push('hours updated');if(plan.deals.length)bits.push(plan.deals.length===1?'1 deal added':plan.deals.length+' deals added');toast(cap1(bits.join(', ')));
+    (function next(i){if(i>=added.length){if(added.length){touched();paintView();repaintLocsEd()}return}var l=added[i];if(!l.loc){next(i+1);return}geocode(l.loc).then(function(r){if(r){l.lat=Math.round(r.lat*1e5)/1e5;l.lng=Math.round(wrapLng(r.lng)*1e5)/1e5}next(i+1)},function(){next(i+1)})})(0)});
+  ov.appendChild(sh);document.addEventListener('keydown',kd,true);document.body.appendChild(ov);ta.focus()}
 function paintLocsEd(){var box=$('locsEd');if(!box||!E)return;if(box.contains(document.activeElement))return;clearLocsEd(box);var d=E.data,ls=d.locs||(d.locs=[]);
   if(E.lo&&ls[E.lo.i]){var l0=ls[E.lo.i],c0=el('div','loccard'),h0=el('div','lochd'),n0=el('input');n0.type='text';n0.maxLength=40;n0.placeholder='Location name';n0.setAttribute('aria-label','Location name');n0.value=l0.n||'';n0.className='locin';n0.addEventListener('input',function(){l0.n=n0.value;touched();paintView();paintLoBanner()});h0.appendChild(n0);c0.appendChild(h0);
     c0.appendChild(el('div','lphead',(l0.n||suburbOf(l0.loc)||'This location')+' photos'));c0.appendChild(locPhotoRow(l0.ph||(l0.ph=[]),'Photos for '+(l0.n||suburbOf(l0.loc)||'this location')));box.appendChild(c0);return}
-  if(ls.length){var mn=el('input');mn.type='text';mn.maxLength=40;mn.placeholder='Name for this location';mn.setAttribute('aria-label','Name for the main location');mn.value=d.locName||'';mn.className='locin';mn.addEventListener('input',function(){d.locName=mn.value;touched();paintView()});box.appendChild(mn);
+  if(ls.length){var mn=el('input');mn.type='text';mn.maxLength=40;mn.placeholder='Name for this location';mn.setAttribute('aria-label','Name for the main location');mn.value=d.locName||'';mn.className='locin';mn.addEventListener('input',function(){d.locName=mn.value;touched();paintView()});box.appendChild(mn);var mw=el('div','addrwslot');mw.id='mainAddrWarn';box.appendChild(mw);
     var mainNm=d.locName||suburbOf(d.loc)||'Main location';
     if(!E.lo){var pm=$('hoursMain'),he=$('hoursEd');if(pm&&he){box.appendChild(el('div','lphead',mainNm+' hours'));pm.placeholder='When is it open?';box.appendChild(pm);box.appendChild(he);var sh=$('sec-hours');if(sh)sh.classList.add('hmoved')}}
     var mh=el('div','lphead',mainNm+' photos');box.appendChild(mh);box.appendChild(locPhotoRow(d.photos||(d.photos=[]),'Photos for the main location'))}
@@ -2368,7 +2487,7 @@ function paintLocsEd(){var box=$('locsEd');if(!box||!E)return;if(box.contains(do
     var fb=el('button','btn sm','Find');fb.type='button';
     function find(){var q=ad.value.trim();if(!q)return;l.loc=q;fb.textContent='…';geocode(q).then(function(r){fb.textContent='Find';if(r){l.lat=Math.round(r.lat*1e5)/1e5;l.lng=Math.round(wrapLng(r.lng)*1e5)/1e5;if(!l.n){l.n=suburbOf(q);nm.value=l.n}touched();paintView();flyTo(l.lat,l.lng,Math.max(V.z,12));st.textContent='Pin placed'}else{st.textContent='Couldn’t find that address';touched()}})}
     fb.addEventListener('click',find);ad.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();find()}});ad.addEventListener('change',function(){if(ad.value.trim()!==l.loc)find()});
-    ar.appendChild(ad);ar.appendChild(fb);c.appendChild(ar);var st=el('div','locst',l.lat!=null?'Pin placed':'');c.appendChild(st);
+    ar.appendChild(ad);ar.appendChild(fb);c.appendChild(ar);var st=el('div','locst',l.lat!=null?'Pin placed':'');c.appendChild(st);var aw=el('div','addrwslot');aw.dataset.i=String(i);c.appendChild(aw);ad.addEventListener('input',function(){locAddrWarns()});
     // phone for this location; empty = same as the main location (saved as this location's own info)
     var ph=el('input');ph.type='tel';ph.inputMode='tel';ph.autocomplete='off';ph.maxLength=40;ph.className='locin';ph.placeholder='Phone (leave empty if the same as '+mainNm+')';ph.setAttribute('aria-label','Phone for this location');ph.value=(l.ov&&l.ov.phone)||'';
     ph.addEventListener('input',function(){var v=ph.value.trim();l.ov=l.ov||{};if(v)l.ov.phone=v;else delete l.ov.phone;touched();paintView()});c.appendChild(ph);
@@ -2378,7 +2497,7 @@ function paintLocsEd(){var box=$('locsEd');if(!box||!E)return;if(box.contains(do
     l._k=l._k||('k'+Math.random().toString(36).slice(2,8));var hw=el('div','lhwrap');locHcEd(l,hw);Array.prototype.forEach.call(hw.querySelectorAll('.lhcard'),function(x){x.dataset.lo=l._k});c.appendChild(hw);
     c.appendChild(locPhotoRow(l.ph||(l.ph=[]),'Photos for '+(l.n||suburbOf(l.loc)||'this location')));
     box.appendChild(c)});
-  var add=addMoreBtn('Add another location',function(){ls.push({n:'',loc:'',lat:null,lng:null,h:''});clearLocsEd(box);paintLocsEd();var ins=box.querySelectorAll('.loccard');var last=ins[ins.length-1];if(last)last.querySelector('input').focus()});add.classList.add('locadd');box.appendChild(add)}
+  var add=addMoreBtn('Add another location',function(){ls.push({n:'',loc:'',lat:null,lng:null,h:''});clearLocsEd(box);paintLocsEd();var ins=box.querySelectorAll('.loccard');var last=ins[ins.length-1];if(last)last.querySelector('input').focus()});add.classList.add('locadd');var pst=addMoreBtn('Paste locations',function(){openPasteLocs()});pst.classList.add('locadd');var arow=el('div','locaddrow');arow.appendChild(add);arow.appendChild(pst);box.appendChild(arow);locAddrWarns()}
 // ---- opening hours cards: "Visitor Centre" hours and seasons, each with its own box ----
 function hoursMainShown(d){var r=rawOf('hmain');return r!=null?r:hoursMainText(d)}
 // the Tidy link: one line per day, like the place page
@@ -2609,7 +2728,7 @@ function cafeDiet(d){if(!cafeHere(d))return [];return (d.tips||[]).filter(functi
 
 function cafeCard(t,fd,diet,d){var cp=cafeParts(t)||{kind:'cafe',name:String(t),det:''},name=cp.name,dets=cp.det.split(/\s*,\s*/).filter(Boolean),loc=[],food=[],seat=[],other=[];
   dets.forEach(function(x){if(/^(?:near|by|at|next to|on|opposite|inside|in|upstairs|downstairs|beside|behind|outside|level|ground floor|top floor)\b/i.test(x))loc.push(x);else if(/\b(?:seating|seats|tables|terrace|deck|courtyard|patio|indoor|outdoor|alfresco|undercover|shade|views?)\b/i.test(x))seat.push(x);else if(/\b(?:open|closes|wifi|toilets?|card|cash)\b/i.test(x))other.push(x);else food.push(x)});
-  var li=el('li','fixable cafecard');li.dataset.fixk='features';li.dataset.fixt=t;
+  var li=el('li','cafecard');
   var hd=el('div','cchead'),bd=el('span','ccbadge');bd.innerHTML=cfSvg(cp.kind==='restaurant'?'fork':'cup',22);hd.appendChild(bd);var tt=el('div','cctitle');tt.appendChild(el('div','ccname',name));if(loc.length)tt.appendChild(el('div','ccloc',cap1(loc.join(', '))));hd.appendChild(tt);li.appendChild(hd);
   function row(ic,txt){var r=el('div','ccrow'),i=el('span','ccic');i.innerHTML=cfSvg(ic,15);r.appendChild(i);r.appendChild(el('span',null,cap1(txt)));li.appendChild(r)}
   var ch=d&&cafeHours(d,name);if(ch){var di=(new Date().getDay()+6)%7,th=(ch.h||{})[DAYS[di]]||'',on=th&&isOpenNow({hours:ch.h}),hr=el('div','ccrow ccopen'),hi=el('span','ccic');hi.innerHTML=cfSvg('clock',15);hr.appendChild(hi);var hs=el('span');if(th){hs.appendChild(el('span',on?'vlopen':'vlshut',on?'Open':'Closed'));var cnx=openNote({hours:ch.h});hs.appendChild(document.createTextNode((cnx?' · '+cnx:'')+' · '+th+' today'))}else hs.appendChild(el('span','vlshut','Closed today'));hr.appendChild(hs);
@@ -2750,7 +2869,7 @@ function paintDealRows(v,items){var wrap=el('div','dllist');items.forEach(functi
     if(it.list&&it.list.length)det.push(['list',it.list]);if(it.info)det.push(['info',it.info]);if(it.opts&&it.opts.length)det.push(['opts',it.opts]);chargeLines(it.charges).forEach(function(l){det.push(['charge',l])});if(it.extra)det.push(['extra',it.extra]);
     var worth=det.length>0;
     var rw=dlRow('d:'+it.main+it.sub,dayTag(it.days),it.on,it.name,it.price,worth?det:[]);if(it.away){rw.classList.add('dlaway');rw.querySelector('.dlname').appendChild(el('span','dlat',' \u00b7 '+it.away))}wrap.appendChild(rw)});v.appendChild(wrap)}
-function syncMLinks(){if(!E)return;var d=E.data,old=d.menu||'';d.mlinks=cleanMLinks(d.mlinks);d.menu=firstMenuLink(d.mlinks);if(d.menu!==old)d.menuAt=d.menu?Date.now():0}
+function syncMLinks(){if(!E)return;var d=E.data;d.mlinks=cleanMLinks(d.mlinks);d.menu=firstMenuLink(d.mlinks)}
 function addMLink(v){if(!E)return false;var u=(findUrl(v)||'').trim();if(!u)return false;E.data.mlinks=cleanMLinks(E.data.mlinks,E.data.menu);if(E.data.mlinks.some(function(l){return l.u===u}))return 'dup';if(E.data.mlinks.length>=8)return 'full';var t=linkKind(u)==='map'?'map':'menu';E.data.mlinks.push({u:u,n:t==='map'?'Map':'Menu',t:t});syncMLinks();return t}
 // Menus and maps while editing: rows grouped under Menus, then Maps; tapping the icon on a row swaps it between menu and map
 var MK_IC={menu:'<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1-3 3.5-3 6.5V13h3v8"/>',map:'<path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13"/><path d="M9 4v13"/><path d="M15 7v13"/>'};
@@ -3031,12 +3150,12 @@ NEED_ICON["diff"]="<path d=\"M3 17l6 -6l4 4l8 -8\"/> <path d=\"M14 7l7 0l0 7\"/>
 // cancellation and no-show fees show as a small line under the Book / Menu buttons
 function isCancelFee(t){t=String(t||'');return /\bcancel+(?:ation|ations|led|ling|s)?\b|\bno[- ]?shows?\b|\blate cancel/i.test(t)&&/\$\s?\d|\d\s*%|\bfees?\b|\bcharge[ds]?\b|\bdeposit/i.test(t)}
 // one Need to know row: icon, then the note(s)
-function needRowEl(r){var row=el('div','needrow');row.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NEED_ICON[r.k]+'</svg>';row.classList.add('plain');row.title=r.h;var tx=el('div');var vs=el('span');r.v.forEach(function(x,i){if(i)vs.appendChild(document.createTextNode(' · '));var full=r.k==='dress'||r.k==='diff'||r.k==='park'||r.k==='dist'||r.k==='dogs'||r.k==='arrive'||r.k==='players'||r.k==='allergy'||r.k==='lastentry'||r.k==='checkio'||r.k==='setmenu'||r.k==='idreq'||r.k==='reception'||r.k==='fire'||r.k==='vehicle'?x:r.k==='bring'?cap1(String(x).replace(/[.!]+$/,'')):cap1(String(r.s[i]).replace(/^(?:payment|surcharge|bring|dress code|note)\s*:\s*/i,'').replace(/[.!]+$/,''));var sp=el('span','fixable');sp.appendChild(dayText(full));sp.dataset.fixk='tips';sp.dataset.fixt=r.s[i];vs.appendChild(sp)});var sr=el('span','sr-only',r.h+': ');tx.appendChild(sr);tx.appendChild(vs);row.appendChild(tx);return row}
+function needRowEl(r){var row=el('div','needrow');row.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NEED_ICON[r.k]+'</svg>';row.classList.add('plain');row.title=r.h;var tx=el('div');var vs=el('span');r.v.forEach(function(x,i){if(i)vs.appendChild(document.createTextNode(' · '));var full=r.k==='dress'||r.k==='diff'||r.k==='park'||r.k==='dist'||r.k==='dogs'||r.k==='arrive'||r.k==='players'||r.k==='allergy'||r.k==='lastentry'||r.k==='checkio'||r.k==='setmenu'||r.k==='idreq'||r.k==='reception'||r.k==='fire'||r.k==='vehicle'?x:r.k==='bring'?cap1(String(x).replace(/[.!]+$/,'')):cap1(String(r.s[i]).replace(/^(?:payment|surcharge|bring|dress code|note)\s*:\s*/i,'').replace(/[.!]+$/,''));var sp=el('span');sp.appendChild(dayText(full));vs.appendChild(sp)});var sr=el('span','sr-only',r.h+': ');tx.appendChild(sr);tx.appendChild(vs);row.appendChild(tx);return row}
 // the note under the Book / Menu buttons: cancellation and no-show fees, then surcharges
 var CALX_IC='<path d="M13 21h-7a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6.5"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M22 22l-5 -5"/><path d="M17 22l5 -5"/>';
 function isSurchargeNote(t){return !isCancelFee(t)&&/surcharge|service (?:charge|fee)/i.test(String(t||''))}
 function topNotes(d){var o=[];(d.tips||[]).forEach(function(t){if(isCancelFee(t)){var g=gtkHead(t);o.push({t:t,k:'fee',h:'Cancellation',ic:CALX_IC,txt:cap1(String(g[1]||t))})}});(d.tips||[]).forEach(function(t){if(isSurchargeNote(t))o.push({t:t,k:'surcharge',h:'Surcharge',ic:NEED_ICON.surcharge,txt:cap1(String(t).replace(/^surcharges?\s*:\s*/i,'').replace(/[.!]+$/,''))})});return o}
-function topNoteEl(n,cls){var fl=el(cls==='row'?'div':'p',cls==='row'?'needrow plain':'hdfee fixable');fl.dataset.fixk='tips';fl.dataset.fixt=n.t;fl.innerHTML='<svg width="'+(cls==='row'?16:15)+'" height="'+(cls==='row'?16:15)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+n.ic+'</svg>';var tx=el(cls==='row'?'div':'span');tx.appendChild(el('span','sr-only',n.h+': '));tx.appendChild(dayText(n.txt));if(cls==='row')fl.appendChild(tx);else{fl.appendChild(el('span','sr-only',n.h+': '));fl.appendChild(dayText(n.txt))}return fl}
+function topNoteEl(n,cls){var fl=el(cls==='row'?'div':'p',cls==='row'?'needrow plain':'hdfee');fl.innerHTML='<svg width="'+(cls==='row'?16:15)+'" height="'+(cls==='row'?16:15)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+n.ic+'</svg>';var tx=el(cls==='row'?'div':'span');tx.appendChild(el('span','sr-only',n.h+': '));tx.appendChild(dayText(n.txt));if(cls==='row')fl.appendChild(tx);else{fl.appendChild(el('span','sr-only',n.h+': '));fl.appendChild(dayText(n.txt))}return fl}
 function needOf(t){return NEED.filter(function(n){return n[2].test(t)})[0]||null}
 function needRows(d){var out={},cash=(d.tips||[]).some(function(t){return /\bcash only\b/i.test(t)});(d.tips||[]).forEach(function(t){var n=needOf(t);if(!n)return;if(n[0]==='surcharge'&&isSurchargeNote(t))return;if(cash&&n[0]==='pay'&&/^\s*(?:no\s+(?:amex|american express|visa|mastercard|diners|cards?|credit cards?|eftpos)|(?:visa|mastercard|cards?)\s+only)\s*$/i.test(t))return;var v=n[3](t);v=v.charAt(0).toUpperCase()+v.slice(1);var o=(out[n[0]]=out[n[0]]||{h:n[1],k:n[0],v:[],s:[]});o.v.push(v);o.s.push(t)});var leg=(d.ohours||[]).filter(function(g){return /^last (?:entry|admission|seating|sitting)/i.test(g.n)})[0];if(leg&&!out.lastentry){var lnm2=/seat|sitt/i.test(leg.n)?'Last seating':'Last entry';var lel=fmtDays(leg.h).split('\n').filter(Boolean),lev=lel.length===1&&/^every day\s+/i.test(lel[0])?lel[0].replace(/^every day\s+/i,''):lel.join(', ');if(lev)out.lastentry={h:lnm2,k:'lastentry',v:[lnm2+' '+lev],s:[lnm2+' '+lev]}}
   var ohv=function(g){var l=fmtDays(g.h).split('\n').filter(Boolean);return l.length===1&&/^every day\s+/i.test(l[0])?l[0].replace(/^every day\s+/i,''):l.join(', ')};var cio=(d.ohours||[]).filter(function(g){return /^check[- ]?(?:in|out)\b/i.test(g.n)}).map(function(g){var v=ohv(g);return v?'Check-'+(/out/i.test(g.n)?'out':'in')+' '+v:''}).filter(Boolean).sort(function(a,b){return /in/.test(a.slice(0,8))?-1:1});if(cio.length)out.checkio={h:'Check-in',k:'checkio',v:[cio.join(' · ')],s:[cio.join(' · ')]};
@@ -3061,7 +3180,7 @@ var GTK_HEADS=[
   ['Trail',/\btrails?\b|\btracks?\b|\bsteep\b|\buneven\b|\brocky\b|\bmuddy\b|\bslippery\b|\bloop\b|\bsummit\b|\blookouts?\b|\belevation\b|\bhike\b|\bclimb\b/i,null],
   ['Sells out',/\bsells? out\b|\bsold out\b|\bgone by\b|\bruns? out\b|limited (?:stock|numbers|quantities)|until sold out|get in early/i,null],
   ['Tastings',/\btastings?\b|\bpaddles?\b|\bflights?\b|cellar door/i,null],
-  ['Age',/\b\d+\s*\+|\b\d+\s+(?:and|&)\s+(?:over|up)\b|adults only|over \d+s?\b|under \d+|\bchild(?:ren)?\b|\bkids?\b|infants?|seniors?/i,null],
+  ['Age',/\b\d+\s*\+(?!\s*(?:guests?|people|persons?|pax|diners|seats?)\b)|\b\d+\s+(?:and|&)\s+(?:over|up)\b|adults only|over \d+s?\b|under \d+|\bchild(?:ren)?\b|\bkids?\b|infants?|seniors?/i,null],
   ['Getting there',/\bfrom\b.*\b(?:minutes?|mins?|km|hours?)\b|\b(?:minutes?|mins?|km|hours?)\b.*\bfrom\b|walk from|station|\btram\b|\btrain\b|public transport|\bbus(?:es)?\b|\btaxis?\b|\buber\b|rideshare|\bferry\b/i,null],
   ['Dietary',/\ballerg\w*[- ]friendly|\bvegan|vegetarian|veggie|pesc[ae]tarian|egg[- ]free|keto|low[- ]carb|sugar[- ]free|fodmap|paleo|diabetic|gluten|\bgf\b|coeliac|celiac|dairy[- ]free|nut[- ]free|halal|kosher|allerg/i,function(t){return t.replace(/^dietary\s*:?\s*/i,'')}],
   ['Parking',/\bparking\b|(?<!(?:near|by|next to|at|in|beside|opposite|from|behind|outside)\s+(?:the\s+)?)\bcar ?park\b/i,function(t){return t.replace(/^parking\s*:?\s*/i,'').replace(/\s+parking$/i,'')}],
@@ -3192,39 +3311,6 @@ $('pStrip').addEventListener('click',function(e){
   function close(){ov.remove();document.removeEventListener('keydown',kd,true)}function kd(ev){if(ev.key==='Escape'){ev.stopImmediatePropagation();ev.preventDefault();close()}}
   ov.addEventListener('click',close);document.addEventListener('keydown',kd,true);
 });
-$('form').addEventListener('click',function(e){
-  var it=e.target.closest('.fixable');if(!it||!E||e.target.closest('a,button,input,textarea'))return;
-  openFix(it.dataset.fixk,it.dataset.fixt);
-});
-function openFix(key,item){
-  var d=E.data,sec=key==='cuisine'?'types':key;
-  var ov=el('div','fixwrap'),sh=el('div','fixsheet');sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Fix '+item);
-  sh.appendChild(el('p','fixq',item));
-  var wr=el('div','fixrow');var inp=document.createElement('input');inp.type='text';inp.value=item;inp.maxLength=80;inp.setAttribute('aria-label','New wording');var sv=el('button','btn sm','Save');sv.type='button';wr.appendChild(inp);wr.appendChild(sv);wr.hidden=true;
-  var b1=el('button','fixbtn','Change wording');b1.type='button';
-  var b2=el('button','fixbtn','Move to…');b2.type='button';
-  var mv=el('div','fixmove');mv.hidden=true;FIX_KEYS.filter(function(k){return k!==sec}).forEach(function(k){var c=el('button','chip',FIX_NAMES[k]);c.type='button';c.dataset.to=k;mv.appendChild(c)});
-  var b3=el('button','fixbtn danger','Remove');b3.type='button';
-  var cl=el('button','fixclose','Cancel');cl.type='button';
-  [b1,wr,b2,mv,b3,cl].forEach(function(x){sh.appendChild(x)});
-  ov.appendChild(sh);document.body.appendChild(ov);
-  function close(){ov.remove();document.removeEventListener('keydown',kd,true)}
-  function kd(ev){if(ev.key==='Escape'){ev.stopImmediatePropagation();close()}}
-  document.addEventListener('keydown',kd,true);
-  ov.addEventListener('click',function(ev){if(ev.target===ov)close()});cl.addEventListener('click',close);
-  var k=fixKey(key,item);
-  function scope(){d.fix=cleanFix(d.fix);return d.fix}
-  var before=snapPlace(d),pid=E.kind==='saved'?E.id:null;
-  function done(msg){paintView();touched();close();
-    toast(msg,'Undo',function(){restorePlace(d,before);if(E&&E.data===d){paintView();touched()}else if(pid){S.places.set(pid,d);persist(pid);renderAll()}})}
-  function drop(){var lk=key==='cuisine'?'cuisine':sec;d[lk]=(d[lk]||[]).filter(function(x){return norm(x)!==norm(item)})}
-  b1.addEventListener('click',function(){wr.hidden=false;mv.hidden=true;inp.focus();inp.select()});
-  function saveWord(){var nw=inp.value.trim();if(!nw||nw===item){close();return}scope().r[k]=nw;var lk=key==='cuisine'?'cuisine':sec;d[lk]=(d[lk]||[]).map(function(x){return norm(x)===norm(item)?nw:x});done('Changed for this place')}
-  sv.addEventListener('click',saveWord);inp.addEventListener('keydown',function(ev){if(ev.key==='Enter')saveWord()});
-  b2.addEventListener('click',function(){mv.hidden=!mv.hidden;wr.hidden=true});
-  mv.addEventListener('click',function(ev){var c=ev.target.closest('[data-to]');if(!c)return;var to=c.dataset.to;scope().m[k]=to;drop();addTo(d,to,item);done('Moved to '+FIX_NAMES[to])});
-  b3.addEventListener('click',function(){scope().d[k]=1;drop();done('Removed from this place')});
-}
 // ---- full screen editing: map button, jump bar, undo ----
 $('mapPeek').addEventListener('click',function(){var a=document.querySelector('.app'),on=!a.classList.contains('peekmap');a.classList.toggle('peekmap',on);this.setAttribute('aria-pressed',on?'true':'false');this.setAttribute('aria-label',on?'Hide map':'Show map')});
 var JUMPS=[['jInfo','Info'],['g-pricing','Pricing'],['g-tips','Good to know'],['g-deals','Deals']];
@@ -3253,9 +3339,9 @@ function hideEmptyGroups(){Array.prototype.forEach.call(document.querySelectorAl
 function snapPlace(d){return JSON.stringify(d)}
 function restorePlace(d,snap){var o=JSON.parse(snap);Object.keys(d).forEach(function(k){if(!(k in o))delete d[k]});Object.keys(o).forEach(function(k){d[k]=o[k]})}
 // Paste from Claude: one box for the sorted info; each part goes under what's already in its box
-var PASTE_HEADS=[['name',/^name$/],['addr',/^(?:address|location)$/],['cuisine',/^cuisines?$/],['type',/^(?:type|types|kind of place)$/],['vibe',/^vibes?$/],['desc',/^(?:description|about)$/],['phone',/^(?:phone|phone number)$/],['url',/^(?:website|web|site)$/],['book',/^(?:booking|bookings|booking link|book)$/],['hours',/^(?:opening hours|hours|open)$/],['menu',/^(?:menu|menus|menu link)$/],['tips',/^(?:good to know|need to know|notes)$/],['features',/^features?$/],['price',/^(?:price|price level)$/],['pricing',/^(?:pricing|prices|price list)$/],['deals',/^(?:deals|specials|happy hour)$/],['events',/^events?$/],['time',/^(?:time needed|time|how long)$/],['food',/^(?:food (?:and|&) drinks?|dishes)$/]];
+var PASTE_HEADS=[['locs',/^(?:locations|other locations|more locations|branches|stores|venues|outlets)$/],['name',/^name$/],['addr',/^(?:address|location)$/],['cuisine',/^cuisines?$/],['type',/^(?:type|types|kind of place)$/],['vibe',/^vibes?$/],['desc',/^(?:description|about)$/],['phone',/^(?:phone|phone number)$/],['url',/^(?:website|web|site)$/],['book',/^(?:booking|bookings|booking link|book)$/],['hours',/^(?:opening hours|hours|open)$/],['menu',/^(?:menu|menus|menu link)$/],['tips',/^(?:good to know|need to know|notes)$/],['features',/^features?$/],['price',/^(?:price|price level)$/],['pricing',/^(?:pricing|prices|price list)$/],['deals',/^(?:deals|specials|happy hour)$/],['events',/^events?$/],['time',/^(?:time needed|time|how long)$/],['food',/^(?:food (?:and|&) drinks?|dishes)$/]];
 var PASTE_LINK=/^(?:url|book|menu)$/;
-function pasteHead(line,next,cur){var L=String(line).replace(/[*_`]+/g,'').replace(/^[^A-Za-z]+/,'').trim(),m=L.match(/^([A-Za-z][A-Za-z &\/]{1,30}?)(?:\s+(?:box|section|field))?(?:\s*\([^)]{0,30}\))?\s*(?::|\s[-–—]\s|$)\s*(.*)$/);if(!m)return null;var lab=m[1].trim().toLowerCase().replace(/\s*\/\s*/g,' and ').replace(/\s+/g,' '),val=(m[2]||'').trim(),k=null;
+function pasteHead(line,next,cur){if((cur==='events'||cur==='deals')&&CARD_LRE.test(line))return null;var L=String(line).replace(/[*_`]+/g,'').replace(/^[^A-Za-z]+/,'').trim(),m=L.match(/^([A-Za-z][A-Za-z &\/]{1,30}?)(?:\s+(?:box|section|field))?(?:\s*\([^)]{0,30}\))?\s*(?::|\s[-–—]\s|$)\s*(.*)$/);if(!m)return null;var lab=m[1].trim().toLowerCase().replace(/\s*\/\s*/g,' and ').replace(/\s+/g,' '),val=(m[2]||'').trim(),k=null;
   PASTE_HEADS.forEach(function(h){if(!k&&h[1].test(lab))k=h[0]});if(!k)return null;
   var isUrl=function(v){return /^(?:https?:\/\/|www\.)\S+$/i.test(String(v||'').trim())};
   // "Menu" with dishes under it (not a link) is the food list, unless it's a heading inside Pricing
@@ -3264,10 +3350,17 @@ function pasteHead(line,next,cur){var L=String(line).replace(/[*_`]+/g,'').repla
   if(k==='price'&&val&&!/^(?:\$+(?![\w$])|[1-4]\b|(?:cheap|budget|inexpensive|mid[- ]?range|moderate|pricey|expensive|upscale|splurge|fine dining)\b)/i.test(val))return null;
   if(k==='phone'&&val&&!/\d/.test(val))return null;
   return {k:k,v:val}}
-function pasteSort(text){var out={},cur='tips',ls=String(text||'').replace(/\r/g,'').split('\n');
-  ls=ls.filter(function(l){return !/^\s*```/.test(l)});ls.forEach(function(l,i){var nx='';for(var j=i+1;j<ls.length;j++)if(ls[j].trim()){nx=ls[j];break}var h=pasteHead(l,nx,cur);if(h){cur=h.k;if(h.v)(out[cur]=out[cur]||[]).push(h.v);return}var t=l.replace(/^\s*(?:[-*•·]|\d+[.)])\s+/,'').replace(/\*\*/g,'').replace(/\s+$/,'');if(!t.trim()){if(out[cur]&&out[cur].length&&out[cur][out[cur].length-1]!=='')out[cur].push('');return}(out[cur]=out[cur]||[]).push(t)});
+function pasteSort(text){var out={},cur='tips',hd=false,pre=[],ls=String(text||'').replace(/\r/g,'').split('\n');
+  ls=ls.filter(function(l){return !/^\s*```/.test(l)});ls.forEach(function(l,i){var nx='';for(var j=i+1;j<ls.length;j++)if(ls[j].trim()){nx=ls[j];break}var h=pasteHead(l,nx,cur);if(h){cur=h.k;hd=true;if(h.v)(out[cur]=out[cur]||[]).push(h.v);return}if(!hd){pre.push(l);return}var t=l.replace(/^\s*(?:[-*•·]|\d+[.)])\s+/,'').replace(/\*\*/g,'').replace(/\s+$/,'');if(!t.trim()){if(out[cur]&&out[cur].length&&out[cur][out[cur].length-1]!=='')out[cur].push('');return}(out[cur]=out[cur]||[]).push(t)});
+  // a title line before the first heading ("Chin Chin Melbourne") is skipped when it has the place's name; other lines there go to Good to know
+  var pl=pre.map(function(x){return x.replace(/^\s*(?:[-*•·]|\d+[.)])\s+/,'').replace(/\*\*/g,'').replace(/^#+\s*/,'').replace(/\s+$/,'')}).filter(function(x){return x.trim()}),pn=norm((out.name||[]).join(' '));
+  if(pl.length&&!(pl.length===1&&pn&&norm(pl[0]).indexOf(pn)>=0))out.tips=pl.concat(out.tips&&out.tips.length?[''].concat(out.tips):[]);
   Object.keys(out).forEach(function(k){while(out[k].length&&out[k][out[k].length-1]==='')out[k].pop();if(!out[k].length)delete out[k]});return out}
 function pasteFill(text){if(!E)return;var o=pasteSort(text),done=[];E.mvSnap=snapPlace(E.data);if(!Object.keys(o).length){toast('Nothing to fill');return}
+  // other locations: added like Paste locations (ones with an address you already have are skipped)
+  if(o.locs){var dl=E.data,lsx=dl.locs||(dl.locs=[]),hv=[dl.loc,(o.addr||[]).join(' ')].concat(lsx.map(function(l){return l.loc})).map(addrKey).filter(Boolean);
+    var nl=parsePasteLocs(o.locs.join('\n')).filter(function(f){return hv.indexOf(addrKey(f.loc))<0});nl.forEach(function(f){var l={n:f.n,loc:f.loc,lat:null,lng:null,h:f.h,ph:[],ov:{}};if(f.ph)l.ov.phone=f.ph;lsx.push(l);
+      if(l.loc)geocode(l.loc).then(function(r){if(r){l.lat=Math.round(r.lat*1e5)/1e5;l.lng=Math.round(wrapLng(r.lng)*1e5)/1e5;touched();paintView();repaintLocsEd()}},function(){})});if(nl.length){done.push(nl.length===1?'1 location':nl.length+' locations');repaintLocsEd()}}
   function one(k){return (o[k]||[]).filter(Boolean).join(' ').trim()}
   function addTo(el,val,sep){if(!el||!val)return false;var cur=el.value.replace(/\s+$/,'');el.value=cur?cur+sep+val:val;el.dispatchEvent(new Event('input',{bubbles:true}));return true}
   function setIfEmpty(el,val){if(!el||!val||el.value.trim())return false;el.value=val;el.dispatchEvent(new Event('input',{bubbles:true}));return true}
@@ -3280,13 +3373,20 @@ function pasteFill(text){if(!E)return;var o=pasteSort(text),done=[];E.mvSnap=sna
   [['phone','l-phone','Phone'],['url','l-url','Website'],['book','l-book','Booking'],['time','l-time','Time needed']].forEach(function(x){var v=one(x[0]);if(x[0]!=='time'&&x[0]!=='phone')v=(v.match(/(?:https?:\/\/|www\.)\S+/i)||[''])[0];if(setIfEmpty($(x[1]),v))done.push(x[2])});
   var mlv=(one('menu').match(/(?:https?:\/\/|www\.)\S+/i)||[''])[0];if(mlv&&!(E.data.mlinks||[]).length){addMLink(mlv);done.push('Menu')}
   if(o.price&&!E.data.price){var pv=one('price'),lv=(pv.match(/^\$+/)||[''])[0].length||(/^[1-4]$/.test(pv)?+pv:/cheap|budget|inexpensive/i.test(pv)?1:/mid|moderate/i.test(pv)?2:/pricey|expensive|upscale/i.test(pv)?3:/splurge|fine dining/i.test(pv)?4:0);if(lv){E.data.price=Math.min(4,lv);E.pricePicked=true;paintPick();done.push('Price')}}
-  [['hours','hoursMain','\n','Opening hours'],['tips','pm-tips','\n','Good to know'],['features','pm-features',', ','Features'],['pricing','pm-pricing','\n\n','Pricing'],['deals','dealsTxt','\n','Deals'],['events','eventsTxt','\n','Events'],['food','t-food','\n',null]].forEach(function(x){if(!o[x[0]])return;var v=x[0]==='features'?o.features.filter(Boolean).join(', '):o[x[0]].join('\n').replace(/\n{3,}/g,'\n\n');
+  var tipsV=o.tips?o.tips.join('\n').replace(/\n{3,}/g,'\n\n'):'';
+  [['hours','hoursMain','\n','Opening hours'],['features','pm-features',', ','Features'],['pricing','pm-pricing','\n\n','Pricing'],['deals','dealsTxt','\n','Deals'],['events','eventsTxt','\n','Events'],['food','t-food','\n',null]].forEach(function(x){if(!o[x[0]])return;var v=x[0]==='features'?o.features.filter(Boolean).join(', '):o[x[0]].join('\n').replace(/\n{3,}/g,'\n\n');
     // menu dishes are saved without prices (like Paste menu); the lines as written stay in the Paste menu box
     if(x[0]==='food'){if(!menuDishes(v).search.length)return;addToDishBox(v);done.push('Menu dishes');return;var md=[],fe=$('t-food'),have=fe&&E.data.fsrc==='menu'?fe.value.split('\n').map(norm):[];if(!md.length)return;var mt=(rawOf('menutxt')||'').replace(/\s+$/,'');setRaw('menutxt',(mt?mt+'\n':'')+v);v=md.filter(function(y){return have.indexOf(norm(y))<0}).join('\n');if(!v){E.data.fsrc='menu';done.push('Menu dishes');return}}
+    // deals and events written as Name:/When:/… become cards, one per "Name:" line
+    if((x[0]==='deals'||x[0]==='events')&&cardHasLabels(v)){var ck=x[0]==='deals'?'dealc':'evc',cs=Array.isArray(E.data[ck])?E.data[ck]:(E.data[ck]=[]),li=E.lo?E.lo.i:null,nc=0;
+      cardChunks(v).forEach(function(ch){var o=cardParse(ch);if(cardEmpty(o))return;o.t=ch.trim();if(li!=null)o.l=[li];cs.push(o);nc++});
+      if(nc){if(x[0]==='deals')dealsRecalc();else eventsRecalc();paintCardsEd(x[0],true);done.push(x[3])}return}
     if(addTo($(x[1]),v,x[2])){if(x[0]==='food'){E.data.fsrc='menu';done.push('Menu dishes')}if(x[3])done.push(x[3])}});
   // let each box tidy itself as if you had left it
-  ['t-types','cuisineTxt','t-vibe','t-food','t-tips','t-features','t-pricing','hoursTxt','dealsTxt','eventsTxt','fDesc'].forEach(function(id){var e=$(id);if(e)e.dispatchEvent(new FocusEvent('focusout',{bubbles:true}))});
-  paintForm();paintView();touched();toast(done.length?'Filled: '+done.join(', '):'Nothing new to fill')}
+  ['t-types','cuisineTxt','t-vibe','t-food','t-features','t-pricing','hoursTxt','dealsTxt','eventsTxt','fDesc'].forEach(function(id){var e=$(id);if(e)e.dispatchEvent(new FocusEvent('focusout',{bubbles:true}))});
+  // Good to know goes in last: a "Move …?" question from it only undoes its own moves, never the rest of the paste
+  var ed0=E;setTimeout(function(){if(E!==ed0)return;E.mvSnap=snapPlace(E.data);if(tipsV&&addTo($('pm-tips'),tipsV,'\n'))done.push('Good to know');var tt=$('t-tips');if(tt)tt.dispatchEvent(new FocusEvent('focusout',{bubbles:true}));
+    paintForm();paintView();touched();toast(done.length?'Filled: '+done.join(', '):'Nothing new to fill')},0)}
 // pasting sorted info straight into a box offers to sort it into the boxes
 function pasteHeadCount(t){var ls=String(t||'').split('\n'),seen={};ls.forEach(function(l,i){var h=pasteHead(l,ls[i+1]||'');if(h)seen[h.k]=1});return Object.keys(seen).length}
 document.addEventListener('paste',function(e){var t=e.target;if(!E||!t||t.tagName!=='TEXTAREA'||!t.closest('#form'))return;var txt=(e.clipboardData||window.clipboardData).getData('text');if(pasteHeadCount(txt)<3)return;var before=t.value,snap0=snapPlace(E.data),ed0=E;
@@ -3346,15 +3446,23 @@ $('mLink').addEventListener('click',function(){if(!E)return;var target=E,ov=el('
   fb.addEventListener('click',add);inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();add()}});cb.addEventListener('click',close);row.appendChild(fb);row.appendChild(cb);sh.appendChild(row);
   ov.appendChild(sh);ov.addEventListener('click',function(e){if(e.target===ov)close()});document.addEventListener('keydown',kd,true);document.body.appendChild(ov);inp.focus()});
 $('pasteBtn').addEventListener('click',function(){if(!E)return;var ov=el('div','fixwrap'),sh=el('div','fixsheet pastesheet');sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Paste from Claude');sh.appendChild(el('p','fixq','Paste from Claude'));
-  sh.appendChild(el('p','gtkalso','Paste the sorted info. Each part goes under what\u2019s already in its box.'));var ta=el('textarea');ta.setAttribute('aria-label','Sorted info from Claude');ta.placeholder='Name: \u2026\nAddress: \u2026\nOpening hours:\n\u2026';sh.appendChild(ta);
+  sh.appendChild(el('p','gtkalso','Paste the sorted info. Each part goes under what\u2019s already in its box.'));var ta=el('textarea');ta.setAttribute('aria-label','Sorted info from Claude');ta.placeholder='Name: \u2026\nAddress: \u2026\nOpening hours:\n\u2026\nLocations:\n\u2026';sh.appendChild(ta);var pp=el('div','pasteprev');sh.appendChild(pp);
+  // Read-only preview: each part under the same section name the place page uses, in page order
+  var PNAME={name:'Name',price:'Price level',desc:'Description',cuisine:'Cuisine',type:'Type',vibe:'Vibe',addr:'Address',book:'Booking',url:'Website',phone:'Phone',menu:'Menu link',time:'Time needed',hours:'Opening hours',locs:'Locations',food:'Food & drinks',pricing:'Pricing',features:'Features',deals:'Deals',events:'Events',tips:'Good to know'};
+  var prev=function(){var o=pasteSort(ta.value),ks=Object.keys(PNAME).filter(function(k){return o[k]&&o[k].some(function(x){return String(x).trim()})});pp.textContent='';if(!ta.value.trim()||!ks.length)return;pp.appendChild(el('div','ppt','Goes into'));var ul=el('div','pplist');ul.setAttribute('aria-readonly','true');
+    ks.forEach(function(k){var sec=el('div','ppsec');sec.appendChild(el('div','pph',PNAME[k]));
+      if(k==='locs'){var dl=E.data,hv=[dl.loc].concat((dl.locs||[]).map(function(l){return l.loc})).map(addrKey).filter(Boolean),all=parsePasteLocs(o.locs.join('\n'));all.forEach(function(f){var dup=hv.indexOf(addrKey(f.loc))>=0;sec.appendChild(el('div','ppl'+(dup?' ppdup':''),[f.n,f.loc].filter(Boolean).join(' \u00b7 ')+(dup?' (already added)':'')))})}
+      else{var ls=o[k].map(function(x){return String(x).replace(/\s+$/,'')});while(ls.length&&!ls[0].trim())ls.shift();ls=ls.filter(function(x,n){return x.trim()||(ls[n-1]||'').trim()});ls.forEach(function(x){sec.appendChild(el('div',x.trim()?'ppl':'ppgap',x.trim()))})}
+      ul.appendChild(sec)});pp.appendChild(ul)};ta.addEventListener('input',prev);
+
   function close(){ov.remove();document.removeEventListener('keydown',kd,true)}function kd(e){if(e.key==='Escape'){e.stopImmediatePropagation();close()}}
   var row=el('div','prow'),fb=el('button','btn primary','Fill boxes'),cb=el('button','btn','Cancel');fb.type=cb.type='button';fb.addEventListener('click',function(){var t=ta.value;if(!t.trim()){ta.focus();return}close();pasteFill(t)});cb.addEventListener('click',close);row.appendChild(fb);row.appendChild(cb);sh.appendChild(row);
   ov.appendChild(sh);ov.addEventListener('click',function(e){if(e.target===ov)close()});document.addEventListener('keydown',kd,true);document.body.appendChild(ov);ta.focus()});
 // Clear all: empties every box except the name, address (and other locations) and photos; Don't save brings it back
 $('clearAll').addEventListener('click',function(){if(!E)return;if(!confirm('Clear everything except the name, address and photos?'))return;
-  var d=E.data,KEEP={name:1,loc:1,lat:1,lng:1,locs:1,locName:1,photos:1,status:1,rating:1,ts:1,editedAt:1,id:1};
+  var d=E.data,KEEP={name:1,loc:1,lat:1,lng:1,locs:1,locName:1,photos:1,notes:1,ts:1,editedAt:1,id:1};
   if(E.kind==='saved'&&!E.snap)E.snap=snapPlace(d);
-  Object.keys(d).forEach(function(k){if(KEEP[k])return;var v=d[k];if(Array.isArray(v))d[k]=[];else if(typeof v==='string')d[k]='';else if(typeof v==='number')d[k]=0;else if(v&&typeof v==='object'){d[k]=k==='fix'?{d:{},r:{},m:{}}:DAYS.every(function(x){return x in v})?blankDays():{}}});
+  Object.keys(d).forEach(function(k){if(KEEP[k])return;var v=d[k];if(Array.isArray(v))d[k]=[];else if(typeof v==='string')d[k]='';else if(typeof v==='number')d[k]=0;else if(v&&typeof v==='object'){d[k]=DAYS.every(function(x){return x in v})?blankDays():{}}});
   d.cat='other';E.ck=null;E.hc=[];E.tkept={};E.mv=null;E.mvSnap=null;E.pricePicked=false;
   var hm=$('hoursMain');if(hm&&hm.value){hm.value='';hm.dispatchEvent(new Event('input',{bubbles:true}))}
   paintForm();paintView();touched();toast('Cleared everything except the name, address and photos')});
@@ -3366,7 +3474,7 @@ $('undoAll').addEventListener('click',function(){
 });
 function paintPick(){if(!E)return;Array.prototype.forEach.call($('pricePick').querySelectorAll('button'),function(b){var on=Number(b.dataset.lv)===E.data.price;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')})}
 $('pricePick').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!E)return;var lv=Number(b.dataset.lv);E.data.price=E.data.price===lv?0:lv;E.pricePicked=true;$('pricePick').classList.remove('need');paintPick();paintView();touched()});
-function paintView(){syncLocView();try{paintLoDiff();if(E&&E.lo)paintLoBanner()}catch(e){}dealsIdleAbsorb();if(E)$('form').classList.toggle('drafting',E.kind==='draft');setTimeout(fitBoxes,0);try{paintMenus()}catch(e){}try{paintLocsEd()}catch(e){}try{paintHoursEd()}catch(e){}try{paintCardsEd('deals');paintCardsEd('events')}catch(e){}try{paintCkEd()}catch(e){}try{paintTidy()}catch(e){}try{paintCkTidy()}catch(e){}try{paintDescTidy()}catch(e){}
+function paintView(){syncLocView();try{paintLoDiff();if(E)paintLoBanner()}catch(e){}dealsIdleAbsorb();if(E)$('form').classList.toggle('drafting',E.kind==='draft');setTimeout(fitBoxes,0);try{paintMenus()}catch(e){}try{paintLocsEd()}catch(e){}try{paintHoursEd()}catch(e){}try{paintCardsEd('deals');paintCardsEd('events')}catch(e){}try{paintCkEd()}catch(e){}try{paintTidy()}catch(e){}try{paintCkTidy()}catch(e){}try{paintDescTidy()}catch(e){}
   if(!E)return;var d=E.data,tk=todayKey(),v;CUR_STATE=placeState(d);
   paintPick();paintPhotos();paintDup();
   $('undoAll').hidden=!(E.kind==='saved'&&E.snap&&$('form').classList.contains('editall')&&snapPlace(E.data)!==E.snap);
@@ -3382,7 +3490,7 @@ function paintView(){syncLocView();try{paintLoDiff();if(E&&E.lo)paintLoBanner()}
   v=$('v-need');v.textContent='';var nr=needRows(d);$('sec-need').hidden=!nr.length;
   nr=nr.filter(function(r){return r.v.some(textNow)}).concat(nr.filter(function(r){return !r.v.some(textNow)}));
   nr.forEach(function(r){v.appendChild(needRowEl(r))});
-  v=$('v-time');v.textContent='';if(d.time)v.appendChild(el('p','vtext',cap1(shortTime(d.time))));else v.appendChild(muted('Not set'));var nbt=bookTagEl(d);if(nbt)$('vName').appendChild(nbt);var nst=sellTagEl(d);if(nst){nst.classList.add('fixable');nst.dataset.fixk='tips';nst.dataset.fixt=(d.tips||[]).filter(isSellNote)[0];$('vName').appendChild(nst)}var nmt=minTagEl(d);if(nmt){nmt.classList.add('fixable');nmt.dataset.fixk='tips';nmt.dataset.fixt=(d.tips||[]).filter(function(x){return MIN_RE.test(x)})[0];$('vName').appendChild(nmt)}
+  v=$('v-time');v.textContent='';if(d.time)v.appendChild(el('p','vtext',cap1(shortTime(d.time))));else v.appendChild(muted('Not set'));var nbt=bookTagEl(d);if(nbt)$('vName').appendChild(nbt);var nst=sellTagEl(d);if(nst){$('vName').appendChild(nst)}var nmt=minTagEl(d);if(nmt){$('vName').appendChild(nmt)}
   var ea=d.editedAt||d.ts;$('vAsOf').textContent=ea>1577836800000?'as of '+asOf(ea):'';
   var tdi=todayDealItems(d),vdl=$('vDeal');vdl.hidden=!tdi.length||E.kind==='draft';vdl.textContent='';if(tdi.length){vdl.classList.toggle('multi',tdi.length>1);vdl.setAttribute('aria-label','Deals today');tdi.forEach(function(it){vdl.appendChild(el('span','tdl',it.name+(it.sub?' ('+it.sub+')':'')))})}
   var sc=todaySurcharges(d);$('vSurch').hidden=!sc.length||E.kind==='draft';$('vSurch').textContent=sc.length?sc.join(', ')+' today':'';
@@ -3440,7 +3548,7 @@ function paintView(){syncLocView();try{paintLoDiff();if(E&&E.lo)paintLoBanner()}
       else line=seasDate(z.f)+'–'+seasDate(z.t)+': '+fmtDays(z.h).split('\n').filter(Boolean).join(', ').replace(/^Every day /,'');
       v.appendChild(el('p','vseason',line))});
     if(hk[0]==='hours'){var cafeNs=(d.features||[]).map(cafeParts).filter(Boolean).map(function(c){return norm(c.name)}).concat(cafeCardsFromHours(d).map(norm));(d.hnotes||[]).forEach(function(x){var m=x.match(/^([^:]{2,40}):/);if(m&&cafeHere(d)&&cafeNs.indexOf(norm(m[1]))>=0)return;v.appendChild(el('p','vseason',x))})}
-    if(hk[0]==='hours')(d.tips||[]).filter(isClosure).forEach(function(t){var cn=el('p','vclose fixable',t);cn.dataset.fixk='tips';cn.dataset.fixt=t;v.appendChild(cn)});
+    if(hk[0]==='hours')(d.tips||[]).filter(isClosure).forEach(function(t){var cn=el('p','vclose',t);v.appendChild(cn)});
   });
   // other hours
   v=$('v-ohours');v.textContent='';var cafeNames=(d.features||[]).map(cafeParts).filter(Boolean).map(function(c){return c.name}).concat(cafeCardsFromHours(d));var ohs=(d.ohours||[]).filter(function(g){return !OH_NEED.test(g.n)&&!cafeNames.some(function(cn){var a=norm(cn),b=norm(g.n);return a===b||(b.length>3&&(a.indexOf(b)>=0||b.indexOf(a)>=0))})});
@@ -3479,31 +3587,31 @@ function paintView(){syncLocView();try{paintLoDiff();if(E&&E.lo)paintLoBanner()}
       hd.forEach(function(r){if(GTOP.test(r[0])){top.push(r);return}if(GTK_ORDER.indexOf(r[0])<0){var full=r[0]+': '+r[1];for(var gi=0;gi<GTK_HEADS.length;gi++)if(GTK_HEADS[gi][1].test(full)){r=[GTK_HEADS[gi][0],full,r[2]];break}}var k=r[0];if(!gby[k]){gby[k]=[];grp.push(k)}gby[k].push(r)});
       grp.sort(function(a,b){var ia=GTK_ORDER.indexOf(a),ib=GTK_ORDER.indexOf(b);return (ia<0?50:ia)-(ib<0?50:ib)});
       var DONT=/^(?:do not|don['’]?t|never|not|avoid)\b/i;
-      function tipLi(r,lab){var e=el('li');var ic=el('span','gico');ic.innerHTML=DONT.test(String(r[1]))&&!lab?iconSvg('tb-alert-triangle'):gtkIcon(r[0],r[1]);if(DONT.test(String(r[1]))&&!lab)ic.classList.add('gwarn');e.appendChild(ic);var tx=el('span');if(r[2]){e.dataset.fixk='tips';e.dataset.fixt=r[2];e.className='fixable'}if(lab)tx.appendChild(document.createTextNode(r[0]+': '));else if(r[0])tx.appendChild(el('span','sr-only',r[0]+': '));tx.appendChild(dayText(cap1(String(r[1])),true));e.appendChild(tx);return e}
+      function tipLi(r,lab){var e=el('li');var ic=el('span','gico');ic.innerHTML=DONT.test(String(r[1]))&&!lab?iconSvg('tb-alert-triangle'):gtkIcon(r[0],r[1]);if(DONT.test(String(r[1]))&&!lab)ic.classList.add('gwarn');e.appendChild(ic);var tx=el('span');if(lab)tx.appendChild(document.createTextNode(r[0]+': '));else if(r[0])tx.appendChild(el('span','sr-only',r[0]+': '));tx.appendChild(dayText(cap1(String(r[1])),true));e.appendChild(tx);return e}
       if(top.length){var tu=el('ul','vtips vico');top.forEach(function(r){tu.appendChild(tipLi(r,true))});vv.appendChild(tu);nblk++}
       grp.forEach(function(k){var list=gby[k].slice().sort(function(a,b){return DONT.test(String(a[1]))-DONT.test(String(b[1]))});var box=el('div','gtkgrp'+(nblk?' gap':''));box.appendChild(el('div','gtkh',k+':'));var ul=el('ul','vtips vico');list.forEach(function(r){ul.appendChild(tipLi(r))});box.appendChild(ul);vv.appendChild(box);nblk++});
       if(pl.length){var pu=el('ul','vtips vico'+(nblk?' gap':'')+(grp.length?' plainafter':''));pl.forEach(function(r){pu.appendChild(tipLi(r))});vv.appendChild(pu);nblk++}
       if(!nblk&&!lvr.length){vv.appendChild(muted('None added'));return}
       shownElse();
 
-      if(lvr.length){var lu=el('ul','vtips vico'+(nblk?' gap':''));lvr.forEach(function(r){var e=el('li','fixable');e.dataset.fixk='tips';e.dataset.fixt=r[0]+': '+r[1];var ic=el('span','gico');ic.innerHTML=iconSvg('tb-stairs');e.appendChild(ic);var tx=el('span');tx.appendChild(el('strong','dayb',r[0]+':'));tx.appendChild(document.createTextNode(' '+r[1]));e.appendChild(tx);lu.appendChild(e)});vv.appendChild(lu)}
+      if(lvr.length){var lu=el('ul','vtips vico'+(nblk?' gap':''));lvr.forEach(function(r){var e=el('li');var ic=el('span','gico');ic.innerHTML=iconSvg('tb-stairs');e.appendChild(ic);var tx=el('span');tx.appendChild(el('strong','dayb',r[0]+':'));tx.appendChild(document.createTextNode(' '+r[1]));e.appendChild(tx);lu.appendChild(e)});vv.appendChild(lu)}
       return}
-    if(key==='features'){var fu=el('ul','vfeat'),cafeDone=false;var fl0=d.features.filter(function(t){return !featLevel(t)}).concat(lateFeat(d));fl0.filter(isCafeFeat).concat(cafeCardsFromHours(d)).concat(fl0.filter(function(t){return !isCafeFeat(t)})).forEach(function(t){if(isCafeFeat(t)){fu.appendChild(cafeCard(t,cafeDone?null:d.food,cafeDone?null:cafeDiet(d),d));cafeDone=true;return}var fi=el('li','fixable'),fm=String(t).match(/^(.*?)\s*\(([^)]+)\)$/);var fe=el('span','femo');fe.innerHTML=featIcon(t);fi.appendChild(fe);var ft=el('span','ftx',fm?fm[1]:t);if(fm)ft.appendChild(el('span','fsub',fm[2]));fi.appendChild(ft);fi.dataset.fixk='features';fi.dataset.fixt=t;fu.appendChild(fi)});vv.appendChild(fu);return}
+    if(key==='features'){var fu=el('ul','vfeat'),cafeDone=false;var fl0=d.features.filter(function(t){return !featLevel(t)}).concat(lateFeat(d));fl0.filter(isCafeFeat).concat(cafeCardsFromHours(d)).concat(fl0.filter(function(t){return !isCafeFeat(t)})).forEach(function(t){if(isCafeFeat(t)){fu.appendChild(cafeCard(t,cafeDone?null:d.food,cafeDone?null:cafeDiet(d),d));cafeDone=true;return}var fi=el('li'),fm=String(t).match(/^(.*?)\s*\(([^)]+)\)$/);var fe=el('span','femo');fe.innerHTML=featIcon(t);fi.appendChild(fe);var ft=el('span','ftx',fm?fm[1]:t);if(fm)ft.appendChild(el('span','fsub',fm[2]));fi.appendChild(ft);fu.appendChild(fi)});vv.appendChild(fu);return}
     if(key==='types'){var tp=el('p','vtext vtype'),first=true;
-      (hasFood(d.types)?d.cuisine:[]).forEach(function(c,i){if(i)tp.appendChild(document.createTextNode(' / '));var sp=el('span','fixable',c);sp.dataset.fixk='cuisine';sp.dataset.fixt=c;tp.appendChild(sp);first=false});
-      d.types.forEach(function(t,i){tp.appendChild(document.createTextNode(i?' / ':(first?'':' ')));var sp=el('span','fixable',first&&!i?t:t.toLowerCase());sp.dataset.fixk='types';sp.dataset.fixt=t;tp.appendChild(sp)});
+      (hasFood(d.types)?d.cuisine:[]).forEach(function(c,i){if(i)tp.appendChild(document.createTextNode(' / '));var sp=el('span',null,c);tp.appendChild(sp);first=false});
+      d.types.forEach(function(t,i){tp.appendChild(document.createTextNode(i?' / ':(first?'':' ')));var sp=el('span',null,first&&!i?t:t.toLowerCase());tp.appendChild(sp)});
       vv.appendChild(tp);return}
-    if(key!=='food'){var vp=el('p','vtext vtype');d[key].forEach(function(t,i){if(i)vp.appendChild(document.createTextNode(' / '));var sp=el('span','fixable',t);sp.dataset.fixk=key;sp.dataset.fixt=t;vp.appendChild(sp)});vv.appendChild(vp);return}
+    if(key!=='food'){var vp=el('p','vtext vtype');d[key].forEach(function(t,i){if(i)vp.appendChild(document.createTextNode(' / '));var sp=el('span',null,t);vp.appendChild(sp)});vv.appendChild(vp);return}
     if(key==='food'){
       // one per line; grouped items show their kinds on the line below
       var rf=rawOf('food'),mtl=mustTry(d),mk=mtl.map(norm);
-      function foodGs(txt,useD){var src=!useD&&txt&&txt.trim()&&!looksLikeMenu(txt)?parseTagText('food',txt,true):d.food,gs=rollupGroups(src,quotedKeys(txt)).filter(function(g){var k=fixKey('food',g.t);if(fixFind('d',k,d))return false;var nw=fixFind('r',k,d);if(typeof nw==='string'){if(!nw)return false;g.t=nw}var mv=fixFind('m',k,d);return !(mv&&mv!=='food')});
+      function foodGs(txt,useD){var src=!useD&&txt&&txt.trim()&&!looksLikeMenu(txt)?parseTagText('food',txt,true):d.food,gs=rollupGroups(src,quotedKeys(txt));
         if(!src.length)gs=useD?d.food.map(function(t){return {t:t,v:[]}}):[];
         if(mtl.length)gs=gs.filter(function(g){var n=norm(g.t);return !mk.some(function(k){return k===n||n.indexOf(k)>=0||k.indexOf(n)>=0})});return gs}
-      function foodUl(gs){var ul=el('ul','foodul');gs.forEach(function(g){var li=el('li','fixable');li.dataset.fixk='food';li.dataset.fixt=g.t;if(g.v.length){li.appendChild(el('b',null,g.t));li.appendChild(el('span','fvar',g.v.join(', ')))}else li.appendChild(document.createTextNode(g.t));ul.appendChild(li)});return ul}
+      function foodUl(gs){var ul=el('ul','foodul');gs.forEach(function(g){var li=el('li');if(g.v.length){li.appendChild(el('b',null,g.t));li.appendChild(el('span','fvar',g.v.join(', ')))}else li.appendChild(document.createTextNode(g.t));ul.appendChild(li)});return ul}
       // several menus ("Breakfast menu", "Lunch:", "Dinner") each get their own heading
       var secs=null;if(rf&&rf.trim()&&!looksLikeMenu(rf)){var cur={h:'',l:[]};secs=[cur];rf.split(/\n/).forEach(function(l){var h=menuHead(l);if(h){if(SAME_H.test(h))h='';cur={h:h,l:[]};secs.push(cur)}else cur.l.push(l)});secs=secs.filter(function(x){return x.l.join('').trim()});if(!secs.some(function(x){return x.h}))secs=null}
-      var fl=el('ul','foodul');mtl.forEach(function(t){var li=el('li','fixable mtry');li.dataset.fixk='tips';li.dataset.fixt='Must try: '+mtl.join(', ');li.appendChild(document.createTextNode(t));li.appendChild(el('span','mtag','Must try'));fl.appendChild(li)});
+      var fl=el('ul','foodul');mtl.forEach(function(t){var li=el('li','mtry');li.appendChild(document.createTextNode(t));li.appendChild(el('span','mtag','Must try'));fl.appendChild(li)});
       // a menu with prices ("Smashed avo $19.50"): name, dots, price; "+ Bacon $5.00" under its dish; gaps and headings as typed
       if(rf&&rf.split('\n').filter(function(l){return /\$\s?\d/.test(l)}).length>=2){if(mtl.length)vv.appendChild(fl);vv.appendChild(pricedMenu(rf));return}
       if(secs){if(mtl.length)vv.appendChild(fl);secs.forEach(function(x){var gs=foodGs(x.l.join('\n'));if(!gs.length)return;if(x.h)vv.appendChild(el('div','ohead menuh',x.h+':'));vv.appendChild(foodUl(gs))});return}
@@ -3753,7 +3861,7 @@ FI.fork='<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1-3 3.5-3 6.5V13h3v
 FI.tag='<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>';
 FI.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>';
 // "Good for" tags live in the Vibe list but show on their own: tinted tags under the vibe
-var GOOD_FOR=[['Quick bite','tb-clock'],['Date night','heart'],['Good for groups','tb-users-group'],['Family friendly','kid'],['All ages','kid'],['Cheap eats','coin'],['Late night','tb-moon-stars']];
+var GOOD_FOR=[['Quick bite','tb-clock'],['Date night','heart'],['Group dining','tb-users-group'],['Good for groups','tb-users-group'],['Family friendly','kid'],['All ages','kid'],['Cheap eats','coin'],['Late night','tb-moon-stars']];
 FI.heart='<path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/>';FI.kid='<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 10l.01 0"/><path d="M15 10l.01 0"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/><path d="M12 3a2 2 0 0 0 0 4"/>';FI.coin='<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1"/><path d="M12 7v10"/>';
 function paintGood(d){var g=$('vGood');if(g){g.textContent='';(d.vibe||[]).forEach(function(v){var gf=goodOf(v);if(!gf)return;var sp=el('span','gpill');sp.innerHTML=iconSvg(gf[1]);sp.appendChild(document.createTextNode(gf[0]));g.appendChild(sp)});g.hidden=!g.firstChild}
   var pk=$('goodPick');if(!pk)return;pk.textContent='';pk.appendChild(el('span','glab','Good for'));var have=(d.vibe||[]).map(norm);
@@ -3831,12 +3939,10 @@ function isLevelNote(t){var m=String(t||'').match(/^([^:]{2,24}):\s+(.+)$/);retu
 var FEAT_LVL=/^(.+?)\s*\(((?:on\s+)?(?:the\s+)?(?:level\s*\d{1,2}|ground(?:\s+floor)?|basement(?:\s*\d)?|rooftop|lower ground(?:\s+floor)?|mezzanine|upstairs|downstairs|top floor|\d{1,2}(?:st|nd|rd|th)\s+floor))\)$/i;
 function featLevel(t){var m=String(t||'').match(FEAT_LVL);return m?[levelLabel(m[2].replace(/^(?:on\s+)?(?:the\s+)?/i,'')),m[1]]:null}
 function levelRows(d){var by={},order=[];(d.tips||[]).filter(isLevelNote).concat((d.features||[]).map(featLevel).filter(Boolean).map(function(r){return r[0]+': '+r[1]})).forEach(function(t){var i=t.indexOf(':'),l=t.slice(0,i),v=t.slice(i+1).trim();if(!by[l]){by[l]=[];order.push(l)}v.split(/\s*,\s*/).forEach(function(x){if(x&&by[l].map(norm).indexOf(norm(x))<0)by[l].push(by[l].length?x.charAt(0).toLowerCase()+x.slice(1):cap1(x))})});return order.map(function(l){return [l,by[l].join(', '),by[l]]}).sort(function(a,b){return levelRank(a[0])-levelRank(b[0])})}
-// Notes you reworded with "Change wording" show in Good to know exactly as you typed them (not turned into a booking tag, Need to know row, etc.)
-function isUW(t){var k=norm(String(t||''));if(!k)return false;var hit=false;if(E&&E.data&&E.data.fix&&E.data.fix.r)for(var y in E.data.fix.r)if(norm(E.data.fix.r[y])===k)hit=true;if(!hit&&S&&S.places)S.places.forEach(function(p){if(!hit&&p&&p.fix&&p.fix.r)for(var z in p.fix.r)if(norm(p.fix.r[z])===k)hit=true});return hit}
-isBookNote=(function(f){return function(t){return !isUW(t)&&!isLevelNote(t)&&f(t)}})(isBookNote);
-isSellNote=(function(f){return function(t){return !isUW(t)&&f(t)}})(isSellNote);
-needOf=(function(f){return function(t){return isUW(t)||isLevelNote(t)?null:f(t)}})(needOf);
-function isClosure(t){return !isUW(t)&&isClosure0(t)}
+// level notes ("Stairs: …") aren't booking notes or Need to know rows
+isBookNote=(function(f){return function(t){return !isLevelNote(t)&&f(t)}})(isBookNote);
+needOf=(function(f){return function(t){return isLevelNote(t)?null:f(t)}})(needOf);
+function isClosure(t){return isClosure0(t)}
 function isClosure0(t){if(SEASON_RE.test(String(t)))return true;return /^closed\s/i.test(t)&&(CLOSURE_RE.test(t)||CLOSED_ON_RE.test(String(t).replace(/[.!]+$/,'')))}
 function tidyClosure(t){
   t=String(t).trim().replace(/[.!]+$/,'').replace(/^(?:we(?:'re| are)\s+|will be\s+)/i,'');
@@ -4271,7 +4377,7 @@ function pricedMenu(rf){var box=el('div','fmenu'),g=null,gap=false;
     var pm=l.match(/^(\+\s*)?(.*?)\s*(\+?\s*\$\s?\d[\d,]*(?:\.\d+)?(?:\s*[–-]\s*\$\s?\d[\d,]*(?:\.\d+)?)?)\s*$/);
     if(!pm&&(/:\s*$/.test(l)||menuHead(l))){var h=(menuHead(l)||l.replace(/:\s*$/,'')).trim();if(SAME_H.test(h))return;if(box.children.length)box.appendChild(el('div','dotsgap'));box.appendChild(el('div','ohead menuh',cap1(h)+':'));gap=false;g=null;return}
     if(!g)grid();var sub=!!(pm&&pm[1]),nm=pm?pm[2]:l,pr=pm?pm[3].replace(/\s+/g,'').replace(/\$(\d[\d,]*(?:\.\d+)?)/g,function(m){return centsPr(m)}):'';
-    var n=el('span','dn fixable'+(sub?' dsub':''),cap1(nm.replace(/[\s:\-–—]+$/,'')));n.dataset.fixk='food';n.dataset.fixt=nm;g.appendChild(n);g.appendChild(el('i',sub?'dsub':null));g.appendChild(el('span','dp'+(sub?' dsub':''),pr));if(fnote)g.appendChild(el('div','dnote',fnote))});
+    var n=el('span','dn'+(sub?' dsub':''),cap1(nm.replace(/[\s:\-–—]+$/,'')));g.appendChild(n);g.appendChild(el('i',sub?'dsub':null));g.appendChild(el('span','dp'+(sub?' dsub':''),pr));if(fnote)g.appendChild(el('div','dnote',fnote))});
   return box}
 function menuHead(l){l=String(l||'').trim().replace(/^#+\s*/,'');var colon=/:$/.test(l);l=l.replace(/\s*:$/,'').trim();if(!l||l.length>30||/\d|\$/.test(l))return '';
   var m=l.match(/^(?:the\s+)?(.+?)\s+(menu|list)$/i);if(m&&m[1].split(/\s+/).length<=3)return cap1(m[1].toLowerCase()+' '+m[2].toLowerCase());
@@ -4332,6 +4438,8 @@ function crossFill(key,text){
   if(key!=='types')add.types=findTypes(n,3).filter(function(t){return (!/^(?:Ceramic painting|Pottery)$/.test(t)||key==='features')&&!(key==='features'&&/^(?:caf[eé]|kiosk|coffee shop|snack bar)$/i.test(t))});
   if(key!=='vibe')VOCAB_VIBE.forEach(function(v){if(v[0].test(n))add.vibe.push(v[1])});
   if(key!=='features')add.features=findFeatures(n);
+  // vibes guessed from Features are asked about first, never added on their own
+  var askV=[];if(key==='features'){var no=vibeNoList();askV=add.vibe.filter(function(x){return d.vibe.map(norm).indexOf(norm(x))<0&&no.indexOf(norm(x))<0}).filter(function(x,i,a){return a.indexOf(x)===i});add.vibe=[]}
   var moved=[];
   Object.keys(add).forEach(function(k){
     var fresh=add[k].filter(function(x){return d[k].map(function(y){return y.toLowerCase()}).indexOf(x.toLowerCase())<0});
@@ -4343,7 +4451,13 @@ function crossFill(key,text){
   });
   if(key==='types')d.cat=placeColor(d);
   if(moved.length){paintChoices();paintView();toast('Also added to '+moved.join('; '))}
+  if(askV.length)vibeAsk(askV);
 }
+function vibeNoList(){var r=rawOf('vibeno');return r?r.split('\n').filter(Boolean):[]}
+// waits for any other question to be answered first; leaving the editor drops it (nothing added)
+function vibeAsk(list){var ed=E;(function go(){if(!E||E!==ed)return;list=list.filter(function(x){return E.data.vibe.map(norm).indexOf(norm(x))<0});if(!list.length)return;if(document.querySelector('.tidyask')){setTimeout(go,500);return}
+  var anchor=[$('ckadd-features'),$('pm-features')].filter(function(x){return x&&x.offsetParent})[0];if(!anchor)return;
+  var bar=askMove(anchor,'Add '+list.map(function(x){return '\u201c'+x+'\u201d'}).join(', ')+' to Vibe?',function(){var d=E.data,fresh=list.filter(function(x){return d.vibe.map(norm).indexOf(norm(x))<0});d.vibe=d.vibe.concat(fresh);var rw=rawOf('vibe');if(rw!=null)setRaw('vibe',rw.trim()?rw.replace(/\s+$/,'')+', '+fresh.join(', '):fresh.join(', '));paintTags('vibe');paintChoices();paintView();touched()},function(){var l=vibeNoList();list.forEach(function(x){if(l.indexOf(norm(x))<0)l.push(norm(x))});setRaw('vibeno',l.join('\n'));touched()},'Add','No');bar._again=go})()}
 // Take the chat out of a phrase: "they have a lovely outdoor courtyard" -> "outdoor courtyard"
 var CHAT_LEAD=/^(?:(?:we|they)\s+(?:specialis|specializ)e\s+in|(?:specialis|specializ)(?:es|ing)\s+in|(?:we|they)(?:'re| are)\s+(?:known|famous)\s+for|and|or|plus|also|but|so|it'?s|it is|there(?:'s| is| are)|they(?:'ve| have| do| also| serve| offer| make| sell)+|you(?:'ll| can| will| probably| definitely| should)*\s+(?:get|want|need|find|try|grab|order)|we(?:'ve| have| serve| offer)+|try(?: the| their)?|get(?: the| their)?|order the|grab(?: the)?|their(?: signature| famous| best)?(?: dish| item)?(?: is| are)?(?: the)?|signature(?: is)?|famous for(?: the)?|known for(?: the| their)?|a few|a couple of|some|lots of|plenty of|loads of|a bit of|a little|a|an|the)\s+/i;
 var CHAT_WORDS=/\b(?:really|super|very|pretty|quite|absolutely|totally|honestly|literally|unfortunately|maybe|probably|definitely|lovely|amazing|awesome|incredible|delicious|cute|little|nice|just|actually|seriously|massive(?=\s+(?:range|selection|list)))\b/gi;
@@ -4543,8 +4657,6 @@ function setTagText(key,text){
   }
   if(key==='tips'&&E){var da=dietAll(text);if(da.length){E.data.cuisine=(E.data.cuisine||[]).concat(da.filter(function(c){return (E.data.cuisine||[]).indexOf(c)<0}));paintTypeChips()}}
   if(key==='types'){var fc=findCuisines(text);E.data.cuisine=(E.data.cuisine||[]).concat(fc.filter(function(c){return (E.data.cuisine||[]).map(norm).indexOf(norm(c))<0}));setTimeout(paintTypeChips,0)}
-  fixSection(key);
-  if(key==='food')E.data.foodAt=Date.now();
   if(key==='types')E.data.cat=placeColor(E.data);
   paintView();touched();
 }
@@ -4583,7 +4695,7 @@ function showEditor(){
   invalidate();
 }
 function closeEditor(silent){
-  if(E&&E.lo)foldLo();E=null;S.selId=null;
+  mvSettle();if(E&&E.lo)foldLo();E=null;S.selId=null;
   $('editView').hidden=true;$('listView').hidden=false;
   document.querySelector('.app').classList.remove('editing','adding','peekmap');
   if(!silent)renderAll();else{renderFilters();renderList();invalidate()}
@@ -4598,7 +4710,7 @@ function openPlace(id,li){
 function blankDays(){var o={};DAYS.forEach(function(d){o[d]=''});return o}
 function startDraft(init){
   S.selId=null;
-  E={kind:'draft',data:{name:init.name||'',types:(init.types||[]).slice(),cat:'other',rating:0,price:0,photos:[],menus:[],events:[],fix:{d:{},r:{},m:{}},desc:'',prices:[],food:[],cuisine:[],vibe:[],features:[],time:'',tips:[],notes:'',url:'',book:'',phone:'',
+  E={kind:'draft',data:{name:init.name||'',types:(init.types||[]).slice(),cat:'other',price:0,photos:[],menus:[],events:[],desc:'',prices:[],food:[],cuisine:[],vibe:[],features:[],time:'',tips:[],url:'',book:'',phone:'',
     hours:blankDays(),kitchen:blankDays(),ohours:[],deals:blankDays(),locs:[],locName:'',lat:init.lat,lng:init.lng,loc:init.loc||'',ts:Date.now()}};
   E.initLoc=E.data.loc;E.data.cat=placeColor(E.data);E.data.raw={};
   
@@ -4616,7 +4728,7 @@ function buildLo(p,i){var l=(p.locs||[])[i];if(!l)return null;var m=JSON.parse(J
   m.loc=l.loc||'';m.lat=l.lat;m.lng=l.lng;return {i:i,m:m,h0:loHoursText(m),c0:JSON.stringify(cleanLocHc(l.hc)),a0:[m.loc,m.lat,m.lng].join('|')}}
 function foldLo(){if(!E||!E.lo)return;var p=S.places.get(E.id),m=E.data,lo=E.lo;if(!p)return;
   ['locs','photos','menus'].forEach(function(k){p[k]=m[k]});var l=(p.locs||[])[lo.i];if(!l)return;
-  ['name','types','cuisine','cat','status','rating','notes','fix'].forEach(function(k){if(k in m)p[k]=m[k]});
+  ['name','types','cuisine','cat'].forEach(function(k){if(k in m)p[k]=m[k]});
   var ov={};OV_KEYS.forEach(function(k){if(JSON.stringify(m[k])!==JSON.stringify(p[k]))ov[k]=JSON.parse(JSON.stringify(m[k]))});
   var rw={},pr=p.raw||{};Object.keys(m.raw||{}).forEach(function(k){if(LO_HOURS_RAW.test(k))return;if(LO_SHARE_RAW.test(k)){pr[k]=m.raw[k];return}if(m.raw[k]!==pr[k])rw[k]=m.raw[k]});p.raw=pr;if(Object.keys(rw).length)ov.raw=rw;l.ov=ov;
   var hn=loHoursText(m),hcn=cleanLocHc((E.hc||[]).filter(hcDone));if(hn!==lo.h0||JSON.stringify(hcn)!==lo.c0){var hb=loHoursText(p),same=norm(hn.trim())===norm(hb.trim())&&!hcn.length;l.h=same?'':hn.trim().slice(0,1000);if(same||!hcn.length)delete l.hc;else l.hc=hcn;lo.h0=hn;lo.c0=JSON.stringify(hcn)}
@@ -4632,12 +4744,14 @@ function loNameOf(p,i){var a=allLocs(p).filter(function(x){return x.i===i})[0];r
 // the strip sits just under the section buttons bar, which also stays at the top
 function loStripTop(){var st=$('loStrip');if(!st||st.hidden)return;var jb=$('jumpBar'),h=(jb&&jb.offsetParent&&getComputedStyle(jb).position==='sticky')?jb.offsetHeight:0;var v=h+'px';if(st.style.top!==v)st.style.top=v}
 document.addEventListener('scroll',loStripTop,true);window.addEventListener('resize',loStripTop);
-function paintLoStrip(on,p){var f=$('form'),st=$('loStrip');if(!st){st=el('div','lostrip');st.id='loStrip';var jb0=$('jumpBar');if(jb0&&jb0.parentNode===f)f.insertBefore(st,jb0.nextSibling);else f.insertBefore(st,f.firstChild)}st.hidden=!on;f.classList.toggle('lostripon',!!on);if(!on)return;st.textContent='';
+function paintLoStrip(on,p){var f=$('form'),st=$('loStrip');if(!st){st=el('div','lostrip');st.id='loStrip';var jb0=$('jumpBar');if(jb0&&jb0.parentNode===f)f.insertBefore(st,jb0.nextSibling);else f.insertBefore(st,f.firstChild)}st.hidden=!on;f.classList.toggle('lostripon',!!on);if(!on)return;if(st.contains(document.activeElement))return;st.textContent='';
   loStripTop();
   var one=E.loEdit!=null;st.classList.toggle('one',one);
   // pick which location you're editing right from the strip
   var lb=el('label','lostxt');lb.appendChild(document.createTextNode('Editing'));var sel=document.createElement('select');sel.className='lossel';sel.setAttribute('aria-label','Which location you’re editing');
-  var op=function(v,t){var o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)};op('all','All locations');(p.locs||[]).forEach(function(l,i){op(String(i),loNameOf(p,i)+' only')});
+  var op=function(v,t){var o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)};op('all','All locations');(p.locs||[]).forEach(function(l,i){
+    // "— edited" when this location has its own info (live while you're editing it)
+    var own=E.loEdit===i&&E.lo?loDiffSecs().length>0:Object.keys(cleanOv(l.ov)||{}).length>0;op(String(i),loNameOf(p,i)+' only'+(own?' \u2014 edited':''))});
   sel.value=one?String(E.loEdit):'all';sel.addEventListener('change',function(){if(sel.value==='all')loMode('all');else loMode('one',Number(sel.value))});
   lb.appendChild(sel);st.appendChild(lb);
   var chev=el('span','loschev');chev.setAttribute('aria-hidden','true');chev.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6 -6"/></svg>';st.appendChild(chev)}
@@ -4645,7 +4759,7 @@ function paintLoBanner(){var b=$('loBanner');if(!b){b=el('div','lobanner');b.id=
   // the strip at the top shows and switches which location you're editing
   var p=E&&S.places.get(E.id),on=!!(E&&E.kind==='saved'&&p&&(p.locs||[]).length&&$('form').classList.contains('editall')&&(E.loEdit!=null||E.allEdit));paintLoStrip(on,p)}
 // boxes that can differ by location: section, data keys, box text keys
-var LO_SECS=[['desc',['desc'],[]],['phone',['phone'],[]],['url',['url'],[]],['book',['book'],[]],['time',['time'],[]],['menu',['menu','mlinks','menuAt'],[]],['pricing',['prices'],['pricing']],['food',['food','dishes','fsrc','foodAt'],['food','menutxt']],['vibe',['vibe'],['vibe']],['features',['features'],['features','mfeatures']],['tips',['tips'],['tips','mtips']]];
+var LO_SECS=[['desc',['desc'],[]],['phone',['phone'],[]],['url',['url'],[]],['book',['book'],[]],['time',['time'],[]],['menu',['menu','mlinks'],[]],['pricing',['prices'],['pricing']],['food',['food','dishes','fsrc'],['food','menutxt']],['vibe',['vibe'],['vibe']],['features',['features'],['features','mfeatures']],['tips',['tips'],['tips','mtips']]];
 function loDiffSecs(){if(!E||!E.lo)return [];var p=S.places.get(E.id);if(!p)return [];return LO_SECS.filter(function(x){return x[1].some(function(k){return JSON.stringify(E.data[k]==null?null:E.data[k])!==JSON.stringify(p[k]==null?null:p[k])})})}
 function loUseSame(x){var p=S.places.get(E.id);if(!p||!E.lo)return;x[1].forEach(function(k){if(k in p)E.data[k]=JSON.parse(JSON.stringify(p[k]));else delete E.data[k]});E.data.raw=E.data.raw||{};x[2].forEach(function(k){var pr=p.raw||{};if(k in pr)E.data.raw[k]=pr[k];else delete E.data.raw[k]});
   touched();paintForm();if(x[0]==='deals')paintCardsEd('deals',true);if(x[0]==='events')paintCardsEd('events',true);paintView();toast('Same as all locations again')}
@@ -4678,7 +4792,7 @@ $('form').addEventListener('click',function(e){
     var pE=S.places.get(E.id),pkE=pE&&(pE.locs||[]).length?pickedLoc(pE):null;
     if(on&&!b.dataset.asked&&pkE&&pkE.i>=0){askLoEdit(pE,pkE,function(){b.dataset.asked='1';b.click();delete b.dataset.asked});return}
     if(on&&!b.dataset.asked){E.loEdit=null;E.allEdit=!!pkE}
-    if(on){$('form').classList.add('editall');syncLocView()}
+    if(on){$('form').classList.add('editall');syncLocView()}else mvSettle();
     $('form').classList.toggle('editall',on);setAllOpen(on);
     var ap=document.querySelector('.app');ap.classList.toggle('adding',on);if(!on)ap.classList.remove('peekmap');
     if(!on){if(E.lo)foldLo();E.loEdit=null;E.allEdit=false}
@@ -4773,14 +4887,16 @@ function mvApply(){var pm=$('pm-tips');if(!pm||!E.mv)return;restorePlace(E.data,
   paintForm();paintView();touched()}
 function mvAsk(){var p=mvPending();if(!p.length){E.mv=null;E.mvSnap=null;return}var s=p[0][0],to=p[0][1],sh=String(s).trim();if(sh.length>70)sh=sh.slice(0,68).replace(/\s+\S*$/,'')+'…';
   var anchor=$('ckadd-tips')||$('pm-tips');askMove(anchor,'Move \u201c'+sh+'\u201d to '+to+'?',function(){E.mv.done.push(s);E.mv.moved.push(s);mvApply();mvAsk()},function(){E.mv.done.push(s);keepAdd(s);E.mv.snap=(function(o){o=JSON.parse(o);o.raw=o.raw||{};o.raw.keepmv=rawOf('keepmv');return JSON.stringify(o)})(E.mv.snap);mvApply();mvAsk()})}
+// leaving the editor with a move question unanswered keeps those lines in Good to know
+function mvSettle(){if(!E||!E.mv)return;var p=mvPending();if(p.length){p.forEach(function(x){E.mv.done.push(x[0]);keepAdd(x[0])});E.mv.snap=(function(o){o=JSON.parse(o);o.raw=o.raw||{};o.raw.keepmv=rawOf('keepmv');return JSON.stringify(o)})(E.mv.snap);mvApply()}E.mv=null;E.mvSnap=null;var a=document.querySelector('.tidyask');if(a)a.remove()}
 document.addEventListener('focusin',function(e){if(!E)return;var inT=e.target.closest&&e.target.closest('#sec-tips');if(inT&&!E.mvIn&&!E.mv)E.mvSnap=snapPlace(E.data);E.mvIn=!!inT});
 // Accessibility notes belong in Good to know: typed in Features, it asks to move them there
 function accAsk(){if(!E)return;var pm=$('pm-features');if(!pm)return;var it=splitTop(pm.value).map(function(x){return x.trim()}).filter(function(x){return /wheelchair|step[- ]free|\baccessib/i.test(x)&&!mvKept(x)})[0];if(!it)return;
   var anchor=$('ckadd-features')||pm;askMove(anchor,'Move \u201c'+it+'\u201d to Good to know?',function(){var parts=splitTop(pm.value).filter(function(x){return x.trim()!==it});pm.value=parts.map(function(x){return x.trim()}).join(', ');setRaw('mfeatures',pm.value);pm.dispatchEvent(new Event('input',{bubbles:true}));var pt=$('pm-tips');if(pt&&!/wheelchair|step[- ]free|\baccessib/i.test(pt.value)){var line=/^accessibility\s*:/i.test(it)?it:'Accessibility: '+it;pt.value=(pt.value.trim()?pt.value.replace(/\s+$/,'')+'\n':'')+line;setRaw('mtips',pt.value);pt.dispatchEvent(new Event('input',{bubbles:true}))}E.data.features=E.data.features.filter(function(f){return norm(f)!==norm(it)});paintForm();paintView();touched();accAsk()},function(){keepAdd(it);accAsk()})}
-function askMove(after,msg,onMove,onKeep,yesLab){var old=document.querySelector('.tidyask');if(old)old.remove();var bar=el('div','tidyask');bar.setAttribute('role','group');bar.appendChild(el('span','tidyaskq',msg));
-  var mv=el('button','btn primary sm',yesLab||'Move');mv.type='button';var kp=el('button','btn sm','Keep in box');kp.type='button';
+function askMove(after,msg,onMove,onKeep,yesLab,noLab){var old=document.querySelector('.tidyask');if(old){old.remove();if(old._again)setTimeout(old._again,0)}var bar=el('div','tidyask');bar.setAttribute('role','group');bar.appendChild(el('span','tidyaskq',msg));
+  var mv=el('button','btn primary sm',yesLab||'Move');mv.type='button';var kp=el('button','btn sm',noLab||'Keep in box');kp.type='button';
   mv.addEventListener('click',function(){bar.remove();onMove()});kp.addEventListener('click',function(){bar.remove();onKeep()});
-  var row=el('div','tidyaskrow');row.appendChild(mv);row.appendChild(kp);bar.appendChild(row);after.parentNode.insertBefore(bar,after.nextSibling);mv.focus()}
+  var row=el('div','tidyaskrow');row.appendChild(mv);row.appendChild(kp);bar.appendChild(row);after.parentNode.insertBefore(bar,after.nextSibling);mv.focus();return bar}
 function nWord(n,one,many){return n+' '+(n===1?one:many)}
 var CK_WORD={pricing:['price list','price lists'],features:['cafe','cafes'],tips:['level','levels']};
 function ckTidy(key){if(!E)return;var k=CK[key];ckSync(key);var st=E.ck[key],t=k.tidy();if(!t)return;var o=k.split(t),keep=st.cards.filter(function(c){return !k.done(c)}),have=st.cards.filter(k.done).map(function(c){return norm(c.n||'')});
@@ -4841,7 +4957,6 @@ $('t-pricing').addEventListener('input',function(e){
 $('form').addEventListener('input',function(e){
   var k=e.target.dataset&&e.target.dataset.link;if(!k||!E)return;
   var v=e.target.value.trim(),val=k==='phone'?v:(findUrl(v)||v);
-  if(k==='menu'&&val!==(E.data.menu||''))E.data.menuAt=val?Date.now():0;
   E.data[k]=val;paintView();touched();
 });
 // Menu and map links: guess from the link if it's a menu or a map (can be changed on its row)
@@ -4889,6 +5004,7 @@ $('backBtn').addEventListener('click',function(){
 });
 $('saveBtn').addEventListener('click',function(){
   if(!E||E.kind!=='draft')return;
+  mvSettle();
   if(!E.data.price){$('pricePick').classList.add('need');$('pricePick').scrollIntoView({block:'center',behavior:'smooth'});toast('Pick a price range ($ to $$$$) first');return}
   var d=E.data;d.name=(d.name||'').trim()||'Untitled place';d.url=d.url.trim();d.ts=Date.now();d.cat=placeColor(d);
   var id='p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -5145,7 +5261,7 @@ var CUISINE_DIET=['halal','kosher','vegan','vegetarian'];
 var CUISINE_STRICT=['southern','seafood','australian','irish','swiss','russian','georgian','basque','caribbean','hawaiian','polish'];
 var VOCAB_VIBE=[[/date night|romantic|(?<![-\w])dates?(?![-\w])(?! (?:specific|range|of))|date spot/,'Date night'],[/low[- ]key/,'Low-key'],[/wellness|relaxation/,'Wellness'],[/hot springs?|(?<!geo)thermal/,'Hot springs'],[/all ages/,'All ages'],[/\bcasual\b|laid[- ]back|relaxed|\bchill(?:ed|y)?\b/,'Casual'],[/lively|buzz(?:y|ing)|energetic|high[- ]energy|vibrant|bustling/,'Lively'],[/\bcos[yi]\b|cozy|intimate/,'Cosy'],
   [/fancy|upscale|fine dining|elegant|classy|luxur/,'Fancy'],[/late[- ]night|open late|till late|until late/,'Late night'],[/rooftop/,'Rooftop'],[/outdoor|courtyard|beer garden|al fresco|alfresco|terrace/,'Outdoor seating'],
-  [/\bviews?\b|waterfront|harbour views|panoramic/,'Great views'],[/groups?\b|share plates|sharing/,'Good for groups'],[/live music|\bdjs?\b/,'Live music'],[/hidden|secret|speakeasy|laneway/,'Hidden gem'],
+  [/\bviews?\b|waterfront|harbour views|panoramic/,'Great views'],[/groups?\b|share plates|sharing/,'Group dining'],[/\bdjs?\b|dj sets?|turntabl/,'DJs'],[/live music|live (?:bands?|jazz|acoustic|sets?|performances?|musicians?)|\bbands? play|acoustic (?:sets?|nights?|music)|jazz (?:nights?|bands?|trios?|sessions?)|pianists?|piano (?:player|bar)|guitarists?|string quartet|\bmusicians?\b/,'Live music'],[/hidden|secret|speakeasy|laneway/,'Hidden gem'],
   [/cheap|affordable|budget|bargain|everything is \$/,'Cheap eats'],[/quick bite|takeaway|take-away|grab and go/,'Quick bite'],[/family|kid[- ]friendly|kids/,'Family friendly'],[/dog[- ]friendly|pet[- ]friendly/,'Dog friendly']];
 var TYPE_RULES=[
   ['Restaurant',/restaurant|bistro|eatery|diner|trattoria|osteria|izakaya|brasserie|steakhouse|pizzeria|taqueria|noodle (?:bar|house)|dining room/],
@@ -5452,8 +5568,8 @@ function pricingFromText(t){
         var dm=nm2.match(/^(.*?)\s*\((\d+\s*(?:min|mins|minutes|hr|hrs|hours?))\)$/i);if(dm){nm2=dm[1];pnote=[dm[2],pnote].filter(Boolean).join(' · ')}out.push(nm2+' – $0');POV[nm2]={pr:'',note:pairs.concat(pnote?[pnote]:[]).join(' · ')};prev=out.length-1;prevName=nm2;prevPriced=true;return}
       var tl=s.match(/^([a-z][a-z'’ &-]{2,40}?)\s*[:\-–]?\s*(?:daily\s+|every day\s+)?(?:at\s+)?((?:\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm)(?:\s*(?:,|&|and)\s*)?)+)$/i);
       if(tl&&s.search(/\$\s?\d/)<0){TNOTE.push([tl[1].trim(),(tl[2].match(TMS)||[]).map(function(x){return x.replace(/\s+/g,'').toLowerCase()}).join(', ')]);return}
-      var rg=s.match(/^(.*?)\s*[:\-–]?\s*\$\s?(\d[\d,]*(?:\.\d+)?)\s*[–-]\s*\$\s?(\d[\d,]*(?:\.\d+)?)\s*$/);
-      if(rg&&rg[1].trim()&&rg[1].search(/\$/)<0){var rn=rg[1].replace(/[\s:\-–—]+$/,'').trim();out.push(rn+' – $'+rg[2]);POV[rn]={pr:centsPr('$'+rg[2])+'–'+centsPr('$'+rg[3]),note:pnote||''};prev=out.length-1;prevName=rn;prevPriced=true;return}
+      var rg=s.match(/^(.*?)\s*[:\-–]?\s*\$\s?(\d[\d,]*(?:\.\d+)?)\s*[–-]\s*\$\s?(\d[\d,]*(?:\.\d+)?)\s*(pp|p\.p\.?|per person|per head|a head|a person|each)?\s*$/i);
+      if(rg&&rg[1].trim()&&rg[1].search(/\$/)<0){var rn=rg[1].replace(/[\s:\-–—]+$/,'').trim();out.push(rn+' – $'+rg[2]);POV[rn]={pr:centsPr('$'+rg[2])+'–'+centsPr('$'+rg[3])+(rg[4]?(/each/i.test(rg[4])?' each':' pp'):''),note:pnote||''};prev=out.length-1;prevName=rn;prevPriced=true;return}
       var fi=s.search(/\$\s?\d/);
       if(fi<0){out.push(l);prev=out.length-1;prevName=s.replace(/:$/,'');prevPriced=false;return}
       var name=s.slice(0,fi).replace(/[\s:\-–—]+$/,''),segs=s.slice(fi).match(/\$\s?\d[\d,]*(?:\.\d\d)?[^$]*/g)||[],ok=true,mains=[],extras=[],days=[];
@@ -5690,8 +5806,8 @@ function fmtMin(n){n=Math.max(1,Math.round(n));if(n<60)return n+' min';var h=Mat
 function travelTimes(m){
   if(m>800000)return [fmtDist(m)];
   var out=[],walk=m*1.3/83,drive=m*1.25/(m<5000?420:m<30000?830:1400)+(m<2000?2:4);
-  if(walk<=90)out.push(fmtMin(walk)+' walk');
-  if(m>=400||!out.length)out.push(fmtMin(drive)+' drive');
+  // walking time up to 30 minutes, otherwise driving time
+  out.push(walk<=30?fmtMin(walk)+' walk':fmtMin(drive)+' drive');
   return out;
 }
 function fmtDist(m){
