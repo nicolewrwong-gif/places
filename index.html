@@ -670,7 +670,7 @@ details.days[open] summary::after{transform:rotate(90deg)}
       </div>
     </section>
 
-    <footer class="sync" id="sync"><i></i><span id="syncTxt">Loading your places</span><button type="button" class="acct" id="acctBtn" hidden>Sign in to sync</button></footer>
+    <footer class="sync" id="sync"><i></i><span id="syncTxt">Loading your places</span><button type="button" class="acct" id="syncRetry" hidden>Try again</button><button type="button" class="acct" id="acctBtn" hidden>Sign in to sync</button></footer>
     <dialog class="authdlg" id="authDlg" aria-labelledby="authTitle">
       <form method="dialog" id="authForm" novalidate>
         <button type="button" class="x" id="authClose" aria-label="Close">&times;</button>
@@ -1095,12 +1095,13 @@ function setSync(){
   var s=$('sync'),t=$('syncTxt');s.className='sync';
   var ab=$('acctBtn');if(ab){ab.hidden=!FB.on;ab.textContent=FB.user?'Sign out':'Sign in to sync'}
   if(mode==='db'){s.classList.add('ok');t.textContent=FB.user?'Synced across your devices.':'Saved to your account. Only you can see these places.'}
-  else if(mode==='local'){s.classList.add('warn');t.textContent=FB.on?'Saved on this device only.':'Saved in this browser only.'}
+  else if(mode==='local'){s.classList.add('warn');t.textContent=FB.user?'Not syncing right now'+(FB.err?' ('+FB.err+')':'')+'. Saved on this device.':FB.on?'Saved on this device only.':'Saved in this browser only.'}
+  var rb=$('syncRetry');if(rb)rb.hidden=!(FB.user&&mode==='local');
   else{t.textContent='Loading your places'}
 }
 function setEdState(t){var e=$('edState');if(e)e.textContent=t}
 function dbFailed(err){
-  try{console.warn('db write failed',err)}catch(e){}
+  try{console.warn('db write failed',err)}catch(e){}syncErr(err);
   if(mode==='db'){
     mode='local';if(unsub){try{unsub()}catch(e){}unsub=null}
     saveLocal();setSync();
@@ -1168,6 +1169,9 @@ async function initStore(){
 
 /* ---------- Firebase sync (GitHub Pages build) ---------- */
 
+// the app no longer learns rules across places; any rules it saved before are deleted
+try{localStorage.removeItem('place-pins:learn')}catch(e){}
+function dropLearnRemote(){try{var ld=FB.user&&FB.fs?FB.fs.collection('users').doc(FB.user.uid).collection('meta').doc('learn'):null;if(ld&&ld.delete)ld.delete().catch(function(){})}catch(e){}}
 function initFirebase(){
   var cfg=window.FIREBASE_CONFIG;
   if(!cfg||!cfg.apiKey||!window.firebase)return;
@@ -1177,17 +1181,23 @@ function initFirebase(){
     try{FB.fs.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
   }catch(e){try{console.warn('Firebase init failed',e)}catch(_){}return}
   FB.on=true;setSync();
-  FB.auth.onAuthStateChanged(function(user){
+  FB.auth.onAuthStateChanged(goUser);
+  // back online while signed in but not syncing: try again on its own
+  window.addEventListener('online',function(){if(FB.user&&mode==='local')syncRetry()});
+}
+function syncRetry(){if(!FB.user)return;FB.err='';var t=$('syncTxt');if(t)t.textContent='Reconnecting…';var r=$('syncRetry');if(r)r.hidden=true;goUser(FB.user)}
+function syncErr(e){FB.err=String((e&&(e.code||e.message))||'error').replace(/^firestore\//,'').slice(0,60)}
+function goUser(user){
     FB.user=user||null;
     try{if(user)localStorage.setItem('place-pins:lastuid',user.uid);else localStorage.removeItem('place-pins:lastuid')}catch(e){}
     if(unsub){try{unsub()}catch(e){}unsub=null}
     if(user){
       col=FB.fs.collection('users').doc(user.uid).collection('places');dropLearnRemote();
-      migrateLocal(user.uid).then(function(){return rescueLocal(user.uid)}).then(function(){
+      migrateLocal(user.uid).then(function(){return rescueLocal(user.uid)}).catch(function(e){try{console.warn('upload of device places failed',e)}catch(_){}}).then(function(){
         if(FB.user!==user)return;
-        mode='db';setSync();
+        mode='db';FB.err='';setSync();
         unsub=col.onSnapshot(onSnap,function(err){
-          try{console.warn('sync listener ended',err)}catch(e){}
+          try{console.warn('sync listener ended',err)}catch(e){}syncErr(err);
           if(mode==='db'){mode='local';loadLocal();S.ready=true;setSync();renderAll();toast("Couldn't reach your synced places. Showing this device's places.")}
         });
       });
@@ -1196,7 +1206,6 @@ function initFirebase(){
       if(mode!=='local'){mode='local';loadLocal();renderAll()}
       setSync();
     }
-  });
 }
 // The first time a device signs in, copy its locally saved places up to the account.
 function migrateLocal(uid){
@@ -1265,6 +1274,7 @@ function pwAccount(pw){
     if(FB.user){FB.auth.signOut().then(function(){toast('Signed out. Showing places saved on this device.')})}
     else open();
   });
+  $('syncRetry').addEventListener('click',syncRetry);
   $('authClose').addEventListener('click',close);
   $('authBack').addEventListener('click',function(){err.textContent='';setCreate(false);$('authPass').value='';$('authPass').focus()});
   form.addEventListener('submit',function(e){
@@ -1873,7 +1883,7 @@ function itemEl(p){
     // deals added as cards: name and price, like on the place page
     var dki=DAYS.indexOf(dk),cit=(p.dealc||[]).length?dealCardItems(p).filter(function(it){return it.days.indexOf(dki)>=0&&!it.away}):[];if(cit.length)dl0=cit.map(function(it){return {sub:'',main:it.name+(it.price?' '+it.price:''),nm:it.name,pr:it.price}});
     var dbx=el('div','deal dealsl');dl0.forEach(function(f,k){var ln=el('div','dl1');if(k===0){var ic=el('span','dlic');ic.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z"/></svg>';ln.appendChild(ic)}else ln.appendChild(el('span','dlic'));
-      var pm=f.nm!=null?[0,f.nm,f.pr]:f.main.match(/^(.*?)\s+(\$[\d.,]+(?:\s*[-–]\s*\$[\d.,]+)?(?:\s+(?:each|per person|pp))?)$/);var dup=pm&&pm[2]&&norm(pm[1]).indexOf(norm(String(pm[2]).replace(/\.00\b/g,'')))>=0;var tx=(f.sub?f.sub+' ':'')+(pm?pm[1]+(pm[2]&&!dup?' · '+pm[2]:''):f.main);ln.appendChild(el('span','dln',tx));ln.title=tx;dbx.appendChild(ln)});
+      var pm=f.nm!=null?[0,f.nm,f.pr]:f.main.match(/^(.*?)\s+(\$[\d.,]+(?:\s*[-–]\s*\$[\d.,]+)?(?:\s+(?:each|per person|pp))?)$/);var dup=pm&&pm[2]&&norm(pm[1]).indexOf(norm(String(pm[2]).replace(/\.00\b/g,'')))>=0;var tx=(f.sub?f.sub+' ':'')+(pm?pm[1]+(pm[2]&&!dup?(DANGLE_RE.test(String(pm[1]).trim())?' ':' · ')+pm[2]:''):f.main);ln.appendChild(el('span','dln',tx));ln.title=tx;dbx.appendChild(ln)});
     if(dwhen!=='today')dbx.appendChild(el('div','dlwhen',cap1(dwhen)));body.appendChild(dbx)}
   var meta=el('div','meta');
   if(ME){var tt=el('span','dist');travelTimes(distM(ME,nearestLoc(p))).forEach(function(x){tt.appendChild(el('span',null,x))});meta.appendChild(tt)}
@@ -2838,17 +2848,19 @@ function dlRow(key,tag,on,name,right,details){var row=el('div','dlrow'+(on?' on'
   if(has)hd.addEventListener('click',function(){DL_OPEN[key]=!DL_OPEN[key];paintView()});
   return row}
 // deals from the per-day lists: the same deal on several days becomes one row
+// words that can't end a phrase: "All at a fixed price of" needs its price after it
+var DANGLE_RE=/\b(?:of|for|at|from|just|only|to|a|an|the|and|with|is|are|now|costs?|priced|under|over|by)\s*$/i;
 function dealItems(d,pd){var tk=DAYS.indexOf(todayKey()),by={},order=[];
   DAYS.forEach(function(x,di){(pd[x]||[]).forEach(function(f){var k=(f.sub||'')+'|'+f.main;if(!by[k]){by[k]={sub:f.sub||'',main:f.main,days:[]};order.push(k)}by[k].days.push(di)})});
   return order.map(function(k){var it=by[k],mn=String(it.main).trim(),tm=mn.match(/^(?:from\s+)?(\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm))\s*:\s*(.+)$/i);
     // "5pm: $28 parma night" -> From 5pm · Parma night · $28.00
     if(tm&&!it.sub){it.sub='From '+tm[1].replace(/\s+/g,'').toLowerCase();mn=tm[2]}
     var m=mn.match(/^(.*?)[:\s]*((?:from\s+)?\$\s?\d[\d,]*(?:\.\d\d)?(?:\s*(?:pp|per person|each))?)$/i),lp=mn.match(/^((?:from\s+)?\$\s?\d[\d,]*(?:\.\d\d)?(?:\s*(?:pp|per person|each))?)\s+(.+)$/i);
-    if(m&&m[1]){it.name=cap1(m[1].replace(/[:\s]+$/,''));it.price=centsPr(m[2])}else if(lp){it.name=cap1(lp[2]);it.price=centsPr(lp[1])}else{it.name=cap1(mn);it.price=''}
+    if(m&&m[1]&&DANGLE_RE.test(m[1].replace(/[:\s]+$/,''))){it.name=cap1(m[1].replace(/[:\s]+$/,'')+' '+centsPr(m[2]));it.price=''}else if(m&&m[1]){it.name=cap1(m[1].replace(/[:\s]+$/,''));it.price=centsPr(m[2])}else if(lp){it.name=cap1(lp[2]);it.price=centsPr(lp[1])}else{it.name=cap1(mn);it.price=''}
     it.price=it.price.replace(/\s*per person$/,' pp');it.on=it.days.indexOf(tk)>=0;it.next=Math.min.apply(null,it.days.map(function(x){return (x-tk+7)%7}));return it}).sort(function(a,b){return a.next-b.next})}
 // deals straight from the Deals box, one line at a time, so "Every day 5pm–8pm: golden hour, $12 Aperol Spritz, $15 cocktails" stays one deal
 function dealPartPrice(p){p=String(p).trim();var mid=p.match(/^([a-z][^$]*?)\s+((?:from\s+)?\$\s?\d[\d,]*(?:\.\d\d)?(?:\s*(?:pp|per person|each))?)\s+([a-z].*)$/i);if(mid)return {n:mid[1]+': '+mid[3].toLowerCase(),p:centsPr(mid[2]).replace(/\s*pp$/,' per person')};var tr=p.match(/^(.*?)[:\s]*((?:from\s+)?\$\s?\d[\d,]*(?:\.\d\d)?(?:\s*(?:pp|per person|each))?)$/i),ld=p.match(/^((?:from\s+)?\$\s?\d[\d,]*(?:\.\d\d)?(?:\s*(?:pp|per person|each))?)\s+(.+)$/i);
-  if(tr&&tr[1])return {n:tr[1].replace(/[:\s]+$/,''),p:centsPr(tr[2]).replace(/\s*per person$/,' pp')};if(ld)return {n:ld[2],p:centsPr(ld[1]).replace(/\s*per person$/,' pp')};return {n:p,p:''}}
+  if(tr&&tr[1]&&DANGLE_RE.test(tr[1].replace(/[:\s]+$/,'')))return {n:tr[1].replace(/[:\s]+$/,'')+' '+centsPr(tr[2]),p:''};if(tr&&tr[1])return {n:tr[1].replace(/[:\s]+$/,''),p:centsPr(tr[2]).replace(/\s*per person$/,' pp')};if(ld)return {n:ld[2],p:centsPr(ld[1]).replace(/\s*per person$/,' pp')};return {n:p,p:''}}
 function dealItemsRaw(d,raw){var tk=DAYS.indexOf(todayKey()),items=[],byName={};
   String(raw||'').split(/\n+/).forEach(function(line){if(!line.trim())return;var pdx=parseDaysText(line,false),days=[],val='';DAYS.forEach(function(x,i){var v=(pdx[x]||'').trim();if(v){days.push(i);if(!val)val=v}});if(!days.length)return;
     var parts=val.split(/,\s*(?![^()]*\))/).map(function(x){return x.trim()}).filter(Boolean),sub='',tm=parts[0]&&parts[0].match(/^((?:from\s+)?\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm)?(?:\s*[–-]\s*\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm))?)\s*:\s*(.*)$/i);
@@ -5663,7 +5675,7 @@ function dealLines(items){var out=[],carry='',lab='';items.map(dealFmt).forEach(
 function todayDealItems(d){var pd={},any=false;DAYS.forEach(function(x){pd[x]=dealLines(dealParts(d,x).filter(function(y){return !/\((?:starts|ends) \d/.test(y)}).map(dealShort).filter(Boolean));if(pd[x].length)any=true});if(!any)return [];var rdl=(d.raw||{}).deals,dci=dealCardItems(d);return (rdl&&rdl.trim()?dealItemsRaw(d,rdl):dci.length?[]:dealItems(d,pd)).concat(dci).filter(function(it){return it.on})}
 
 // "Bring a friend for free (starts…) – Revitalise…, code X" -> "Bring a friend for free"
-function dealShort(x){return String(x).replace(/\s*\((?:starts|ends) [^)]*\)/g,'').split(/\s[–—]\s|\s-\s/)[0].replace(/,?\s*(?:promo\s+)?code\s+\S+/i,'').trim()}
+function dealShort(x){var ps=String(x).replace(/\s*\((?:starts|ends) [^)]*\)/g,'').split(/\s[–—]\s|\s-\s/),h=ps[0];if(ps.length>1&&DANGLE_RE.test(h.trim())&&/^\s*\$/.test(ps[1]))h=h.trim()+' '+ps[1].trim();return h.replace(/,?\s*(?:promo\s+)?code\s+\S+/i,'').trim()}
 
 function offerNotes(p){var seen=[];DAYS.forEach(function(d){dealParts(p,d).forEach(function(x){if(/\((?:starts|ends) \d/.test(x)){var s=dealShort(x);if(seen.indexOf(s)<0)seen.push(s)}})});return seen.map(function(x){return 'Offer: '+x})}
 function dealOn(p,day){return dealParts(p,day).map(dealShort).filter(Boolean).join(', ')}
