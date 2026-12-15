@@ -2624,7 +2624,7 @@ function cardChunks(t){var out=[],cur=[];String(t||'').split('\n').forEach(funct
 // ---- Set menus: one box per set menu (Name / Price / Includes / Who for / Add-ons / Additional info) ----
 var SM_LBL=[['n','Name'],['p','Price'],['i','Includes'],['w','Who for'],['xc','Add-ons'],['x','Additional info']],
   SM_TPL=SM_LBL.map(function(x){return x[1]+': '}).join('\n'),
-  SM_LRE=/^\s*(name|price|cost|includes?|what(?:'s| is) included|who for|who it'?s for|for|add[- ]?ons?|(?:additional|extra|more) info)\s*:\s?(.*)$/i;
+  SM_LRE=/^\s*(?:[-*•·]\s+|\d+[.)]\s+)?[*_]*(name|price|cost|includes?|what(?:'s| is) included|who for|who it'?s for|for|add[- ]?ons?|(?:additional|extra|more) info)[*_]*\s*:[*_]*\s?(.*)$/i;
 function smLblKey(l){l=l.toLowerCase().replace(/\s+/g,' ');if(l==='name')return 'n';if(l==='price'||l==='cost')return 'p';if(/^includ|included/.test(l))return 'i';if(/^who|^for$/.test(l))return 'w';if(/^add[- ]?on/.test(l))return 'xc';return 'x'}
 function smHasLabels(t){return String(t||'').split('\n').some(function(l){var m=l.match(SM_LRE);return m&&smLblKey(m[1])!=='n'})||/^\s*name\s*:/im.test(String(t||''))&&/^\s*price\s*:/im.test(String(t||''))}
 function smParse(t){var f={n:[],p:[],i:[],w:[],xc:[],x:[]},pre=[],cur=null;
@@ -3406,6 +3406,8 @@ var PASTE_HEADS=[['locs',/^(?:locations|other locations|more locations|branches|
 var PASTE_LINK=/^(?:url|book|menu)$/;
 function pasteHead(line,next,cur){if((cur==='events'||cur==='deals')&&CARD_LRE.test(line))return null;if(cur==='setm'&&SM_LRE.test(line))return null;var L=String(line).replace(/[*_`]+/g,'').replace(/^[^A-Za-z]+/,'').trim(),m=L.match(/^([A-Za-z][A-Za-z &\/]{1,30}?)(?:\s+(?:box|section|field))?(?:\s*\([^)]{0,30}\))?\s*(?::|\s[-–—]\s|$)\s*(.*)$/);if(!m)return null;var lab=m[1].trim().toLowerCase().replace(/\s*\/\s*/g,' and ').replace(/\s+/g,' '),val=(m[2]||'').trim(),k=null;if(/^set menu/.test(lab)&&/\$\s?\d/.test(val))return null;
   PASTE_HEADS.forEach(function(h){if(!k&&h[1].test(lab))k=h[0]});if(!k)return null;
+  // "Name: Token Taste" then "Price: $49.00 pp" is a set menu, even with no "Set menus" heading above it
+  if(k==='name'&&val&&/^[^A-Za-z]*(?:price|cost)[*_]*\s*:.*\d/i.test(String(next||'')))return {k:'setm',v:String(line).replace(/[*_`]+/g,'').trim()};
   var isUrl=function(v){return /^(?:https?:\/\/|www\.)\S+$/i.test(String(v||'').trim())};
   // "Menu" with dishes under it (not a link) is the food list, unless it's a heading inside Pricing
   if(k==='menu'&&!val&&!isUrl(next)&&cur!=='pricing'&&cur!=='tips')return {k:'food',v:''};
@@ -3415,6 +3417,8 @@ function pasteHead(line,next,cur){if((cur==='events'||cur==='deals')&&CARD_LRE.t
   return {k:k,v:val}}
 function pasteSort(text){var out={},cur='tips',hd=false,pre=[],ls=String(text||'').replace(/\r/g,'').split('\n');
   ls=ls.filter(function(l){return !/^\s*```/.test(l)});ls.forEach(function(l,i){var nx='';for(var j=i+1;j<ls.length;j++)if(ls[j].trim()){nx=ls[j];break}var h=pasteHead(l,nx,cur);if(h){cur=h.k;hd=true;if(h.v)(out[cur]=out[cur]||[]).push(h.v);return}if(!hd){pre.push(l);return}var t=l.replace(/^\s*(?:[-*•·]|\d+[.)])\s+/,'').replace(/\*\*/g,'').replace(/\s+$/,'');if(!t.trim()){if(out[cur]&&out[cur].length&&out[cur][out[cur].length-1]!=='')out[cur].push('');return}(out[cur]=out[cur]||[]).push(t)});
+  // a place name is one line: anything more under Name goes to Good to know, so nothing ends up hidden in the name
+  if(out.name){var nl=out.name.filter(function(x){return String(x).trim()});if(nl.length>1){out.name=[nl[0]];out.tips=nl.slice(1).concat(out.tips&&out.tips.length?[''].concat(out.tips):[])}}
   // a title line before the first heading ("Chin Chin Melbourne") is skipped when it has the place's name; other lines there go to Good to know
   var pl=pre.map(function(x){return x.replace(/^\s*(?:[-*•·]|\d+[.)])\s+/,'').replace(/\*\*/g,'').replace(/^#+\s*/,'').replace(/\s+$/,'')}).filter(function(x){return x.trim()}),pn=norm((out.name||[]).join(' '));
   if(pl.length&&!(pl.length===1&&pn&&norm(pl[0]).indexOf(pn)>=0))out.tips=pl.concat(out.tips&&out.tips.length?[''].concat(out.tips):[]);
@@ -3440,7 +3444,7 @@ function pasteFill(text){if(!E)return;var o=pasteSort(text),done=[];E.mvSnap=sna
   [['hours','hoursMain','\n','Opening hours'],['features','pm-features',', ','Features'],['pricing','pm-pricing','\n\n','Pricing'],['deals','dealsTxt','\n','Deals'],['events','eventsTxt','\n','Events'],['setm',null,'\n','Set menu details'],['food','t-food','\n',null]].forEach(function(x){if(!o[x[0]])return;var v=x[0]==='features'?o.features.filter(Boolean).join(', '):o[x[0]].join('\n').replace(/\n{3,}/g,'\n\n');
     // menu dishes are saved without prices (like Paste menu); the lines as written stay in the Paste menu box
     if(x[0]==='food'){if(!menuDishes(v).search.length)return;addToDishBox(v);done.push('Menu dishes');return;var md=[],fe=$('t-food'),have=fe&&E.data.fsrc==='menu'?fe.value.split('\n').map(norm):[];if(!md.length)return;var mt=(rawOf('menutxt')||'').replace(/\s+$/,'');setRaw('menutxt',(mt?mt+'\n':'')+v);v=md.filter(function(y){return have.indexOf(norm(y))<0}).join('\n');if(!v){E.data.fsrc='menu';done.push('Menu dishes');return}}
-    if(x[0]==='setm'){var sl=Array.isArray(E.data.setc)?E.data.setc:(E.data.setc=[]),sli=E.lo?E.lo.i:null,sn=0;smChunks(v).forEach(function(ch){var o=smParse(ch);if(smEmpty(o))return;o.t=ch.trim();if(sli!=null)o.l=[sli];sl.push(o);sn++});if(sn){paintCardsEd('setm',true);done.push(x[3])}return}
+    if(x[0]==='setm'){var sl=Array.isArray(E.data.setc)?E.data.setc:(E.data.setc=[]),sli=E.lo?E.lo.i:null,sn=0;smChunks(v).forEach(function(ch){var o=smParse(ch);if(smEmpty(o))return;if(o.n&&sl.some(function(c){return norm(String(c.n||'').trim())===norm(o.n.trim())&&(sli==null||!cardLocs(c).length||cardLocs(c).indexOf(sli)>=0)}))return;o.t=ch.trim();if(sli!=null)o.l=[sli];sl.push(o);sn++});if(sn){paintCardsEd('setm',true);done.push(x[3])}return}
     // deals and events written as Name:/When:/… become cards, one per "Name:" line
     if((x[0]==='deals'||x[0]==='events')&&cardHasLabels(v)){var ck=x[0]==='deals'?'dealc':'evc',cs=Array.isArray(E.data[ck])?E.data[ck]:(E.data[ck]=[]),li=E.lo?E.lo.i:null,nc=0;
       cardChunks(v).forEach(function(ch){var o=cardParse(ch);if(cardEmpty(o))return;o.t=ch.trim();if(li!=null)o.l=[li];cs.push(o);nc++});
