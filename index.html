@@ -5796,7 +5796,9 @@ function paintPricing(v,d){
   // set menus sit in their own group at the end: lines from the Pricing box (left as typed) plus set menu boxes
   var smRows=[];blocks=blocks.map(function(b){if(b.h&&SETM_RE.test(b.h)){smRows=smRows.concat(b.rows);return null}smRows=smRows.concat(b.rows.filter(function(r){return SETM_RE.test(r[0])}));var keep=b.rows.filter(function(r){return !SETM_RE.test(r[0])});return keep.length?{h:b.h,rows:keep,gap:b.gap}:null}).filter(Boolean);
   // ...shown as one "Set menus" row with the price range; each set menu is listed under Set menu details
-  var sma=smAll(d);if(sma.length)blocks.push({h:'',rows:[['Set menus',smRange(sma),'']],gap:true,sm:true});
+  var sma=smAll(d),sumR=smRows.filter(function(r){return SM_SUM_RE.test(String(r[0]))})[0];
+  if(sma.length)blocks.push({h:'',rows:[['Set menus',smRange(sma)||(sumR?String(sumR[1]||''):''),'']],gap:true,sm:true});
+  else if(sumR)blocks.push({h:'',rows:[[String(sumR[0]),String(sumR[1]||''),sumR[2]||'']],gap:true});
   if(!blocks.length){v.appendChild(muted('No pricing yet'));return}
   blocks.forEach(function(b){if(b.gap&&v.childNodes.length)v.appendChild(el('div','dotsgap'));
     if(b.h){var bh=el('div','dotsh',b.h);v.appendChild(bh)}
@@ -5815,7 +5817,9 @@ function paintPricing(v,d){
 // set menu boxes for the location being looked at
 function smHere(d){var sp=(E&&d===E.data&&sharedPlace())||d,lsx=(sp.locs||[]).length?allLocs(sp):[],pk=lsx.length?pickedLoc(d):null;return (d.setc||[]).filter(function(c){return c&&!smEmpty(c)&&!cardAway(c,lsx,pk)})}
 // every set menu: lines in the Pricing box (as typed) matched by name to set menu boxes, then boxes with no Pricing line
-function smFromPricing(d){var out=[];priceLines(d.prices||[]).forEach(function(b){b.rows.forEach(function(r){if((b.h&&SETM_RE.test(b.h))||SETM_RE.test(r[0]))out.push([String(r[0]),String(r[1]||'')])})});return out}
+// "Set menus: $49.00–$88.00 pp" in the Pricing box is the summary line, not a set menu of its own
+var SM_SUM_RE=/^\s*(?:set|tasting|banquet|feed ?me|degustation|group|shar(?:e|ing)|chef'?s)\s+menus?\s*$/i;
+function smFromPricing(d){var out=[];priceLines(d.prices||[]).forEach(function(b){b.rows.forEach(function(r){if(SM_SUM_RE.test(String(r[0])))return;if((b.h&&SETM_RE.test(b.h))||SETM_RE.test(r[0]))out.push([String(r[0]),String(r[1]||'')])})});return out}
 function smAll(d){var cs=smHere(d),used=[],out=[];
   smFromPricing(d).forEach(function(r){var c=cs.filter(function(x){return used.indexOf(x)<0&&norm(x.n)===norm(r[0])})[0];if(c)used.push(c);out.push({n:r[0],p:r[1]?centsPr(r[1]):smPrice(c&&c.p),c:c||null})});
   cs.forEach(function(c){if(used.indexOf(c)<0)out.push({n:String(c.n||'').trim()||'Set menu',p:smPrice(c.p),c:c})});return out}
