@@ -5861,7 +5861,7 @@ function paintPricing(v,d){
     var g=el('div','dots'),pk='';
     var drawRow=function(r){
       // carers / companions: a grey note under the price above ("Accompanying carers: Free")
-      if(CARER_RE.test(String(r[0]))&&g.childNodes.length){g.appendChild(el('div','dnote',r[0]+': '+(/^free$/i.test(String(r[1]).trim())?'Free':centsPr(r[1]))));return}
+      if(CARER_RE.test(String(r[0]))&&g.childNodes.length){g.appendChild(el('span','dn dsub',r[0]));g.appendChild(el('i','dsub'));g.appendChild(el('span','dp dsub',/^free$/i.test(String(r[1]).trim())?'Free':centsPr(r[1])));return}
       // a gap between kinds of price: tickets, group deals (family passes), experiences (encounters, tours)
       var nm=String(r[0]),k=/\b(?:encounters?|tours?|experiences?|keeper|feedings?|sessions?|classes?|workshops?|lessons?|safaris?)\b/i.test(nm)?'exp':/\b(?:family|group|pass(?:es)?|bundle|annual|membership|combo)\b/i.test(nm)?'grp':/\b(?:adults?|child(?:ren)?|kids?|concessions?|pensioners?|seniors?|students?|infants?|toddlers?|youth|teens?|under \d+s?|general admission|admission|entry)\b/i.test(nm)?'tix':'';
       if(k&&pk&&k!==pk&&g.childNodes.length){v.appendChild(g);v.appendChild(el('div','dotsgap'));g=el('div','dots')}if(k)pk=k;
