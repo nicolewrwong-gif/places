@@ -282,8 +282,8 @@ details.days[open] summary::after{transform:rotate(90deg)}
 .vtv{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
 #form.editall .vtv,#form.all-open .vtv{display:none}
 #pStrip{position:relative}.pvibe{position:absolute;left:10px;bottom:10px;z-index:2;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--panel);color:var(--fg);pointer-events:none;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pvibe[hidden]{display:none}
-.gtkalso{font-size:12.5px;color:var(--muted);margin:10px 0 0}.vgood{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.vgood,.goodpick{display:none!important}.gpill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}.gpill svg{width:14px;height:14px}
-.goodpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.goodpick .glab{width:100%;font-size:13px;font-weight:600;margin-bottom:2px}.goodpick button{border:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.goodpick button svg{width:14px;height:14px}.goodpick button.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:transparent;color:var(--accent);font-weight:600}
+.gtkalso{font-size:12.5px;color:var(--muted);margin:10px 0 0}.vgood{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.form:not(.eorder) #vGood{order:6}#form.editall .vgood,#form.all-open .vgood{display:none!important}.vgood[hidden]{display:none}.vglab{width:100%;margin:4px 0 0;font-size:13px;font-weight:600}.gpill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}.gpill svg{width:14px;height:14px}
+.goodpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.goodpick .glab{width:100%;font-size:13px;font-weight:600;margin-bottom:2px}.goodpick button{border:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.goodpick button svg{width:14px;height:14px}.goodpick button.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:transparent;color:var(--accent);font-weight:600}
 .needrow.plain{align-items:center}.needrow.plain span{font-size:14px}
 .vtips.vico{list-style:none;padding:0;margin:0}
 .vtips.vico li{display:flex;gap:9px;align-items:flex-start;margin:0 0 5px}
@@ -420,6 +420,24 @@ details.days[open] summary::after{transform:rotate(90deg)}
 .tagdrop{position:absolute;z-index:25;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:260px;overflow:auto}
 .tagdrop .sug{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px}
 .tagdrop .sug:hover,.tagdrop .sug:active{background:var(--accent-soft)}
+.tagdrop .sug.on{background:var(--accent-soft)}
+.vpick{display:flex;flex-direction:column;gap:8px}
+.vchips{display:flex;flex-wrap:wrap;gap:6px}.vchips[hidden],.vsugs[hidden]{display:none}
+.vchip{display:inline-flex;align-items:center;gap:2px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:600;font-size:13px;padding:4px 4px 4px 11px;border-radius:999px}
+.vchip .vx{border:0;background:none;color:inherit;font:inherit;font-size:16px;line-height:1;width:22px;height:22px;border-radius:50%;cursor:pointer;opacity:.7}
+.vchip .vx:hover{opacity:1;background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.vaddw{display:block}
+.vsugs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vslab2{width:100%;font-size:12.5px;color:var(--muted)}
+.vsugs .vsug{border:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.vsugs .vsug:hover{border-color:var(--accent);color:var(--accent)}
+.vsugs .vmore{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;font-weight:600;padding:5px 6px;cursor:pointer}
+#form.editall #sec-vibe>.sec-view,#sec-vibe.open>.sec-view{display:none!important}
+.vsame{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.vsame[hidden]{display:none}
+.vsame .vsbtn{border:1px dashed var(--line);background:none;color:var(--fg);font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;cursor:pointer}
+.vsame .vsbtn b{color:var(--accent);font-weight:600}
+.vsame .vsbtn:hover{border-style:solid}
 .tagdrop .sug.addnew:first-child{border-top:0;border-radius:8px}
 .chip.vtag.type,.chip.tag .dot,.chip.sug .dot{gap:6px}
 .chip .dot{width:8px;height:8px}
@@ -1081,7 +1099,7 @@ function clean0(id,x){
   if(!isFinite(lat)||!isFinite(lng))return null;
   var types=oneType(Array.isArray(x.types)?cleanFood(x.types,6):typesFromOld(x));
   var o={id:id,name:String(x.name||''),types:types,cat:types.length?typeColor(types[0]):'other',
-    price:Math.max(0,Math.min(4,Math.round(Number(x.price)||0))),photos:cleanPhotos(x.photos),menus:cleanMenus(x.menus),events:cleanEvents(x.events),dealc:cleanCards(x.dealc),evc:cleanCards(x.evc),setc:cleanSetCards(x.setc),desc:typeof x.desc==='string'?x.desc.slice(0,240):'',prices:cleanPrices(x.prices),food:x.fsrc==='menu'?cleanFood(x.food,20):[],cuisine:cleanFood(x.cuisine,12),vibe:cleanFood(x.vibe,12),features:cleanFood(x.features,20,140).map(function(f){return /^booths?$/i.test(f)?'Booth seating':f}),time:String(x.time||'').slice(0,40),tips:cleanTips(x.tips),
+    price:Math.max(0,Math.min(4,Math.round(Number(x.price)||0))),photos:cleanPhotos(x.photos),menus:cleanMenus(x.menus),events:cleanEvents(x.events),dealc:cleanCards(x.dealc),evc:cleanCards(x.evc),setc:cleanSetCards(x.setc),desc:typeof x.desc==='string'?x.desc.slice(0,240):'',prices:cleanPrices(x.prices),food:x.fsrc==='menu'?cleanFood(x.food,20):[],cuisine:cleanFood(x.cuisine,12),vibe:cleanFood(x.vibe,12,60),features:cleanFood(x.features,20,140).map(function(f){return /^booths?$/i.test(f)?'Booth seating':f}),time:String(x.time||'').slice(0,40),tips:cleanTips(x.tips),
     url:String(x.url||''),book:String(x.book||''),menu:firstMenuLink(cleanMLinks(x.mlinks,x.menu,x.mlk)),mlinks:cleanMLinks(x.mlinks,x.menu,x.mlk),editedAt:Number(x.editedAt)||0,phone:String(x.phone||''),raw:(function(r){if(x.fsrc!=='menu')delete r.food;return r})(cleanRaw(x.raw)),hours:cleanDays(x.hours),kitchen:cleanDays(x.kitchen),ohours:cleanOHours(x.ohours),deals:cleanDays(x.deals),
     lat:lat,lng:wrapLng(lng),loc:String(x.loc||''),locName:String(x.locName||'').slice(0,40),locs:cleanLocs(x.locs),hnotes:cleanHNotes(x.hnotes),season:cleanSeason(x.season),fsrc:x.fsrc==='menu'?'menu':'',dishes:cleanDishes(x.dishes),ts:Number(x.ts)||0};if(typeof x.notes==='string'&&x.notes.trim())o.notes=x.notes;return o;
 }
@@ -1715,9 +1733,9 @@ var TAGS={
     sug:['French','Italian','Japanese','Chinese','Korean','Thai','Vietnamese','Mexican','Indian','Greek','Middle Eastern','Modern Australian','Spanish','American']},
   food:{label:'Dishes & drinks',max:40,len:48,eatOnly:true,sugN:12,ph:'What to eat and drink',
     sug:['Cocktails','Wine','Beer','Coffee','Dumplings','Burgers','Pizza','Pasta','Seafood','Oysters','Sushi','Ramen','Tacos','Steak','Dessert','Crepes','Brunch','Gelato']},
-  vibe:{label:'Vibe',max:12,eatOnly:false,sugN:14,ph:'What\u2019s it like?',
-    sug:['Date night','Casual','Lively','Cosy','Fancy','Late night','Rooftop','Outdoor seating','Great views','Group dining','Live music','DJs','Hidden gem','Cheap eats','Quick bite']},
-  features:{label:'Features',max:20,len:120,eatOnly:false,sugN:12,ph:'What do they have?',sug:['Pool','Hot mineral pools','Cold plunges','Saunas','Steam rooms','Spa treatments','Massages','Private bathing','Yoga','Pool tables','Arcade games','Dance floor','Beer garden','Private rooms','Playground']},
+  vibe:{label:'Vibe',max:12,eatOnly:false,sugN:20,ph:'What\u2019s it like?',
+    sug:['Relaxed','Cosy','Lively','Romantic','Fancy','Quiet','Loud','Busy','Dimly lit','Bright','Retro','Hidden gem','Views','Outdoor','Late night','Hands-on']},
+  features:{label:'Features',max:20,len:120,eatOnly:false,sugN:12,ph:'What do they have?',sug:['Outdoor seating','Booth seating','Bar seating','Private rooms','Live music','DJs','Dance floor','Karaoke','Pool tables','Arcade games','Board games','Darts','Table tennis','Rooftop','Open kitchen','Fireplace','Fire pit','Free Wi-Fi','Power outlets','Dog friendly','Kids menu','BYO','Licensed bar','Set menus','Massages','Facials','Body treatments','Cold plunges','Saunas','Steam rooms','Hot tub','Gym','Picnic area','BBQs','Shop']},
   tips:{label:'Good to know',max:40,eatOnly:false,sugN:8,ph:'Write anything useful',len:200,
     sug:['BYO','Cash only','Card only','Bookings recommended','Walk-ins only','Queue early','Kid friendly','Dog friendly','Wheelchair accessible','Vegan options','Gluten free options','Vegetarian options','Free wifi','Free parking','Kitchen closes early','Open late','Happy hour','Minimum spend','Set menu only','Cakeage fee']}
 };
@@ -2233,7 +2251,8 @@ function makePicker(ed,inp,kind){
     ed.appendChild(wrap);
     if(key==='types'){wrap.hidden=true;buildTypePicker(ed,inp)}
     $({types:'slot-types',cuisine:'slot-cuisine',food:'slot-food',vibe:'slot-vibe',features:'slot-features',tips:'slot-tips'}[key]).appendChild(sec);
-    if(key==='vibe'){var gp=el('div','goodpick');gp.id='goodPick';ed.appendChild(gp)}
+    if(key==='features'){var fsm=el('div','vsame');fsm.id='featuresSame';fsm.hidden=true;ed.appendChild(fsm)}
+    if(key==='vibe'){var vsm=el('div','vsame');vsm.id='vibeSame';vsm.hidden=true;ed.appendChild(vsm);setupTagSuggest('vibe',wrap,inp);var gp=el('div','goodpick');gp.id='goodPick';ed.appendChild(gp)}
   });
   // set menus: one box per set menu
   (function(){var sec=secEl('setm','Set menu details'),ed=sec.querySelector('.sec-edit'),se=el('div','hoursed');se.id='setmEd';ed.appendChild(se);$('slot-setm').appendChild(sec)})();
@@ -3703,7 +3722,7 @@ function paintView(){syncLocView();try{paintLoDiff();if(E)paintLoBanner()}catch(
       (hasFood(d.types)?d.cuisine:[]).forEach(function(c,i){if(i)tp.appendChild(document.createTextNode(' / '));var sp=el('span',null,c);tp.appendChild(sp);first=false});
       d.types.forEach(function(t,i){tp.appendChild(document.createTextNode(i?' / ':(first?'':' ')));var sp=el('span',null,first&&!i?t:t.toLowerCase());tp.appendChild(sp)});
       vv.appendChild(tp);return}
-    if(key!=='food'){var vp=el('p','vtext vtype');d[key].forEach(function(t,i){if(i)vp.appendChild(document.createTextNode(' / '));var sp=el('span',null,t);vp.appendChild(sp)});vv.appendChild(vp);return}
+    if(key!=='food'){var vp=el('p','vtext vtype');d[key].filter(function(t){return key!=='vibe'||!goodOf(t)}).forEach(function(t,i){if(i)vp.appendChild(document.createTextNode(' / '));var sp=el('span',null,t);vp.appendChild(sp)});vv.appendChild(vp);return}
     if(key==='food'){
       // one per line; grouped items show their kinds on the line below
       var rf=rawOf('food'),mtl=mustTry(d),mk=mtl.map(norm);
@@ -3964,16 +3983,245 @@ FI.fork='<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1-3 3.5-3 6.5V13h3v
 FI.tag='<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>';
 FI.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>';
 // "Good for" tags live in the Vibe list but show on their own: tinted tags under the vibe
-var GOOD_FOR=[['Quick bite','tb-clock'],['Date night','heart'],['Group dining','tb-users-group'],['Good for groups','tb-users-group'],['Family friendly','kid'],['All ages','kid'],['Cheap eats','coin'],['Late night','tb-moon-stars']];
+var GOOD_FOR=[['Date night','heart'],['Groups','tb-users-group'],['Solo','tb-user'],['Family friendly','kid'],['Quick bite','tb-clock'],['Study','tb-book']];
+// older wordings count as the same Good for
+var GOOD_ALIAS={'group dining':'Groups','good for groups':'Groups','group friendly':'Groups','all ages':'Family friendly','kid friendly':'Family friendly','kids':'Family friendly','working':'Study','laptop friendly':'Study'};
+FI['tb-user']='<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/>';FI['tb-book']='<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/>';
 FI.heart='<path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/>';FI.kid='<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 10l.01 0"/><path d="M15 10l.01 0"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/><path d="M12 3a2 2 0 0 0 0 4"/>';FI.coin='<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1"/><path d="M12 7v10"/>';
-function paintGood(d){var g=$('vGood');if(g){g.textContent='';(d.vibe||[]).forEach(function(v){var gf=goodOf(v);if(!gf)return;var sp=el('span','gpill');sp.innerHTML=iconSvg(gf[1]);sp.appendChild(document.createTextNode(gf[0]));g.appendChild(sp)});g.hidden=!g.firstChild}
-  var pk=$('goodPick');if(!pk)return;pk.textContent='';pk.appendChild(el('span','glab','Good for'));var have=(d.vibe||[]).map(norm);
+function paintGood(d){var g=$('vGood');if(g){g.textContent='';g.appendChild(el('p','vglab','Good for'));(d.vibe||[]).forEach(function(v){var gf=goodOf(v);if(!gf)return;var sp=el('span','gpill');sp.innerHTML=iconSvg(gf[1]);sp.appendChild(document.createTextNode(gf[0]));g.appendChild(sp)});g.hidden=!g.querySelector('.gpill')}
+  var pk=$('goodPick');if(!pk)return;pk.textContent='';pk.appendChild(el('span','glab','Good for'));var have=(d.vibe||[]).map(function(v){var gf=goodOf(v);return norm(gf?gf[0]:v)});
   GOOD_FOR.forEach(function(gf){var on=have.indexOf(norm(gf[0]))>=0,b=el('button',on?'on':'');b.type='button';b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=iconSvg(gf[1]);b.appendChild(document.createTextNode(gf[0]));b.addEventListener('click',function(){toggleGood(gf[0])});pk.appendChild(b)})}
 // tapping a Good for tag adds it to (or takes it out of) the Vibe box
-function toggleGood(label){if(!E)return;var ta=$('t-vibe'),raw=rawOf('vibe');raw=raw!=null?raw:(E.data.vibe||[]).join(', ');var on=(E.data.vibe||[]).map(norm).indexOf(norm(label))>=0,nt;
+function toggleGood(label){if(!E)return;if(!$('vibePick')){var l0=E.data.vibe||[],on0=l0.some(function(v){var gf=goodOf(v);return gf&&gf[0]===label});if(on0){E.data.vibe=l0.filter(function(v){var gf=goodOf(v);return !(gf&&gf[0]===label)});var r0=rawOf('vibe');if(r0!=null){var nr=vibePieces(r0).filter(function(pc){var g=goodOf(vibeClean(pc.t));return vibeClean(pc.t)&&!(g&&g[0]===label)}).map(function(pc){return vibeClean(pc.t)}).join(', ');setRaw('vibe',nr);var tv=$('t-vibe');if(tv)tv.value=nr}}else E.data.vibe=l0.concat([label]);paintGood(E.data);paintView();touched();return}if($('vibePick')){var l=vibeList(),on=l.some(function(v){var gf=goodOf(v);return gf&&gf[0]===label});vibeSetList(on?l.filter(function(v){var gf=goodOf(v);return !(gf&&gf[0]===label)}):l.concat([label]));paintGood(E.data);return}var ta=$('t-vibe'),raw=rawOf('vibe');raw=raw!=null?raw:(E.data.vibe||[]).join(', ');var on=(E.data.vibe||[]).map(norm).indexOf(norm(label))>=0,nt;
   if(on){var re=new RegExp('(^|[,\\/;\\n]\\s*)'+label.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*(?=[,\\/;\\n]|$)','i');nt=raw.replace(re,'$1').replace(/^[\s,\/;]+|[\s,\/;]+$/g,'').replace(/\s*,\s*,\s*/g,', ')}else nt=(raw.trim()?raw.replace(/[\s,]+$/,'')+', ':'')+label;
   setRaw('vibe',nt);if(ta)ta.value=nt;setTagText('vibe',nt);if(on)E.data.vibe=E.data.vibe.filter(function(v){return norm(v)!==norm(label)});else if(E.data.vibe.map(norm).indexOf(norm(label))<0)E.data.vibe=E.data.vibe.concat([label]);paintTags('vibe');paintView();touched()}
-function goodOf(t){var k=norm(t);for(var i=0;i<GOOD_FOR.length;i++)if(norm(GOOD_FOR[i][0])===k)return GOOD_FOR[i];return null}
+// Vibe: suggest one wording for things that mean the same ("low lit" -> Dimly lit), preferring the wording your other places already use
+var VIBE_SYN=[
+  ['Relaxed',/\brelax(?:ed|ing)?\b|\bchill(?:ed|y)?\b|laid[- ]back|\bcasual\b|easy[- ]?going|low[- ]key|unpretentious|\bmellow\b/],
+  ['Cosy',/\bcos[yi]\b|\bcozy\b|intimate|\bsnug\b|\bhom(?:e)?y\b|homely/],
+  ['Lively',/lively|buzz(?:y|ing)?\b|energetic|vibrant|bustling|high[- ]energy|\bfun\b|upbeat/],
+  ['Romantic',/romantic|romance|\bdreamy\b|candlelit dinner/],
+  ['Fancy',/fancy|upscale|elegant|fine[- ]dining|classy|luxur|high[- ]end|posh|swanky|upmarket/],
+  ['Quiet',/\bquiet\b|\bcalm\b|peaceful|tranquil|serene|hushed|\bsilent\b|low[- ]noise/],
+  ['Loud',/\bloud\b|\bnoisy\b|\browdy\b|\brauc/],
+  ['Busy',/\bbusy\b|\bpacked\b|crowded|always full|\bheaving\b|queues?\b|lines? out/],
+  ['Dimly lit',/\bdim(?:ly)?\b|\bdimmed\b|low[- ]?lit|low[- ]light|candle[- ]?lit|moody|dark inside|\bunlit\b|mood lighting/],
+  ['Bright',/\bbright\b|\bairy\b|light[- ]filled|natural light|\bsunny\b|sun[- ]?lit|well[- ]lit|big windows/],
+  ['Retro',/retro|vintage|old[- ]school|nostalgi|throwback|diner[- ]style|\bclassic\b|\b(?:19)?[5-9]0s\b|'[5-9]0s|fifties|sixties|seventies|eighties|nineties/],
+  ['Hidden gem',/hidden|\bsecret\b|speakeasy|laneway|tucked away|off the beaten/],
+  ['Views',/\bviews?\b|waterfront|overlook|panoram|scenic|lookout|skyline|sunset/],
+  ['Outdoor',/outdoor|outside|courtyard|beer garden|al ?fresco|terrace|patio|\bgarden\b|sidewalk|balcony|open[- ]air|rooftop seat/],
+  ['Late night',/late[- ]night|open late|till late|until late|after dark|after midnight|\bmidnight\b/],
+  ['Hands-on',/hands[- ]?on|interactive|workshop|\bdiy\b|make your own|\bclass(?:es)?\b|\bbuild(?:ing)?\b|\bcraft(?:s|ing|y)?\b|cook your own|cook it yourself/]
+];
+function vibeAllGroups(){return VIBE_SYN}
+function vibeGroups(t){var n=norm(t),out=[];vibeAllGroups().forEach(function(g){if(g[1].test(n)&&out.indexOf(g[0])<0)out.push(g[0])});return out}
+// vibes on your other places: {key:{label,n}}
+function vibeUse(){var m={};S.places.forEach(function(p,id){if(E&&E.id===id)return;(p.vibe||[]).forEach(function(v){if(goodOf(v))return;var k=norm(v);if(!m[k])m[k]={label:v,n:0};m[k].n++})});return m}
+// the wording to use for a meaning: the one your places use most, else the standard one
+function vibePref(g,use){var best=null;Object.keys(use).forEach(function(k){var u=use[k],gs=vibeGroups(u.label);if(gs.length===1&&gs[0]===g&&(!best||u.n>best.n))best=u});return best||{label:g,n:0}}
+function vibeLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;var d=[],i,j;for(i=0;i<=b.length;i++)d[i]=i;for(i=1;i<=a.length;i++){var prev=d[0];d[0]=i;for(j=1;j<=b.length;j++){var t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return d[b.length]}
+// "Cozy" / "Cosy", "Date-night" / "Date night", "Dim lit" / "Dimly lit"
+function vibeLike(a,b){a=tagKey(a);b=tagKey(b);if(!a||!b)return false;if(a===b)return true;return Math.min(a.length,b.length)>=5&&vibeLev(a,b)<=2}
+function vibeSep(v,i){var c=v.charAt(i);if(/[,;\n|\u00b7\u2022]/.test(c))return true;return c==='/'&&!(/\d/.test(v.charAt(i-1))&&/\d/.test(v.charAt(i+1)))}
+function vibePieces(v){var out=[],s=0;for(var i=0;i<=v.length;i++){if(i===v.length||vibeSep(v,i)){out.push({s:s,e:i,t:v.slice(s,i)});s=i+1}}return out}
+function vibeClean(t){return String(t||'').replace(/^\s*(?:[-*]|\d+[.)])\s+/,'').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim()}
+// suggestions for the bit you're typing
+function vibeSuggest(piece){
+  var p=vibeClean(piece),n=norm(p);if(n.length<2)return [];
+  var use=vibeUse(),out=[],seen={},last=n.split(' ').pop();
+  function add(l,c){var k=norm(l);if(seen[k]||k===n)return;seen[k]=1;out.push({label:l,n:c||0})}
+  vibeGroups(p).forEach(function(g){var pr=vibePref(g,use);add(pr.label,pr.n)});
+  Object.keys(use).sort(function(a,b){return use[b].n-use[a].n}).forEach(function(k){var u=use[k];
+    if(k.indexOf(n)===0||vibeLike(p,u.label)||(last.length>=3&&k.split(/[\s-]+/).some(function(w){return w.indexOf(last)===0})))add(u.label,u.n)});
+  VIBE_SYN.map(function(g){return g[0]}).forEach(function(l){var k=norm(l);
+    if(k.indexOf(n)===0||(last.length>=3&&k.split(/[\s-]+/).some(function(w){return w.indexOf(last)===0})))add(l,(use[k]||{}).n)});
+  return out.slice(0,6);
+}
+// a vibe on this place worded differently from the same thing on your other places
+function vibeBetter(t,use){var k=norm(t),best=null;
+  Object.keys(use).forEach(function(uk){var u=use[uk];if(uk!==k&&vibeLike(t,u.label)&&(!best||u.n>best.n))best=u});if(best)return best.label;
+  if(t.split(/\s+/).length>3)return null;var g=vibeGroups(t);if(g.length!==1)return null;
+  var pr=vibePref(g[0],use);return pr.n&&norm(pr.label)!==k?pr.label:null}
+function paintVibeSame(){var box=$('vibeSame');if(!box)return;box.textContent='';if(!E){box.hidden=true;return}
+  var use=vibeUse(),sw=[];
+  (E.data.vibe||[]).forEach(function(t){if(goodOf(t))return;var to=vibeBetter(t,use);if(to&&(E.data.vibe||[]).map(norm).indexOf(norm(to))<0&&sw.every(function(x){return x[0]!==t}))sw.push([t,to])});
+  if(!sw.length){box.hidden=true;return}
+  box.appendChild(el('span','vslab','Same as your other places?'));
+  sw.forEach(function(x){var b=el('button','vsbtn');b.type='button';b.title='Use \u201c'+x[1]+'\u201d';b.appendChild(document.createTextNode(x[0]+' \u2192 '));b.appendChild(el('b',null,x[1]));b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){vibeSwap(x[0],x[1])};box.appendChild(b)});
+  box.hidden=false}
+function vibeSwap(from,to){if(!E)return;if($('vibePick')){vibeSetList(vibeList().map(function(v){return norm(v)===norm(from)?to:v}).filter(function(v,i,a){return a.map(norm).indexOf(norm(v))===i}));return}var ta=$('t-vibe'),raw=rawOf('vibe');raw=raw!=null?raw:(E.data.vibe||[]).join(', ');
+  var hit=vibePieces(raw).filter(function(p){return norm(vibeClean(p.t))===norm(from)})[0];
+  var nt=hit?raw.slice(0,hit.s)+(raw.slice(hit.s,hit.e).match(/^\s*/)[0])+to+(raw.slice(hit.s,hit.e).match(/\s*$/)[0])+raw.slice(hit.e):raw;
+  setRaw('vibe',nt);if(ta)ta.value=nt;setTagText('vibe',nt);paintTags('vibe');paintView();touched();paintVibeSame()}
+// dropdown under the Vibe box
+function setupVibeSuggest(wrap,ta){
+  var ul=el('ul','tagdrop vdrop');ul.id='vibeDrop';ul.setAttribute('role','listbox');ul.hidden=true;wrap.appendChild(ul);
+  ta.setAttribute('aria-controls','vibeDrop');ta.setAttribute('aria-expanded','false');
+  var items=[],act=-1,rng=null,busy=false;
+  function cur(){var v=ta.value,c=ta.selectionStart==null?v.length:ta.selectionStart,ps=vibePieces(v);for(var i=0;i<ps.length;i++)if(c>=ps[i].s&&c<=ps[i].e)return ps[i];return ps[ps.length-1]}
+  function close(){ul.hidden=true;act=-1;ta.setAttribute('aria-expanded','false')}
+  function hi(){Array.prototype.forEach.call(ul.children,function(li,i){li.classList.toggle('on',i===act);li.setAttribute('aria-selected',i===act?'true':'false')})}
+  function draw(){if(busy)return;rng=cur();items=rng?vibeSuggest(rng.t):[];ul.textContent='';act=-1;
+    if(!items.length||document.activeElement!==ta){close();return}
+    items.forEach(function(it,i){var li=el('li','sug');li.setAttribute('role','option');li.appendChild(document.createTextNode(it.label));
+      li.onmousedown=function(e){e.preventDefault()};li.onclick=function(){pick(i)};ul.appendChild(li)});
+    ul.hidden=false;ta.setAttribute('aria-expanded','true')}
+  function pick(i){var it=items[i];if(!it||!rng)return;var v=ta.value,pre=v.slice(0,rng.s),post=v.slice(rng.e),lead=(v.slice(rng.s,rng.e).match(/^[ \t]*/)[0])||(rng.s>0&&!/\n$/.test(pre)?' ':'');
+    var nv=pre+lead+it.label+post,c=(pre+lead+it.label).length;busy=true;ta.value=nv;ta.setSelectionRange(c,c);ta.dispatchEvent(new Event('input',{bubbles:true}));busy=false;close();ta.focus()}
+  ta.addEventListener('input',function(){draw();paintVibeSame()});
+  ta.addEventListener('focus',draw);
+  ta.addEventListener('keydown',function(e){if(ul.hidden)return;
+    if(e.key==='ArrowDown'){e.preventDefault();act=(act+1)%items.length;hi()}
+    else if(e.key==='ArrowUp'){e.preventDefault();act=act<=0?items.length-1:act-1;hi()}
+    else if((e.key==='Enter'||e.key==='Tab')&&act>=0){e.preventDefault();pick(act)}
+    else if(e.key==='Escape'){e.preventDefault();close()}});
+  ta.addEventListener('blur',function(){setTimeout(close,150)});
+}
+// Vibe as a list: tags you've picked, a box to add your own, and suggestions to tap
+function vibeList(){return ((E&&E.data.vibe)||[]).slice()}
+function vibeOnly(){return vibeList().filter(function(v){return !goodOf(v)})}
+function vibeSetList(arr){if(!E)return;var nt=arr.join(', '),ta=$('t-vibe');setRaw('vibe',nt);if(ta)ta.value=nt;setTagText('vibe',nt);paintTags('vibe');paintView();touched();paintVibePicker()}
+function vibeAdd(words){var cur=vibeList(),have=cur.map(norm);parseTagText('vibe',words).forEach(function(w){if(have.indexOf(norm(w))<0){cur.push(w);have.push(norm(w))}});vibeSetList(cur)}
+function vibeDrop(w){vibeSetList(vibeList().filter(function(v){return norm(v)!==norm(w)}))}
+var VIBE_ALL=false;
+function vibeSugList(){var have=vibeList().map(norm),use=vibeUse(),out=[],seen={};
+  function add(l,n){var k=norm(l);if(seen[k]||have.indexOf(k)>=0)return;
+    // skip a wording that means the same as one already picked
+    var g=vibeGroups(l);if(g.length===1&&vibeOnly().some(function(v){var vg=vibeGroups(v);return vg.length===1&&vg[0]===g[0]}))return;
+    seen[k]=1;out.push({label:l,n:n||0})}
+  // your own wording first (most used), then the standard ones, one wording per meaning
+  Object.keys(use).sort(function(a,b){return use[b].n-use[a].n||use[a].label.localeCompare(use[b].label)}).forEach(function(k){if(use[k].label.split(/\s+/).length<=4)add(use[k].label,use[k].n)});
+  var std=TAGS.vibe.sug.slice();
+  std.forEach(function(l){var g=vibeGroups(l);if(g.length===1){var pr=vibePref(g[0],use);if(pr.n&&norm(pr.label)!==norm(l))return}add(l,(use[norm(l)]||{}).n)});
+  return out}
+function paintVibePicker(){var box=$('vibePick');if(!box||!E){paintTagSame('vibe');return}
+  var chips=box.querySelector('.vchips'),sugs=box.querySelector('.vsugs');chips.textContent='';sugs.textContent='';
+  vibeOnly().forEach(function(v){var c=el('span','vchip');c.appendChild(el('span',null,v));var x=el('button','vx');x.type='button';x.setAttribute('aria-label','Remove '+v);x.innerHTML='&times;';x.onclick=function(){vibeDrop(v)};c.appendChild(x);chips.appendChild(c)});
+  chips.hidden=!chips.firstChild;
+  var all=vibeSugList(),lim=VIBE_ALL?all.length:Math.min(all.length,TAGS.vibe.sugN||14);
+  if(all.length){sugs.appendChild(el('span','vslab2',vibeOnly().length?'Add more':'Pick a few'))}
+  all.slice(0,lim).forEach(function(s){var b=el('button','vsug');b.type='button';b.appendChild(document.createTextNode('+ '+s.label));if(s.n)b.title='On '+s.n+(s.n===1?' other place':' other places');b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){vibeAdd(s.label)};sugs.appendChild(b)});
+  if(all.length>(TAGS.vibe.sugN||14)){var m=el('button','vmore',VIBE_ALL?'Show fewer':'Show all '+all.length);m.type='button';m.onclick=function(){VIBE_ALL=!VIBE_ALL;paintVibePicker()};sugs.appendChild(m)}
+  sugs.hidden=!all.length;
+  paintVibeSame();
+}
+function buildVibePicker(ed,ta){
+  var box=el('div','vpick');box.id='vibePick';
+  var chips=el('div','vchips');box.appendChild(chips);
+  var sw=el('span','tagsearch vaddw'),q=el('input','vadd');q.type='text';q.autocomplete='off';q.maxLength=60;q.placeholder='Add your own, like \u201cdimly lit\u201d';q.setAttribute('aria-label','Add a vibe');q.setAttribute('role','combobox');q.setAttribute('aria-controls','vibeDrop');q.setAttribute('aria-expanded','false');
+  var ul=el('ul','tagdrop vdrop');ul.id='vibeDrop';ul.setAttribute('role','listbox');ul.hidden=true;sw.appendChild(q);sw.appendChild(ul);box.appendChild(sw);
+  var sugs=el('div','vsugs');box.appendChild(sugs);
+  ed.insertBefore(box,ed.firstChild);
+  var items=[],act=-1;
+  function close(){ul.hidden=true;act=-1;q.setAttribute('aria-expanded','false')}
+  function hi(){Array.prototype.forEach.call(ul.querySelectorAll('.sug'),function(li,i){li.classList.toggle('on',i===act)})}
+  function draw(){var have=vibeList().map(norm),t=q.value.trim();items=vibeSuggest(t).filter(function(s){return have.indexOf(norm(s.label))<0});ul.textContent='';act=-1;
+    if(!t||document.activeElement!==q){close();return}
+    items.forEach(function(it,i){var li=el('li','sug');li.setAttribute('role','option');li.appendChild(document.createTextNode(it.label));if(it.n)li.appendChild(el('span','n',it.n+(it.n===1?' place':' places')));li.onmousedown=function(e){e.preventDefault()};li.onclick=function(){pick(it.label)};ul.appendChild(li)});
+    var own=el('li','sug addnew');own.appendChild(document.createTextNode('Add \u201c'+cap1(vibeClean(t))+'\u201d'));own.onmousedown=function(e){e.preventDefault()};own.onclick=function(){pick(t)};ul.appendChild(own);
+    ul.hidden=false;q.setAttribute('aria-expanded','true')}
+  function pick(w){if(!vibeClean(w))return;vibeAdd(w);q.value='';close();q.focus()}
+  q.addEventListener('input',draw);q.addEventListener('focus',draw);q.addEventListener('blur',function(){setTimeout(close,150)});
+  q.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'&&!ul.hidden){e.preventDefault();act=(act+1)%items.length;hi()}
+    else if(e.key==='ArrowUp'&&!ul.hidden){e.preventDefault();act=act<=0?items.length-1:act-1;hi()}
+    else if(e.key==='Enter'||e.key===','){if(q.value.trim()){e.preventDefault();pick(act>=0&&items[act]?items[act].label:q.value)}}
+    else if(e.key==='Backspace'&&!q.value){var l=vibeOnly();if(l.length){e.preventDefault();vibeDrop(l[l.length-1])}}
+    else if(e.key==='Escape'){close()}});
+}
+// Features: words to suggest while typing ("jacuzzi" -> Hot tub), preferring the wording your other places already use
+var FEAT_SYN=[
+  ['Outdoor seating',/outdoor (?:seat|dining|area|tables)|outside (?:seat|tables)|courtyard|(?<!roof )terrace|patio/],
+  ['Booth seating',/\bbooths?\b/],
+  ['Bar seating',/bar seat|counter seat|chef[’']?s counter/],
+  ['Private rooms',/private (?:room|dining)|function rooms?|events? spaces?/],
+  ['Live music',/live music|\bgigs?\b/],
+  ['DJs',/\bdjs?\b/],
+  ['Dance floor',/dance ?floor|\bdanc(?:e|es|ing)\b|\bclub\b|nightclub/],
+  ['Karaoke',/karaoke/],
+  ['Pool tables',/pool tables?|billiards|snooker/],
+  ['Arcade games',/arcade|pinball/],
+  ['Board games',/board games?|card games?|puzzles?/],
+  ['Darts',/\bdarts?\b|dartboard/],
+  ['Table tennis',/table tennis/],
+  ['Rooftop',/rooftop|roof terrace/],
+  ['Open kitchen',/open kitchen/],
+  ['Fireplace',/fireplace/],
+  ['Fire pit',/fire ?pits?|log fire|open fire/],
+  ['Free Wi-Fi',/wi-?fi|internet/],
+  ['Power outlets',/power (?:outlets?|points?)|\bplugs?\b|sockets?|charging|\busb\b/],
+  ['Dog friendly',/(?:dog|pet)[- ]friendly|(?:dogs?|pets?) (?:are )?welcome/],
+  ['Kids menu',/kids[’']? (?:menu|meals?)|children[’']?s menu/],
+  ['BYO',/\bbyo\b/],
+  ['Licensed bar',/licensed|full bar|alcohol served|serves alcohol/],
+  ['Set menus',/set menus?|feed me|banquet|chef[’']?s selection|omakase/],
+  ['Massages',/massages?|remedial|deep tissue/],
+  ['Facials',/facials?|skin treatments?/],
+  ['Body treatments',/body treatments?|spa treatments?|body wraps?|\bscrubs?\b/],
+  ['Cold plunges',/cold plunges?/],
+  ['Saunas',/saunas?/],
+  ['Steam rooms',/steam rooms?/],
+  ['Hot tub',/hot tubs?|spa bath|jacuzzi|onsen|hot pools?/],
+  ['Gym',/\bgym\b|fitness cent|\bweights\b/],
+  ['Picnic area',/picnic/],
+  ['BBQs',/\bbbqs?\b|barbecues?|\bgrills?\b/],
+  ['Shop',/\bshop\b|gift shop|\bmerch\b/]
+];
+function tagSyn(key){return key==='vibe'?VIBE_SYN:FEAT_SYN}
+function tagGroups(key,t){var n=norm(t),out=[];tagSyn(key).forEach(function(g){if(g[1].test(n)&&out.indexOf(g[0])<0)out.push(g[0])});return out}
+function tagUse(key){var m={};S.places.forEach(function(p,id){if(E&&E.id===id)return;(p[key]||[]).forEach(function(v){if(key==='vibe'&&goodOf(v))return;var k=norm(v);if(!m[k])m[k]={label:v,n:0};m[k].n++})});return m}
+function tagPref(key,g,use){var best=null;Object.keys(use).forEach(function(k){var u=use[k],gs=tagGroups(key,u.label);if(gs.length===1&&gs[0]===g&&(!best||u.n>best.n))best=u});return best||{label:g,n:0}}
+function tagSuggest(key,piece){
+  var p=vibeClean(piece),n=norm(p);if(n.length<2)return [];
+  var use=tagUse(key),out=[],seen={},last=n.split(' ').pop();
+  function add(l){var k=norm(l);if(seen[k]||k===n||(key==='vibe'&&goodOf(l)))return;seen[k]=1;out.push({label:l})}
+  var gs=tagGroups(key,p);gs.forEach(function(g){add(tagPref(key,g,use).label)});if(gs.length)last='';
+  Object.keys(use).sort(function(a,b){return use[b].n-use[a].n}).forEach(function(k){var u=use[k];
+    if(k.indexOf(n)===0||vibeLike(p,u.label)||(last.length>=3&&k.split(/[\s-]+/).some(function(w){return w.indexOf(last)===0})))add(u.label)});
+  tagSyn(key).map(function(g){return g[0]}).forEach(function(l){var k=norm(l);
+    if(k.indexOf(n)===0||(last.length>=3&&k.split(/[\s-]+/).some(function(w){return w.indexOf(last)===0})))add(l)});
+  return out.slice(0,6);
+}
+function tagBetter(key,t,use){var k=norm(t),best=null;
+  Object.keys(use).forEach(function(uk){var u=use[uk];if(uk!==k&&vibeLike(t,u.label)&&(!best||u.n>best.n))best=u});if(best)return best.label;
+  if(t.split(/\s+/).length>3)return null;var g=tagGroups(key,t);if(g.length!==1)return null;
+  var pr=tagPref(key,g[0],use);return pr.n&&norm(pr.label)!==k?pr.label:null}
+function paintTagSame(key){var box=$(key+'Same');if(!box)return;box.textContent='';if(!E){box.hidden=true;return}
+  var use=tagUse(key),cur=E.data[key]||[],sw=[];
+  cur.forEach(function(t){if(key==='vibe'&&goodOf(t))return;var to=tagBetter(key,t,use);if(to&&cur.map(norm).indexOf(norm(to))<0&&sw.every(function(x){return x[0]!==t}))sw.push([t,to])});
+  if(!sw.length){box.hidden=true;return}
+  box.appendChild(el('span','vslab','Same as your other places?'));
+  sw.forEach(function(x){var b=el('button','vsbtn');b.type='button';b.title='Use \u201c'+x[1]+'\u201d';b.appendChild(document.createTextNode(x[0]+' \u2192 '));b.appendChild(el('b',null,x[1]));b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){tagSwap(key,x[0],x[1])};box.appendChild(b)});
+  box.hidden=false}
+function tagSwap(key,from,to){if(!E)return;var pmb=$('pm-'+key);if(pmb){var hv=vibePieces(pmb.value).filter(function(p){return norm(vibeClean(p.t))===norm(from)})[0];if(hv){var sv=pmb.value.slice(hv.s,hv.e);pmb.value=pmb.value.slice(0,hv.s)+sv.match(/^\s*/)[0]+to+sv.match(/\s*$/)[0]+pmb.value.slice(hv.e);pmb.dispatchEvent(new Event('input',{bubbles:true}))}setTimeout(function(){paintTagSame(key)},0);return}var ta=$('t-'+key),raw=rawOf(key);raw=raw!=null?raw:(E.data[key]||[]).join(', ');
+  var hit=vibePieces(raw).filter(function(p){return norm(vibeClean(p.t))===norm(from)})[0];
+  var nt=hit?raw.slice(0,hit.s)+(raw.slice(hit.s,hit.e).match(/^\s*/)[0])+to+(raw.slice(hit.s,hit.e).match(/\s*$/)[0])+raw.slice(hit.e):raw;
+  setRaw(key,nt);if(ta)ta.value=nt;setTagText(key,nt);paintTags(key);paintView();touched();paintTagSame(key)}
+// dropdown under a tag box: matches for the bit you're typing
+function setupTagSuggest(key,wrap,ta){
+  var ul=el('ul','tagdrop vdrop');ul.id=key+'Drop';ul.setAttribute('role','listbox');ul.hidden=true;wrap.appendChild(ul);
+  ta.setAttribute('aria-controls',ul.id);ta.setAttribute('aria-expanded','false');
+  var items=[],act=-1,rng=null,busy=false;
+  function cur(){var v=ta.value,c=ta.selectionStart==null?v.length:ta.selectionStart,ps=vibePieces(v);for(var i=0;i<ps.length;i++)if(c>=ps[i].s&&c<=ps[i].e)return ps[i];return ps[ps.length-1]}
+  function close(){ul.hidden=true;act=-1;ta.setAttribute('aria-expanded','false')}
+  function hi(){Array.prototype.forEach.call(ul.children,function(li,i){li.classList.toggle('on',i===act);li.setAttribute('aria-selected',i===act?'true':'false')})}
+  function draw(){if(busy)return;rng=cur();var have=vibePieces(ta.value).filter(function(pc){return !rng||pc.s!==rng.s}).map(function(pc){return norm(vibeClean(pc.t))});items=rng?tagSuggest(key,rng.t).filter(function(it){return have.indexOf(norm(it.label))<0}):[];ul.textContent='';act=-1;
+    if(!items.length||document.activeElement!==ta){close();return}
+    items.forEach(function(it,i){var li=el('li','sug',it.label);li.setAttribute('role','option');li.onmousedown=function(e){e.preventDefault()};li.onclick=function(){pick(i)};ul.appendChild(li)});
+    ul.style.top=(ta.offsetTop+ta.offsetHeight+4)+'px';ul.hidden=false;ta.setAttribute('aria-expanded','true')}
+  function pick(i){var it=items[i];if(!it||!rng)return;var v=ta.value,pre=v.slice(0,rng.s),post=v.slice(rng.e),lead=(v.slice(rng.s,rng.e).match(/^[ \t]*/)[0])||(rng.s>0&&!/\n$/.test(pre)?' ':'');
+    var nv=pre+lead+it.label+post,c=(pre+lead+it.label).length;busy=true;ta.value=nv;ta.setSelectionRange(c,c);ta.dispatchEvent(new Event('input',{bubbles:true}));busy=false;close();ta.focus()}
+  ta.addEventListener('input',function(){draw();paintTagSame(key)});
+  ta.addEventListener('focus',draw);
+  ta.addEventListener('keydown',function(e){if(ul.hidden)return;
+    if(e.key==='ArrowDown'){e.preventDefault();act=(act+1)%items.length;hi()}
+    else if(e.key==='ArrowUp'){e.preventDefault();act=act<=0?items.length-1:act-1;hi()}
+    else if((e.key==='Enter'||e.key==='Tab')&&act>=0){e.preventDefault();pick(act)}
+    else if(e.key==='Escape'){e.preventDefault();close()}});
+  ta.addEventListener('blur',function(){setTimeout(close,150)});
+}
+function goodOf(t){var k=norm(t);if(GOOD_ALIAS[k])k=norm(GOOD_ALIAS[k]);for(var i=0;i<GOOD_FOR.length;i++)if(norm(GOOD_FOR[i][0])===k)return GOOD_FOR[i];return null}
 function iconSvg(k){return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(FI[k]||FI.info)+'</svg>'}
 FI["tb-seedling"]="<path d=\"M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3\"/> <path d=\"M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3\"/> <path d=\"M12 20l0 -10\"/>";
 FI["tb-wheat-off"]="<path d=\"M3 3l18 18\"/> <path d=\"M12 21.5v-3.75\"/> <path d=\"M5.916 9.49l-.43 1.604c-.712 2.659 .866 5.392 3.524 6.104c.997 .268 1.994 .535 2.99 .802v-3.44c-.164 -2.105 -1.637 -3.879 -3.677 -4.426l-2.407 -.644\"/> <path d=\"M10.249 4.251c.007 -.007 .014 -.014 .021 -.021l1.73 -1.73\"/> <path d=\"M10.27 11.15c-.589 -.589 -1.017 -1.318 -1.246 -2.118\"/> <path d=\"M14.988 8.988c.229 -.834 .234 -1.713 .013 -2.549c-.221 -.836 -.659 -1.598 -1.271 -2.209l-1.73 -1.73\"/> <path d=\"M16.038 10.037l2.046 -.547l.431 1.604c.142 .53 .193 1.063 .162 1.583\"/> <path d=\"M16.506 16.505c-.45 .307 -.959 .544 -1.516 .694c-.997 .268 -1.994 .535 -2.99 .801v-3.44c.055 -.708 .259 -1.379 .582 -1.978\"/>";
@@ -4423,11 +4671,11 @@ function organiseTips(text){
   });
   chk();
   // notes that belong in other sections
-  var TIP_MOVE=[['features',/^(?:Chef’s counter|Open kitchen|Wood-fired grill|Recliner seats|Licensed bar|Dog friendly|Kid friendly|High chairs|Kids menu|Free Wi-Fi|Takeaway)$/],['vibe',/^(?:Group friendly|City views|River views|Ocean views)$/]];
+  var TIP_MOVE=[['features',/^(?:Chef’s counter|Open kitchen|Wood-fired grill|Recliner seats|Licensed bar|Dog friendly|Kid friendly|High chairs|Kids menu|Free Wi-Fi|Takeaway)$/]];
   var oi=-1,keepSrc=[],gone={};out=out.filter(function(t){oi++;var s0=SIDE_N,kp=(function(){if(mvKept(t)||(src[oi]&&mvKept(src[oi])))return true;
     var lbl=t;TIP_RULES.forEach(function(r){if(lbl===t&&r[1].test(t))lbl=r[0]});
     var pr=t.match(/\bprivate (?:dining )?room\b(?:\s+(?:for|seats?|fits?|holds?)\s+(?:up to\s+)?(\d+))?/i);
-    if(pr){sideAdd('vibe','Private room'+(pr[1]?' for '+pr[1]:''));return false}
+    if(pr){sideAdd('features','Private room'+(pr[1]?' for '+pr[1]:''));return false}
     for(var i=0;i<TIP_MOVE.length;i++)if(TIP_MOVE[i][1].test(lbl)){sideAdd(TIP_MOVE[i][0],lbl);return false}
     if(/^(?:breakfast (?:is )?included|includes? breakfast|complimentary breakfast|free breakfast)$/i.test(t)){sideAdd('features','Breakfast included');return false}
     var inc=t.match(/^((?:\S+\s+){0,2}\S+)\s+(?:and|&)\s+((?:\S+\s+){0,2}\S+)\s+(?:are\s+)?included$/i);if(inc&&!/[$\d]/.test(t)&&!/^(?:all|everything|entry|tax|gst)$/i.test(inc[1])){sideAdd('features',cap1(inc[1].toLowerCase())+' and '+inc[2].toLowerCase()+' included');return false}
@@ -4543,7 +4791,7 @@ function crossFill(key,text){
   var d=E.data,n=norm(text),add={types:[],cuisine:[],vibe:[],features:[]};
   if(key!=='cuisine'&&key!=='types')add.cuisine=findCuisines(text);
   if(key!=='types')add.types=findTypes(n,3).filter(function(t){return (!/^(?:Ceramic painting|Pottery)$/.test(t)||key==='features')&&!(key==='features'&&/^(?:caf[eé]|kiosk|coffee shop|snack bar)$/i.test(t))});
-  if(key!=='vibe')VOCAB_VIBE.forEach(function(v){if(v[0].test(n))add.vibe.push(v[1])});
+  // Vibe only gets words typed in the Vibe box
   if(key!=='features')add.features=findFeatures(n);
   // activities, wellness, shops and so on: no cuisine or dining vibe guessed from their words ("Turkish mosaic lamp making")
   if(/^(?:games|wellness|beauty|outdoors|stay|see|shop)$/.test(d.cat||placeColor(d))){add.cuisine=[];add.vibe=add.vibe.filter(function(v){return v!=='Group dining'})}
@@ -4654,6 +4902,8 @@ function parseTagText(key,text,noRoll){
     if(kp.length){var rr=[],otl=ot.filter(function(l){return l.trim()}),one=otl.length===1;FOOD_KEEP=1;try{rr=otl.length?parseTagText(key,otl.join('\n')+(one?'\nZqxkeep':''),noRoll):[]}finally{FOOD_KEEP=0}rr=rr.filter(function(x){return !/zqxkeep/i.test(x)});var kk=kp.map(norm);return kp.concat(rr.filter(function(x){return kk.indexOf(norm(x))<0}))}}
   if(key==='food'&&!FOOD_SHORTING){FOOD_SHORTING=1;var fr;try{fr=parseTagText(key,text,noRoll)}finally{FOOD_SHORTING=0}var fs={};return fr.map(function(f){return /[()]/.test(f)?f:foodShort(f)}).filter(function(f){var k=tagKey(f);if(fs[k])return false;fs[k]=1;return true})}
   if(key==='tips')return organiseTips(text);
+  // Vibe shows as typed: split into tags on commas / lines, tidy spacing and capitalise, but keep the words
+  if(key==='vibe'){var vm=canonMap('vibe'),vs={},vo=[];String(text||'').split(/\s*(?:[,;\n|\u00b7\u2022]|(?<!\d)\/|\/(?!\d))\s*/).forEach(function(p){p=String(p||'').replace(/^\s*(?:[-*]|\d+[.)])\s+/,'').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();if(!p)return;if(p.length>60)p=p.slice(0,61).replace(/\s+\S*$/,'');var k=norm(p),c=vm[tagKey(p)];c=c&&norm(c)===k?c:cap1(p);if(vs[k]||vo.length>=TAGS.vibe.max)return;vs[k]=1;vo.push(c)});return vo}
   var QK=[];text=String(text||'').replace(/["“”]([^"“”\n]{1,60})["“”]/g,function(_,x){QK.push(x.trim().replace(/[\/,;|+&]/g,' '));return ' \u0003'+(QK.length-1)+'\u0003 '});
   // menu headings ("Breakfast menu", "Dinner:") aren't dishes; they split the list into menus when shown
   if(key==='food')text=String(text||'').split(/\n/).filter(function(l){return !menuHead(l)}).join('\n');
@@ -4713,9 +4963,9 @@ function parseTagText(key,text,noRoll){
   });
   return out;
 }
-function paintTags(key){if(key==='types'&&E&&E.data)E.data.types=oneType(E.data.types);
+function paintTags(key){if(key==='vibe')setTimeout(paintVibePicker,0);if(key==='features')setTimeout(function(){paintTagSame('features')},0);if(key==='types'&&E&&E.data)E.data.types=oneType(E.data.types);
   var inp=$('t-'+key);if(key==='types')setTimeout(paintTypeChips,0);
-  if(document.activeElement!==inp){var rw=rawOf(key);inp.value=rw!=null?rw:E.data[key].join(tagSep(key))}
+  if(document.activeElement!==inp){var rw=rawOf(key);inp.value=rw!=null?rw:(key==='vibe'?E.data.vibe.filter(function(v){return !goodOf(v)}).join(', '):E.data[key].join(tagSep(key)))}
   if(key==='types'&&document.activeElement!==inp&&E.data.cuisine.length){var tv=inp.value,miss=E.data.cuisine.filter(function(c){return norm(tv).indexOf(norm(c))<0});if(miss.length)inp.value=miss.join(' / ')+(tv.trim()?' '+tv.trim():'')}
 }
 
@@ -4745,7 +4995,8 @@ function findCuisines(text){
 
 function setTagText(key,text){
   if(key==='tips'){LAST_ORD=null;OPEN_LATE=null;CHECK_IO=null;KITCHEN_BEFORE=null;KITCHEN_AT=null;PP_PRICE=null;TIME_FOUND=null;PRICE_ADD=[];EXTRA_ADD=[]}
-  E.data[key]=parseTagText(key,text);if(key==='tips'){var mvt={};Object.keys(MOVED_TO).forEach(function(k){mvt[k]=MOVED_TO[k]});E.lastMoved=mvt}if(key==='types')E.data.types=oneType(E.data.types);
+  if(key==='vibe'){var keepG=(E.data.vibe||[]).filter(function(v){return goodOf(v)}),pv=parseTagText('vibe',text),pk=pv.map(function(v){var g=goodOf(v);return norm(g?g[0]:v)});E.data.vibe=pv.concat(keepG.filter(function(v){var g=goodOf(v);return pk.indexOf(norm(g[0]))<0}))}else
+  E.data[key]=parseTagText(key,text);if(key==='vibe')setTimeout(paintVibePicker,0);if(key==='tips'){var mvt={};Object.keys(MOVED_TO).forEach(function(k){mvt[k]=MOVED_TO[k]});E.lastMoved=mvt}if(key==='types')E.data.types=oneType(E.data.types);
   if(key==='tips'&&TIME_FOUND&&!E.data.time){E.data.time=TIME_FOUND;var lt=$('l-time');if(lt&&document.activeElement!==lt)lt.value=TIME_FOUND}
   if(key==='tips'&&PRICE_ADD.length){var curA=rawOf('pricing');curA=curA!=null?curA:'';var lowA=norm(curA),addA=PRICE_ADD.filter(function(l){return lowA.indexOf(norm(l.replace(/\s*\$.*/,'')))<0});if(addA.length){addA=addA.filter(function(l){return !/: Free$/i.test(l)}).concat(addA.filter(function(l){return /: Free$/i.test(l)}));var npA=addA.join('\n')+(curA.trim()?'\n'+curA:'');setRaw('pricing',npA);E.data.prices=pricingFromText(npA);var peA=$('t-pricing');if(peA&&document.activeElement!==peA)peA.value=npA}}
   if(key==='tips'&&EXTRA_ADD.length){var curX=rawOf('pricing');curX=curX!=null?curX:'';var lowX=norm(curX),addX=EXTRA_ADD.filter(function(l){return lowX.indexOf(norm(l.replace(/\s*\$.*/,'')))<0});if(addX.length){var hasX=/^extras\s*:?\s*$/im.test(curX);var npX=(curX.trim()?curX.replace(/\s+$/,'')+'\n':'')+(hasX?'':(curX.trim()?'\n':'')+'Extras:\n')+addX.join('\n');setRaw('pricing',npX);E.data.prices=pricingFromText(npX);var peX=$('t-pricing');if(peX&&document.activeElement!==peX)peX.value=npX}}
@@ -5049,6 +5300,7 @@ function cafeAddSync(){var b=$('ckadd-features'),pm=$('pm-features');if(!b||!E)r
   pm.addEventListener('input',function(){if(!E)return;ckSync(key);setRaw('m'+key,pm.value);ckPush(key);cafeAddSync()});
   var sec=r.closest('.sec');(sec||r.parentNode).addEventListener('focusout',function(e){if(!E||e.target===r)return;if(sec&&e.relatedTarget&&sec.contains(e.relatedTarget))return;r.dispatchEvent(new FocusEvent('focusout',{bubbles:true}));setTimeout(function(){ckSync(key,true)},0)});
 })})();
+(function(){var pf=$('pm-features');if(pf)setupTagSuggest('features',pf.parentNode,pf)})();
 $('hoursMain').addEventListener('input',function(e){if(!E)return;setRaw('hmain',e.target.value);if(!E.hc)hcInit();hoursPush([e.target.value,hcText()].filter(function(x){return x&&x.trim()}).join('\n'))});
 // leaving the box: anything typed for another area or season moves into a card
 $('hoursMain').addEventListener('focusout',function(e){if(!E)return;if(!E.hc)hcInit();hoursPush([e.target.value,hcText()].filter(function(x){return x&&x.trim()}).join('\n'));setTimeout(function(){if(!E)return;paintHoursEd(true);paintTidy()},0)});
