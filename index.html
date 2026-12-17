@@ -790,16 +790,16 @@ var TYPE_LIST=[
   ['Spa','wellness'],['Bath house','wellness'],['Sauna','wellness'],['Massage','wellness'],['Hot springs','wellness'],
   ['Park','outdoors'],['Beach','outdoors'],['Lookout','outdoors'],['Garden','outdoors'],['Hike','outdoors'],['Waterfall','outdoors'],['Campsite','outdoors'],['Swimming hole','outdoors'],
   ['Hotel','stay'],['Airbnb','stay'],['Hostel','stay'],['Resort','stay'],
-  ['Museum','see'],['Gallery','see'],['Theatre','see'],['Landmark','see'],['Zoo','see'],['Wildlife park','see'],['Wildlife sanctuary','see'],['Aquarium','see'],['Marine park','see'],['Aviary','see'],['Reptile park','see'],['Safari park','see'],['Butterfly house','see'],['Petting zoo','see'],['Animal farm','see'],['Animal shelter','see'],['Animal rescue','see'],['Dog park','outdoors'],['Trout farm','outdoors'],['Cat cafe','cafe'],['Equestrian centre','games'],['Library','see'],
+  ['Museum','see'],['Gallery','see'],['Theatre','see'],['Landmark','see'],['Zoo','see'],['Wildlife park','see'],['Wildlife sanctuary','see'],['Aquarium','see'],['Marine park','see'],['Aviary','see'],['Reptile park','see'],['Safari park','see'],['Butterfly house','see'],['Petting zoo','see'],['Animal farm','see'],['Animal shelter','see'],['Animal rescue','see'],['Dog park','outdoors'],['Trout farm','outdoors'],['Cat café','cafe'],['Equestrian centre','games'],['Library','see'],
   ['Market','shop'],['Shop','shop'],['Bookshop','shop'],['Op shop','shop'],['Florist','shop']
 ,
   ['Fine dining','restaurant'],['Burger joint','restaurant'],['Buffet','restaurant'],['Yum cha','restaurant'],['Kebab shop','restaurant'],['Ramen bar','restaurant'],['Dumpling house','restaurant'],['Korean BBQ','restaurant'],['Hot pot','restaurant'],['Fish and chips','restaurant'],
   ['Matcha bar','cafe'],['Tea house','cafe'],
-  ['Speakeasy','bar'],['Jazz bar','bar'],['Sports bar','bar'],['Tiki bar','bar'],['Beer garden','bar'],['Sake bar','bar'],['Whisky bar','bar'],
+  ['Speakeasy','bar'],['Jazz bar','bar'],['Sports bar','bar'],['Tiki bar','bar'],['Sake bar','bar'],['Whisky bar','bar'],
   ['Taproom','pub'],['Cider house','pub'],
   ['Live music venue','club'],['Jazz club','club'],['Comedy club','club'],
   ['Axe throwing','games'],['Ping pong','games'],['Surfing lessons','games'],['Immersive show','games'],['Horse riding','games'],['Archery','games'],['Laser tag','games'],['Ice skating','games'],['Pool hall','games'],['Roller skating','games'],['Paintball','games'],['Indoor skydiving','games'],['Dance class','games'],['Trivia night','games'],['Kayaking','games'],['Drag show','games'],['VR arcade','games'],
-  ['Yoga studio','wellness'],['Pilates','wellness'],['Float tank','wellness'],['Gym','wellness'],['Bathhouse with pools','wellness'],
+  ['Yoga studio','wellness'],['Pilates','wellness'],['Float tank','wellness'],['Gym','wellness'],
   ['Brow bar','beauty'],['Lash studio','beauty'],['Tanning','beauty'],
   ['Lake','outdoors'],['River','outdoors'],['Ski field','outdoors'],['Island','outdoors'],['Bike trail','outdoors'],['Cave','outdoors'],['Botanic garden','outdoors'],['Forest','outdoors'],['Picnic spot','outdoors'],['Farm','outdoors'],
   ['Castle','see'],['Stadium','see'],['Palace','see'],['Historic site','see'],['Street art','see'],['Observatory','see'],['Lighthouse','see'],['Temple','see'],
@@ -840,7 +840,7 @@ function cleanFood(f,max,len){
   return out;
 }
 var DAY_KEYS=['mon','tue','wed','thu','fri','sat','sun'];
-function cleanTips(t){var out=[];if(Array.isArray(t))t.forEach(function(x){x=String(x).replace(/\s+/g,' ').trim().slice(0,200);if(x&&out.length<40&&out.every(function(o){return o.toLowerCase()!==x.toLowerCase()}))out.push(x)});return out}
+function cleanTips(t){var out=[];if(Array.isArray(t))t.forEach(function(x){x=String(x).replace(/\s+/g,' ').trim().slice(0,200);if(/^set menu only$/i.test(x))x='No à la carte';if(x&&out.length<40&&out.every(function(o){return o.toLowerCase()!==x.toLowerCase()}))out.push(x)});return out}
 function cleanDays(o){var r={};DAY_KEYS.forEach(function(d){r[d]=o&&o[d]?String(o[d]).slice(0,300):''});return r}
 function typesFromOld(x){
   var n=String(x.name||'').toLowerCase(),f=(Array.isArray(x.food)?x.food:[]).join(' ').toLowerCase(),c=x.cat;
@@ -1103,6 +1103,7 @@ function clean0(id,x){
   var lat=Number(x.lat),lng=Number(x.lng);
   if(!isFinite(lat)||!isFinite(lng))return null;
   var types=oneType(Array.isArray(x.types)?cleanFood(x.types,6):typesFromOld(x));
+  types=types.map(function(t){return {'bathhouse with pools':'Bath house','cat cafe':'Cat café','beer garden':'Bar'}[norm(t)]||t});
   var o={id:id,name:String(x.name||''),types:types,cat:types.length?typeColor(types[0]):'other',
     price:Math.max(0,Math.min(4,Math.round(Number(x.price)||0))),photos:cleanPhotos(x.photos),menus:cleanMenus(x.menus),events:cleanEvents(x.events),dealc:cleanCards(x.dealc),evc:cleanCards(x.evc),setc:cleanSetCards(x.setc),desc:typeof x.desc==='string'?x.desc.slice(0,240):'',prices:cleanPrices(x.prices),food:x.fsrc==='menu'?cleanFood(x.food,20):[],cuisine:cleanFood(x.cuisine,12),vibe:cleanFood(x.vibe,12,60),features:cleanFood(x.features,20,140).map(function(f){return /^booths?$/i.test(f)?'Booth seating':f}),time:String(x.time||'').slice(0,40),tips:cleanTips(x.tips),
     url:String(x.url||''),book:String(x.book||''),menu:firstMenuLink(cleanMLinks(x.mlinks,x.menu,x.mlk)),mlinks:cleanMLinks(x.mlinks,x.menu,x.mlk),editedAt:Number(x.editedAt)||0,phone:String(x.phone||''),raw:(function(r){if(x.fsrc!=='menu')delete r.food;return r})(cleanRaw(x.raw)),hours:cleanDays(x.hours),kitchen:cleanDays(x.kitchen),ohours:cleanOHours(x.ohours),deals:cleanDays(x.deals),
@@ -1739,10 +1740,10 @@ var TAGS={
   food:{label:'Dishes & drinks',max:40,len:48,eatOnly:true,sugN:12,ph:'What to eat and drink',
     sug:['Cocktails','Wine','Beer','Coffee','Dumplings','Burgers','Pizza','Pasta','Seafood','Oysters','Sushi','Ramen','Tacos','Steak','Dessert','Crepes','Brunch','Gelato']},
   vibe:{label:'Vibe',max:12,eatOnly:false,sugN:20,ph:'What\u2019s it like?',
-    sug:['Relaxed','Cosy','Lively','Romantic','Fancy','Quiet','Loud','Busy','Dimly lit','Bright','Retro','Hidden gem','Views','Outdoor','Late night','Hands-on']},
+    sug:['Low-key','Cosy','Lively','Intimate','Classy','Quiet','Crowded','Moody','Bright','Retro','Rustic','Minimal','Grand','Hidden','Scenic','Outdoor','Interactive']},
   features:{label:'Features',max:20,len:120,eatOnly:false,sugN:12,ph:'What do they have?',sug:['Outdoor seating','Booth seating','Bar seating','Private rooms','Live music','DJs','Dance floor','Karaoke','Pool tables','Arcade games','Board games','Darts','Table tennis','Rooftop','Open kitchen','Fireplace','Fire pit','Free Wi-Fi','Power outlets','Dog friendly','Kids menu','BYO','Licensed bar','Set menus','Massages','Facials','Body treatments','Cold plunges','Saunas','Steam rooms','Hot tub','Gym','Picnic area','BBQs','Shop']},
   tips:{label:'Good to know',max:40,eatOnly:false,sugN:8,ph:'Write anything useful',len:200,
-    sug:['BYO','Cash only','Card only','Bookings recommended','Walk-ins only','Queue early','Kid friendly','Dog friendly','Wheelchair accessible','Vegan options','Gluten free options','Vegetarian options','Free wifi','Free parking','Kitchen closes early','Open late','Happy hour','Minimum spend','Set menu only','Cakeage fee']}
+    sug:['No à la carte','BYO','Cash only','Card only','Bookings recommended','Walk-ins only','Queue early','Dog friendly','Wheelchair accessible','Vegan options','Gluten free options','Vegetarian options','Free parking','Kitchen closes early','Happy hour','Minimum spend','Cakeage fee']}
 };
 var TAG_KEYS=['types','cuisine','food','vibe','features','tips'];
 // Search only: "dessert" finds places with desserts on the menu, "delivery" finds places that deliver
@@ -1831,10 +1832,9 @@ function searchParts(q){
   return {rest:t,price:price,late:late};
 }
 // closes at 11pm or later (or after midnight) on one of the days
-// Features say "Open late" when the hours go to 11pm or later on any day
 function is24(h){return /\b24\s*(?:hours|hrs|h|\/7)\b|\b24-hour|\bopen all day and night|\bround the clock|\b12\s*(?::00)?\s*am\s*(?:–|-|to)\s*12\s*(?::00)?\s*am\b|\b00:00\s*(?:–|-|to)\s*(?:24:00|00:00|23:59)\b|\bmidnight\s*(?:–|-|to)\s*midnight\b/i.test(String(h||''))}
 function feat24(d){var on=[];DAYS.forEach(function(x,i){if(is24((d.hours||{})[x]))on.push(i)});if(!on.length)return [];if((d.features||[]).some(function(f){return /\b24\s*(?:hours|hrs|\/7)|24-hour/i.test(f)}))return [];return [on.length===7?'Open 24 hours':'Open 24 hours ('+dayWords(on)+')']}
-function lateFeat(d){var f24=feat24(d);if(f24.length)return f24;return lateOn(d,DAYS)&&!(d.features||[]).some(function(f){return /\b(?:open late|late night|till late|until late)\b/i.test(f)})?['Open late']:[]}
+function lateFeat(d){return feat24(d)}
 function lateOn(p,days){return days.some(function(x){var h=String((p.hours||{})[x]||'').trim();if(!h||/closed/i.test(h))return false;var m=h.match(/(?:–|-|until|till|to)\s*([^–-]+)$/i);if(!m)return false;var e=hm(m[1],'pm');if(e==null)return false;return e>=23*60||e<=5*60})}
 function visiblePlaces(){
   var sp=searchParts(S.q),toks=norm(sp.rest).split(/\s+/).filter(Boolean),dq=dealQuery(sp.rest);
@@ -3800,7 +3800,7 @@ var TIP_RULES=[
   ['Kid friendly',/kid[- ]friendly|kids welcome|family[- ]friendly|(?:great|good|perfect|ideal) for (?:families|kids)/i],['High chairs',/high ?chairs?/i],['Kids menu',/kids?['’]?\s*menu|children['’]?s menu/i],['No dogs',/no dogs|dogs? not (?:allowed|permitted)|not dog[- ]friendly/i],['Dog friendly',/dog[- ]friendly|dogs welcome|pet[- ]friendly/i],
   ['Wheelchair accessible',/wheelchair|step[- ]free/i],['Vegan options',/vegan/i],['Vegetarian options',/vegetarian|veggie options/i],
   ['Gluten free options',/gluten[- ]free|\bgf\b|coeliac|celiac/i],['Free Wi-Fi',/wi-?fi/i],['Free parking',/free parking|free (?:car ?park|on-?site parking)/i],['Street parking',/street parking|parking on the street/i],['Parking',/parking (?:available|on site|out the back|at the back|behind)|(?<!free\s)on-?site parking|car ?park (?:available|on site|out the back)/i],['Chef’s counter',/chef['’]?s counter|counter seat(?:s|ing)?|kitchen counter seat/i],['Open kitchen',/open kitchen/i],['Wood-fired grill',/wood[- ]fired (?:grill|oven|hearth)|charcoal grill|open fire (?:grill|cooking)/i],['Recliner seats',/recliners?(?: seats?)?|reclining seats/i],['Licensed bar',/\bbar (?:inside|on ?site|in the venue)|fully licensed|licensed bar/i],['Takeaway',/take ?away|takeout|take-out|pick-?up orders?|order online for pick-?up|order ahead for pick-?up/i],['Group friendly',/(?:great|good|perfect|ideal) for (?:large )?groups|groups welcome|group[- ]friendly|large groups(?![^.]*\b(?:must|required|have to|need to|banquet|set menu))/i],['City views',/city views?|views? (?:of|over|across) the city|skyline views?/i],['River views',/river views?|overlooks? the river|views? (?:of|over) the river/i],['Ocean views',/ocean views?|sea views?|bay views?|views? (?:of|over) the (?:ocean|sea|bay)/i],
-  ['Kitchen closes early',/kitchen closes early/i],['Happy hour',/happy hour/i],['Minimum spend',/min(?:imum)? spend/i],['Set menu only',/set menu only|degustation only/i],
+  ['Kitchen closes early',/kitchen closes early/i],['Happy hour',/happy hour/i],['Minimum spend',/min(?:imum)? spend/i],['No à la carte',/set menu only|degustation only|tasting menu only|no [aà] la carte/i],
   ['Corkage fee',/corkage/i],['Cakeage fee',/cakeage/i]
 ];
 function wc(t){return t.trim().split(/\s+/).filter(Boolean).length}
@@ -4002,22 +4002,23 @@ function toggleGood(label){if(!E)return;if(!$('vibePick')){var l0=E.data.vibe||[
   setRaw('vibe',nt);if(ta)ta.value=nt;setTagText('vibe',nt);if(on)E.data.vibe=E.data.vibe.filter(function(v){return norm(v)!==norm(label)});else if(E.data.vibe.map(norm).indexOf(norm(label))<0)E.data.vibe=E.data.vibe.concat([label]);paintTags('vibe');paintView();touched()}
 // Vibe: suggest one wording for things that mean the same ("low lit" -> Dimly lit), preferring the wording your other places already use
 var VIBE_SYN=[
-  ['Relaxed',/\brelax(?:ed|ing)?\b|\bchill(?:ed|y)?\b|laid[- ]back|\bcasual\b|easy[- ]?going|low[- ]key|unpretentious|\bmellow\b/],
-  ['Cosy',/\bcos[yi]\b|\bcozy\b|intimate|\bsnug\b|\bhom(?:e)?y\b|homely/],
-  ['Lively',/lively|buzz(?:y|ing)?\b|energetic|vibrant|bustling|high[- ]energy|\bfun\b|upbeat/],
-  ['Romantic',/romantic|romance|\bdreamy\b|candlelit dinner/],
-  ['Fancy',/fancy|upscale|elegant|fine[- ]dining|classy|luxur|high[- ]end|posh|swanky|upmarket/],
+  ['Low-key',/\brelax(?:ed|ing)?\b|\bchill(?:ed|y)?\b|laid[- ]back|\bcasual\b|easy[- ]?going|low[- ]key|unpretentious|\bmellow\b/],
+  ['Cosy',/\bcos[yi]\b|\bcozy\b|\bsnug\b|\bhom(?:e)?y\b|homely/],
+  ['Lively',/lively|buzz(?:y|ing)?\b|energetic|vibrant|bustling|high[- ]energy|\bfun\b|upbeat|\bloud\b|\bnoisy\b|\browdy\b|\brauc/],
+  ['Intimate',/intimate|romantic|romance|\bdreamy\b|candlelit dinner/],
+  ['Classy',/classy|fancy|upscale|elegant|fine[- ]dining|luxur|high[- ]end|posh|swanky|upmarket/],
   ['Quiet',/\bquiet\b|\bcalm\b|peaceful|tranquil|serene|hushed|\bsilent\b|low[- ]noise/],
-  ['Loud',/\bloud\b|\bnoisy\b|\browdy\b|\brauc/],
-  ['Busy',/\bbusy\b|\bpacked\b|crowded|always full|\bheaving\b|queues?\b|lines? out/],
-  ['Dimly lit',/\bdim(?:ly)?\b|\bdimmed\b|low[- ]?lit|low[- ]light|candle[- ]?lit|moody|dark inside|\bunlit\b|mood lighting/],
+  ['Crowded',/crowded|\bbusy\b|\bpacked\b|always full|\bheaving\b|queues?\b|lines? out/],
+  ['Moody',/moody|\bdim(?:ly)?\b|\bdimmed\b|low[- ]?lit|low[- ]light|candle[- ]?lit|dark inside|\bunlit\b|mood lighting/],
   ['Bright',/\bbright\b|\bairy\b|light[- ]filled|natural light|\bsunny\b|sun[- ]?lit|well[- ]lit|big windows/],
-  ['Retro',/retro|vintage|old[- ]school|nostalgi|throwback|diner[- ]style|\bclassic\b|\b(?:19)?[5-9]0s\b|'[5-9]0s|fifties|sixties|seventies|eighties|nineties/],
-  ['Hidden gem',/hidden|\bsecret\b|speakeasy|laneway|tucked away|off the beaten/],
-  ['Views',/\bviews?\b|waterfront|overlook|panoram|scenic|lookout|skyline|sunset/],
+  ['Retro',/retro|vintage|old[- ]school|nostalgi|throwback|diner[- ]style|\bclassic\b|\b(?:19)?[5-9]0s\b|fifties|sixties|seventies|eighties|nineties/],
+  ['Hidden',/hidden|\bsecret\b|speakeasy|laneway|tucked away|off the beaten/],
+  ['Rustic',/rustic|farmhouse|country (?:feel|pub|style)|\btimber\b|barn/],
+  ['Minimal',/minimal|\bsleek\b|scandi|\bclean lines\b|pared[- ]back|understated/],
+  ['Grand',/\bgrand\b|high ceilings?|chandelier|opulent|ornate|palatial|heritage building|old bank/],
+  ['Scenic',/scenic|\bviews?\b|waterfront|overlook|panoram|lookout|skyline|sunset/],
   ['Outdoor',/outdoor|outside|courtyard|beer garden|al ?fresco|terrace|patio|\bgarden\b|sidewalk|balcony|open[- ]air|rooftop seat/],
-  ['Late night',/late[- ]night|open late|till late|until late|after dark|after midnight|\bmidnight\b/],
-  ['Hands-on',/hands[- ]?on|interactive|workshop|\bdiy\b|make your own|\bclass(?:es)?\b|\bbuild(?:ing)?\b|\bcraft(?:s|ing|y)?\b|cook your own|cook it yourself/]
+  ['Interactive',/interactive|hands[- ]?on|workshop|\bdiy\b|make your own|\bclass(?:es)?\b|\bbuild(?:ing)?\b|\bcraft(?:s|ing|y)?\b|cook your own|cook it yourself/]
 ];
 function vibeAllGroups(){return VIBE_SYN}
 function vibeGroups(t){var n=norm(t),out=[];vibeAllGroups().forEach(function(g){if(g[1].test(n)&&out.indexOf(g[0])<0)out.push(g[0])});return out}
@@ -4245,12 +4246,9 @@ function missList(d){var out=[],tv=d.types||[],food=tv.length&&hasFood(tv);
 function hasGroup(key,list,g){return (list||[]).some(function(v){return norm(v)===norm(g)||tagGroups(key,v).indexOf(g)>=0})}
 function clashList(d){var out=[],vb=d.vibe||[],ft=d.features||[];
   function v(g){return hasGroup('vibe',vb,g)}function f(g){return hasGroup('features',ft,g)}
-  if(v('Late night')){var hh=d.hours||{},ends=[];DAYS.forEach(function(x){dayRanges(hh[x]).forEach(function(r){ends.push(r[1])})});
-    if(ends.length&&Math.max.apply(null,ends)<=22*60){var m=Math.max.apply(null,ends),h=Math.floor(m/60)%24,mm=m%60;out.push('Late night is in Vibe, but it closes by '+((h%12)||12)+(mm?':'+(mm<10?'0':'')+mm:'')+(h<12?'am':'pm')+' every day')}}
-  if(v('Quiet')&&v('Loud'))out.push('Quiet and Loud are both in Vibe');
-  if(v('Dimly lit')&&v('Bright'))out.push('Dimly lit and Bright are both in Vibe');
-  if(v('Relaxed')&&v('Busy')&&v('Loud'))out.push('Relaxed, but also Busy and Loud');
-  if(v('Fancy')&&d.price===1)out.push('Fancy is in Vibe, but the price is $');
+  if(v('Quiet')&&v('Lively'))out.push('Quiet and Lively are both in Vibe');
+  if(v('Moody')&&v('Bright'))out.push('Moody and Bright are both in Vibe');
+  if(v('Classy')&&d.price===1)out.push('Classy is in Vibe, but the price is $');
   if(f('BYO')&&f('Licensed bar'))out.push('BYO and Licensed bar are both in Features. Is that right?');
   return out}
 function missJump(id){var t=$(id);if(!t)return;if(!t.offsetParent&&$('moreInfo')&&!$('moreInfo').hidden)$('moreInfo').click();
@@ -4392,6 +4390,7 @@ function featMerge(name,det){if(!E||!E.data)return;var d=E.data,f=d.features||[]
   var nw=name+(dets.length?' ('+dets.join(', ')+')':'');if(nw===old)return;d.features=f.slice();d.features[i]=nw;var rw=rawOf('features');if(rw!=null)setRaw('features',rw.indexOf(old)>=0?rw.replace(old,nw):(rw.trim()?rw.replace(/\s+$/,'')+', ':'')+nw);try{paintTags('features')}catch(e){}}
 // "Pool closes at 9pm" -> Other hours: Pool
 function ohAdd(line){SIDE_N++;if(!E||!E.data)return;var rw=rawOf('ohours'),cur=rw!=null?rw:fmtOHours(E.data.ohours);if(norm(cur).indexOf(norm(line))>=0)return;var nv=(cur.trim()?cur.replace(/\s+$/,'')+'\n':'')+line;setRaw('ohours',nv);E.data.ohours=parseOHours(nv)}
+function goodAdd(label){SIDE_N++;SIDE_LAST='vibe';if(!E||!E.data)return;if(!(E.data.vibe||[]).some(function(v){var g=goodOf(v);return g&&g[0]===label})){E.data.vibe=(E.data.vibe||[]).concat([label]);try{paintGood(E.data)}catch(e){}}}
 function sideAdd(key,label){SIDE_N++;SIDE_LAST=key;if(!E||!E.data)return;var d=E.data;if((d[key]||[]).map(norm).indexOf(norm(label))>=0)return;d[key]=(d[key]||[]).concat([label]);
   var rw=rawOf(key);if(rw!=null&&norm(rw).indexOf(norm(label))<0)setRaw(key,(rw.trim()?rw.replace(/\s+$/,'')+', ':'')+label);try{paintTags(key)}catch(e){}}
 // common spelling slips fixed while tidying ("avaliable" -> "available")
@@ -4511,7 +4510,7 @@ function organiseTips(text){
     var ftw=sn0.match(/^(food trucks?|live music|djs?|markets?|pop-?ups?|live sport)\s+(?:on\s+|every\s+)?(weekends|weekdays|weeknights|(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*(?:\s*(?:,|and|&)\s*(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*)*)$/i);
     if(ftw){var fd2=/^week/i.test(ftw[2])?ftw[2].toLowerCase():(ftw[2].match(/\b(mon|tue|wed|thu|fri|sat|sun)/gi)||[]).map(function(x){return DLW[x.toLowerCase()]}).join(', ');sideAdd('features',cap1(ftw[1].toLowerCase().replace(/^djs?$/,'DJs').replace(/^dj/,'DJ'))+' ('+fd2+')');return}
     // "Kid friendly until 6pm" -> Features: Kid friendly (until 6pm)
-    var kfu=sn0.match(/^(kids?|family|families|child(?:ren)?)(?:[- ]friendly|\s+(?:are\s+)?(?:welcome|allowed))\s+(until|till|before|after|from)\s+(\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm))$/i);if(kfu){sideAdd('features',(/^famil/i.test(kfu[1])?'Family':'Kid')+' friendly ('+kfu[2].toLowerCase().replace('till','until')+' '+kfu[3].replace(/\s+/g,'').toLowerCase()+')');return}
+    var kfu=sn0.match(/^(kids?|family|families|child(?:ren)?)(?:[- ]friendly|\s+(?:are\s+)?(?:welcome|allowed))\s+(until|till|before|after|from)\s+(\d{1,2}(?:[:.]\d\d)?\s*(?:am|pm))$/i);if(kfu){goodAdd('Family friendly');add('Kids '+kfu[2].toLowerCase().replace('till','until')+' '+kfu[3].replace(/\s+/g,'').toLowerCase(),true);return}
     // "Fires allowed in fire pits except on fire ban days" -> Need to know: No fires on fire ban days; Features: Fire pits
     var fbd=sn0.match(/^(?:camp)?fires? (?:are\s+|is\s+)?(?:allowed|permitted|ok|okay)\s+(?:in\s+(?:the\s+)?(fire pits?|fire rings?|bbqs?|fireplaces?)\s+)?(?:except|but not|not)\s+(?:on\s+|during\s+)?(?:total\s+)?fire ban(?: days)?$/i);if(fbd){if(fbd[1])sideAdd('features',cap1(fbd[1].toLowerCase().replace(/s$/,''))+'s');add('No fires on fire ban days',true);return}
     // "Bags must go in the cloakroom" -> Need to know: Large bags must be checked style
@@ -4524,7 +4523,7 @@ function organiseTips(text){
     var cfw=sn0.match(/^(?:there'?s\s+|there is\s+|has\s+|with\s+)?(?:an?\s+|the\s+|our\s+)?(?:on-?site\s+)?(caf[eé]|kiosk)\s+(?:with|serves|serving|has|offers|offering|sells|selling)\s+(.+)$/i);
     if(cfw&&!/\$\s?\d|\d\s*(?:am|pm)/i.test(cfw[2])&&!(E&&E.data&&(E.data.types||[]).some(function(t){return typeColor(t)==='cafe'}))){var cdt=cfw[2].replace(/[,;\s]+$/,'').replace(/^(?:an?\s+)?(?:wide\s+|great\s+|good\s+|big\s+)?(?:variety|range|selection|mix)\s+of\s+/i,'').replace(/\s+(?:including|incl\.?|such as|like)\s+/ig,', ').replace(/\bfoods\b/ig,'food').replace(/[.!]+$/,'').toLowerCase();featMerge(cap1(cfw[1].toLowerCase().replace('café','cafe')),cdt);return}
     // "Pram friendly" / "Lessons for all levels" / "Women-only area upstairs" -> Features
-    var pfr=sn0.match(/^(pram|stroller|baby|family|kid|dog|pet)[- ](?:friendly|accessible)$/i);if(pfr){sideAdd('features',cap1(sn0.toLowerCase()));return}
+    var pfr=sn0.match(/^(pram|stroller|baby|family|kids?|dog|pet)[- ](?:friendly|accessible)$/i);if(pfr){if(/^(?:family|kids?)$/i.test(pfr[1])){goodAdd('Family friendly');return}sideAdd('features',cap1(sn0.toLowerCase()));return}
     var lsn=sn0.match(/^(lessons|classes|courses)\s+for\s+(all\s+(?:levels|ages|abilities))$/i);if(lsn){sideAdd('features',cap1(lsn[1].toLowerCase())+' ('+lsn[2].toLowerCase()+')');return}
     var wom=sn0.match(/^(women|ladies|female|men|adults|kids)[- ]only\s+(area|section|room|gym|space|zone)(?:\s+(upstairs|downstairs|on level \d+|on the [a-z]+ floor))?$/i);if(wom){sideAdd('features',cap1(wom[1].toLowerCase())+'-only '+wom[2].toLowerCase()+(wom[3]?' ('+wom[3].toLowerCase().replace(/^on /,'')+')':''));return}
     // "Parking fills by 9am on weekends, take the shuttle from the village" -> parking row
@@ -4714,12 +4713,12 @@ function organiseTips(text){
   });
   chk();
   // notes that belong in other sections
-  var TIP_MOVE=[['features',/^(?:Chef’s counter|Open kitchen|Wood-fired grill|Recliner seats|Licensed bar|Dog friendly|Kid friendly|High chairs|Kids menu|Free Wi-Fi|Takeaway)$/]];
+  var TIP_MOVE=[['features',/^(?:Chef’s counter|Open kitchen|Wood-fired grill|Recliner seats|Licensed bar|Dog friendly|High chairs|Kids menu|Free Wi-Fi|Takeaway)$/],['good',/^Kid friendly$/]];
   var oi=-1,keepSrc=[],gone={};out=out.filter(function(t){oi++;var s0=SIDE_N,kp=(function(){if(mvKept(t)||(src[oi]&&mvKept(src[oi])))return true;
     var lbl=t;TIP_RULES.forEach(function(r){if(lbl===t&&r[1].test(t))lbl=r[0]});
     var pr=t.match(/\bprivate (?:dining )?room\b(?:\s+(?:for|seats?|fits?|holds?)\s+(?:up to\s+)?(\d+))?/i);
     if(pr){sideAdd('features','Private room'+(pr[1]?' for '+pr[1]:''));return false}
-    for(var i=0;i<TIP_MOVE.length;i++)if(TIP_MOVE[i][1].test(lbl)){sideAdd(TIP_MOVE[i][0],lbl);return false}
+    for(var i=0;i<TIP_MOVE.length;i++)if(TIP_MOVE[i][1].test(lbl)){if(TIP_MOVE[i][0]==='good'){goodAdd('Family friendly');return false}sideAdd(TIP_MOVE[i][0],lbl);return false}
     if(/^(?:breakfast (?:is )?included|includes? breakfast|complimentary breakfast|free breakfast)$/i.test(t)){sideAdd('features','Breakfast included');return false}
     var inc=t.match(/^((?:\S+\s+){0,2}\S+)\s+(?:and|&)\s+((?:\S+\s+){0,2}\S+)\s+(?:are\s+)?included$/i);if(inc&&!/[$\d]/.test(t)&&!/^(?:all|everything|entry|tax|gst)$/i.test(inc[1])){sideAdd('features',cap1(inc[1].toLowerCase())+' and '+inc[2].toLowerCase()+' included');return false}
     var pv=t.match(/^(.{2,50}?)\s+(?:are\s+|is\s+)?(provided|supplied)$/i);if(pv&&!/\$/.test(t)){sideAdd('features',cap1(pv[1].toLowerCase())+' provided');return false}
@@ -4835,7 +4834,7 @@ function crossFill(key,text){
   if(key!=='cuisine'&&key!=='types')add.cuisine=findCuisines(text);
   if(key!=='types')add.types=findTypes(n,3).filter(function(t){return (!/^(?:Ceramic painting|Pottery)$/.test(t)||key==='features')&&!(key==='features'&&/^(?:caf[eé]|kiosk|coffee shop|snack bar)$/i.test(t))});
   // Vibe only gets words typed in the Vibe box
-  if(key!=='features')add.features=findFeatures(n);
+  if(key!=='features')add.features=findFeatures(n).filter(function(f){return !/^(?:kid|family) friendly/i.test(f)});
   // activities, wellness, shops and so on: no cuisine or dining vibe guessed from their words ("Turkish mosaic lamp making")
   if(/^(?:games|wellness|beauty|outdoors|stay|see|shop)$/.test(d.cat||placeColor(d))){add.cuisine=[];add.vibe=add.vibe.filter(function(v){return v!=='Group dining'})}
   // vibes guessed from Features are asked about first, never added on their own
@@ -4944,7 +4943,7 @@ function parseTagText(key,text,noRoll){
   if(key==='food'&&!FOOD_KEEP&&E&&(E.data.dishes||[]).length){var dn=E.data.dishes.map(function(d){return norm(d.n)}),kp=[],ot=[];String(text||'').split('\n').forEach(function(l){var t=l.replace(/^\s*(?:[-*\u2022\u00b7]|\d+[.)])\s+/,'').trim();if(t&&dn.indexOf(norm(t))>=0){if(kp.map(norm).indexOf(norm(t))<0)kp.push(t)}else ot.push(l)});var lk=function(x){return norm(String(x).replace(/\s*&\s*/g,' and '))},kl=kp.map(lk);ot=ot.filter(function(l){return kl.indexOf(lk(l.replace(/^\s*(?:[-*\u2022\u00b7]|\d+[.)])\s+/,'')))<0});
     if(kp.length){var rr=[],otl=ot.filter(function(l){return l.trim()}),one=otl.length===1;FOOD_KEEP=1;try{rr=otl.length?parseTagText(key,otl.join('\n')+(one?'\nZqxkeep':''),noRoll):[]}finally{FOOD_KEEP=0}rr=rr.filter(function(x){return !/zqxkeep/i.test(x)});var kk=kp.map(norm);return kp.concat(rr.filter(function(x){return kk.indexOf(norm(x))<0}))}}
   if(key==='food'&&!FOOD_SHORTING){FOOD_SHORTING=1;var fr;try{fr=parseTagText(key,text,noRoll)}finally{FOOD_SHORTING=0}var fs={};return fr.map(function(f){return /[()]/.test(f)?f:foodShort(f)}).filter(function(f){var k=tagKey(f);if(fs[k])return false;fs[k]=1;return true})}
-  if(key==='tips')return organiseTips(text);
+  if(key==='tips')return organiseTips(text).map(function(t){return /^(?:set menu only|degustation only|tasting menu only|no [aà] la carte)$/i.test(t)?'No à la carte':t}).filter(function(t,i,a){return a.indexOf(t)===i});
   // Vibe shows as typed: split into tags on commas / lines, tidy spacing and capitalise, but keep the words
   if(key==='vibe'){var vm=canonMap('vibe'),vs={},vo=[];String(text||'').split(/\s*(?:[,;\n|\u00b7\u2022]|(?<!\d)\/|\/(?!\d))\s*/).forEach(function(p){p=String(p||'').replace(/^\s*(?:[-*]|\d+[.)])\s+/,'').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();if(!p)return;if(p.length>60)p=p.slice(0,61).replace(/\s+\S*$/,'');var k=norm(p),c=vm[tagKey(p)];c=c&&norm(c)===k?c:cap1(p);if(vs[k]||vo.length>=TAGS.vibe.max)return;vs[k]=1;vo.push(c)});return vo}
   var QK=[];text=String(text||'').replace(/["“”]([^"“”\n]{1,60})["“”]/g,function(_,x){QK.push(x.trim().replace(/[\/,;|+&]/g,' '));return ' \u0003'+(QK.length-1)+'\u0003 '});
@@ -5740,7 +5739,7 @@ var TYPE_RULES=[
   ['Marine park',/marine park|sea ?world/],
   ['Butterfly house',/butterfl(?:y|ies) (?:house|garden|sanctuary|enclosure)/],
   ['Animal farm',/animal farm|farm animals/],
-  ['Cat cafe',/cat caf[eé]/],
+  ['Cat café',/cat caf[eé]/],
   ['Dog park',/dog park|off[- ]leash (?:park|area)/],
   ['Animal shelter',/animal shelter|rspca|pet shelter|dogs'? home|cats'? home/],
   ['Animal rescue',/animal rescue|wildlife rescue|rescue centre/],
@@ -5775,7 +5774,6 @@ var TYPE_RULES=[
   ['Jazz bar',/jazz bar/],
   ['Sports bar',/sports bar/],
   ['Tiki bar',/\btiki\b/],
-  ['Beer garden',/beer garden/],
   ['Sake bar',/sake bar/],
   ['Whisky bar',/whiske?y bar/],
   ['Taproom',/taproom|tap room/],
@@ -5804,7 +5802,7 @@ var TYPE_RULES=[
   ['Pilates',/pilates|reformer class/],
   ['Float tank',/float (?:tank|pod|centre|center|therapy)|floatation/],
   ['Gym',/\bgym\b|fitness (?:centre|center|club)/],
-  ['Bathhouse with pools',/bath ?house with (?:mineral |hot |thermal )?pools|bathing pools/],
+  ['Bath house',/bath ?house with (?:mineral |hot |thermal )?pools|bathing pools/],
   ['Brow bar',/brow bar|brow studio/],
   ['Lash studio',/lash (?:bar|studio|extensions?)/],
   ['Tanning',/spray tan|tanning/],
@@ -5847,7 +5845,7 @@ function findTypes(text,limit){
   var out=[];hits.forEach(function(h){if(out.indexOf(h[1])<0)out.push(h[1])});
   if(out.indexOf('Club')>=0&&out.indexOf('Theatre')>=0&&/comedy club/.test(text))out.splice(out.indexOf('Club'),1);
   // a specific type replaces its general one ("wine bar" -> Wine bar, not also Bar)
-  [['Restaurant',['Fine dining','Burger joint','Buffet','Yum cha','Kebab shop','Ramen bar','Dumpling house','Korean BBQ','Hot pot','Fish and chips']],['Club',['Jazz club','Comedy club','Gym','Live music venue']],['Market',['Night market','Supermarket','Asian grocer']],['Garden',['Botanic garden']],['Hike',['Bike trail','Horse riding']],['Arcade',['VR arcade']],['Brewery',['Taproom']],['Cocktail bar',['Speakeasy']],['Resort',['Ski field']],['Landmark',['Temple','Castle','Palace','Lighthouse','Historic site']],['Beauty salon',['Brow bar','Lash studio','Tanning']],['Supermarket',['Asian grocer']],['Shop',['Kebab shop','Toy shop','Bottle shop','Antique shop','Record store','Fish and chips','Plant nursery','Homewares','Stationery']],['Bath house',['Bathhouse with pools']],['Theatre',['Immersive show','Comedy club']],
+  [['Restaurant',['Fine dining','Burger joint','Buffet','Yum cha','Kebab shop','Ramen bar','Dumpling house','Korean BBQ','Hot pot','Fish and chips']],['Club',['Jazz club','Comedy club','Gym','Live music venue']],['Market',['Night market','Supermarket','Asian grocer']],['Garden',['Botanic garden']],['Hike',['Bike trail','Horse riding']],['Arcade',['VR arcade']],['Brewery',['Taproom']],['Cocktail bar',['Speakeasy']],['Resort',['Ski field']],['Landmark',['Temple','Castle','Palace','Lighthouse','Historic site']],['Beauty salon',['Brow bar','Lash studio','Tanning']],['Supermarket',['Asian grocer']],['Shop',['Kebab shop','Toy shop','Bottle shop','Antique shop','Record store','Fish and chips','Plant nursery','Homewares','Stationery']],['Theatre',['Immersive show','Comedy club']],
   ['Bar',['Speakeasy','Jazz bar','Sports bar','Tiki bar','Sake bar','Whisky bar','Ramen bar','Matcha bar','Brow bar','Live music venue','Nail salon','Beauty salon','Wine bar','Cocktail bar','Rooftop bar','Juice bar','Dessert bar','Donut shop','Crêperie','Cake shop','Chocolatier','Waffles','Churros','Frozen yoghurt','Soft serve','Bingsu','Mochi','Macarons','Cookies','Ice cream','Gelato','Bubble tea']],['Café',['Matcha bar','Tea house','Board game café','Dessert bar','Donut shop','Crêperie','Cake shop','Chocolatier','Waffles','Churros','Frozen yoghurt','Soft serve','Bingsu','Mochi','Macarons','Cookies','Ice cream','Gelato','Bubble tea']],['Shop',['Barber','Hair salon','Bookshop','Op shop','Florist','Dessert bar','Donut shop','Crêperie','Cake shop','Chocolatier','Waffles','Churros','Frozen yoghurt','Soft serve','Bingsu','Mochi','Macarons','Cookies','Ice cream','Gelato','Bubble tea']],['Dessert',['Ice cream','Gelato','Dessert bar','Donut shop','Crêperie','Cake shop','Chocolatier','Waffles','Churros','Frozen yoghurt','Soft serve','Bingsu','Mochi','Macarons','Cookies']],['Pub',['Brewery']],['Hotel',['Hostel','Resort']],['Bath house',['Hot springs']],['Bakery',['Bakery café']],['Café',['Bakery café']],['DIY',['Ceramic painting','Pottery','Candle making','Cooking class','Terrarium workshop','Jewellery making','Paint and sip','Glass blowing','Perfume making','Woodworking']]].forEach(function(g){if(out.indexOf(g[0])>=0&&g[1].some(function(x){return out.indexOf(x)>=0}))out.splice(out.indexOf(g[0]),1)});
   // "gelato shop", "mochi bar", "ice cream parlour" -> that kind of dessert place
   var dm=String(text).match(/\b(gelato|ice cream|mochi|cookie|churro|macaron|waffle|bingsu|soft serve|frozen yog(?:h)?urt|crepe|crêpe|pudding|cheesecake|taiyaki)s?\s+(shop|bar|parlou?r|store|house|café|cafe|kiosk|truck|stand)\b/i);
