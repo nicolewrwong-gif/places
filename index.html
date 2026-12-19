@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}details.pastechk{margin:0 0 10px}details.pastechk>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--accent);padding:4px 0}.fixsheet.pastesheet textarea{min-height:min(52vh,460px)}
+#form textarea.ro,#form input.ro{cursor:pointer;caret-color:transparent}#form textarea.ro:focus,#form input.ro:focus{outline:2px solid var(--accent);outline-offset:1px}
+</style>
 <title>Place Pins</title>
 <script>try{var t=localStorage.getItem('place-pins:theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -181,7 +183,7 @@ ul.places{list-style:none;margin:0;padding:0}
 #listView{position:relative}@media (max-width:820px){.selbar{position:fixed;left:0;right:0;bottom:0;z-index:150}#listView.selmode{padding-bottom:110px}}
 .fixsheet.cmpsheet{max-width:760px}.cmphd{display:flex;justify-content:space-between;align-items:center}.cmpwrap{overflow-x:auto;margin:0 -4px}.cmptbl{border-collapse:collapse;width:100%;font-size:13px;min-width:max-content}.cmptbl th,.cmptbl td{text-align:left;vertical-align:top;padding:7px 8px;border-top:1px solid var(--line)}.cmptbl tr:first-child th{border-top:0}.cmptbl th[scope=row]{color:var(--muted);font-weight:600;font-size:12px;white-space:nowrap}.cmptbl td{min-width:120px;max-width:190px}.cmpname{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--accent);text-align:left;cursor:pointer}.cmpbest{background:rgba(46,160,90,.14)}.cmpmu{color:var(--muted)}.cmpdeal{color:var(--accent)}
 .vlnext{font-size:11.5px;font-weight:600;color:var(--muted)}.hdmore{color:var(--muted);font-weight:500}
-#form.editall #sec-hours.hmoved,#form.drafting #sec-hours.hmoved{display:none!important}#locsEd .lhwrap{display:flex;flex-direction:column;gap:6px}#locsEd .lhcard{border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}#locsEd .lhadd .addmore,#locsEd>#hoursEd .addmore{padding:7px;font-size:13px}#locsEd>#hoursMain{width:100%}#locsEd{margin-top:10px;display:flex;flex-direction:column;gap:8px}.loccard{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}.lochd{display:flex;gap:6px;align-items:center}.lochd .locin{flex:1}.locx{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;padding:2px 6px;cursor:pointer}.locst{font-size:12px;color:var(--muted)}.locin{width:100%}.hfull{display:none!important}.pastebtn{display:inline-flex;margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent);align-items:center;justify-content:center;cursor:pointer}.pastebtn[hidden]{display:none}.pastebtn:not([hidden])+.mappeek{margin-left:6px}.pastesheet textarea{width:100%;min-height:220px;box-sizing:border-box;margin:6px 0 10px;border:1px solid transparent;border-radius:9px;background:var(--field);padding:9px 10px;font:inherit;font-size:15px;line-height:1.45;color:var(--fg);resize:vertical}.pastesheet .prow{display:flex;gap:8px}.addmore[hidden]{display:none}#form.donebot #sec-name>.sec-head .editbtn{display:none!important}/* section order. Editing: Info (name, address, cuisine, type, photos, vibe, description, phone, website, booking), then hours, menu, food, good to know (+ time), features, price, pricing, deals, events */.form.eorder>*,.form.eorder :where(#sec-name>*,#sec-name>.sec-edit>*,#g-info>*,#slot-types>*,#sec-types>*,#e-types>*){order:30}.form.eorder #sec-name,.form.eorder #sec-name>.sec-edit,.form.eorder #g-info,.form.eorder #slot-types,.form.eorder #sec-types,.form.eorder #e-types{display:contents}.form.eorder #jumpBar,.form.eorder #edNote,.form.eorder #pWrap{order:0}.form.eorder #g-info>.ghead{display:none}.form.eorder #sec-name>.sec-head{margin-top:14px}.form.eorder #sec-name>.sec-head{order:2}.form.eorder #sec-name>.sec-edit>.tagsearch,.form.eorder #dupBar{order:3}.form.eorder #sec-addr{order:4}.form.eorder #e-types>.tplabel,.form.eorder #cuisineTxt{order:5}.form.eorder :where(#sec-types>*,#e-types>*){order:6}.form.eorder #e-types>.tplabel,.form.eorder #e-types>#cuisineTxt{order:5}.form.eorder #pGrid{order:7;margin:10px 0}.form.eorder #slot-vibe{order:8}.form.eorder #sec-name>.sec-edit>.descrow,.form.eorder #fDesc,.form.eorder #sec-name>.sec-edit>.desclab{order:7}.form.eorder #sec-phone{order:10}.form.eorder #sec-url{order:11}.form.eorder #sec-book{order:12}.form.eorder #g-need{order:13}.form.eorder #slot-hours{order:14}.form.eorder #sec-menu{order:15}.form.eorder #g-food{order:30}.form.eorder #g-tips{order:19}.form.eorder #g-story{order:19}.form.eorder #sec-time{order:20}.form.eorder #slot-features{order:18}.form.eorder #pricePick{order:16;margin:12px 0}.form.eorder #g-pricing{order:17}.form.eorder #g-deals{order:22}.form.eorder #g-events{order:23}/* place page: name, address, type and vibe, photos, description, buttons, need to know, hours, food, good to know, features, pricing, deals, events */.form:not(.eorder)>*,.form:not(.eorder) :where(#sec-name>*,#vHdr>*,#g-info>*){order:30}.form:not(.eorder) #sec-name,.form:not(.eorder) #vHdr,.form:not(.eorder) #g-info:not(.allempty):not(.novis){display:contents}.form:not(.eorder) #edNote{order:0}.form:not(.eorder) :where(#sec-name>*){order:1}.form:not(.eorder) #vDeal,.form:not(.eorder) #vSurch{order:2}.form:not(.eorder) :where(#vHdr>*){order:3}.form:not(.eorder) #vTv,.form:not(.eorder) #vGood{order:4}.form:not(.eorder) #pWrap{order:5;margin-top:8px}.form:not(.eorder) #vDesc{order:6}.form:not(.eorder) #vHdr>.hbtns{order:7}#vHdr>.hdfee{order:7}.form:not(.eorder) #g-need,.form:not(.eorder) #slot-types{order:8}.form:not(.eorder) :where(#g-info>*){order:9}.form:not(.eorder) #g-info>.ghead{display:none}.form:not(.eorder) #g-food{order:30}.form:not(.eorder) #g-tips{order:12}.form:not(.eorder) #g-info>#slot-features{order:11}.form:not(.eorder) #g-pricing{order:10}.form:not(.eorder) #g-deals{order:14}.form:not(.eorder) #g-events{order:15}#sec-addr.inname{border:0;padding:0;margin:10px 0 12px}#sec-addr.inname>.sec-head{display:flex}#sec-addr.inname .editbtn{display:none!important}.tidyask{margin:8px 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:14px}.tidyaskrow{display:flex;gap:8px}.tidyaskrow .btn{flex:1}.lphead{font-size:12px;font-weight:600;color:var(--muted);margin:8px 0 6px}.lprow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.lpt{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--field)}.lpt img{width:100%;height:100%;object-fit:cover;display:block}#locsEd .lpt button.px{position:absolute;top:4px;right:4px;width:22px;height:22px;min-height:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:22px;text-align:center;border:0;padding:0;cursor:pointer;display:block}#locsEd>.lprow{margin-bottom:10px}#locsEd .lprow button.lpadd{aspect-ratio:1;width:auto;height:auto;border:2px dashed var(--line);border-radius:10px;background:none;color:var(--accent);font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}#locsEd .lprow button.lpadd b{font-size:22px;line-height:1}#hoursMain,#pm-pricing,#pm-tips,#pm-features{field-sizing:content}.descrow{display:flex;align-items:center}.descrow .tidybtn{margin-left:auto}.tidybtn{margin-left:auto;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--accent);font-size:14px;font-weight:600;padding:2px 0;cursor:pointer}.ckico{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:none}.ckbox{display:flex;flex-direction:column;gap:8px;margin:8px 0}.ckbox:empty{display:none}.ckcard .ckname{font-weight:600}.cklab{font-weight:600;white-space:nowrap}.ckrow .lochd .locin{min-width:0}#hoursEd,#dealsEd,#eventsEd{display:flex;flex-direction:column;gap:8px;margin-top:8px}#hoursEd:empty{display:none}.sec-edit>.addmore{margin-top:8px}.app .sec-edit .loccard textarea.locin,.loccard textarea.locin{min-height:44px;height:auto;field-sizing:content;max-height:9em}.addrow{display:flex;gap:8px;flex-wrap:wrap}.addrow .addmore{flex:1 1 140px}
+#form.editall #sec-hours.hmoved,#form.drafting #sec-hours.hmoved{display:none!important}#locsEd .lhwrap{display:flex;flex-direction:column;gap:6px}#locsEd .lhcard{border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}#locsEd .lhadd .addmore,#locsEd>#hoursEd .addmore{padding:7px;font-size:13px}#locsEd>#hoursMain{width:100%}#locsEd{margin-top:10px;display:flex;flex-direction:column;gap:8px}.loccard{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}.lochd{display:flex;gap:6px;align-items:center}.lochd .locin{flex:1}.locx{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;padding:2px 6px;cursor:pointer}.locst{font-size:12px;color:var(--muted)}.locin{width:100%}.hfull{display:none!important}.pastebtn{display:inline-flex;gap:6px;margin-left:auto;height:36px;padding:0 14px;border-radius:18px;font:inherit;font-weight:700;font-size:14px;border:1px solid var(--line);background:none;color:var(--accent);align-items:center;justify-content:center;cursor:pointer}.pastebtn[hidden]{display:none}.pastebtn:not([hidden])+.mappeek{margin-left:6px}.pastesheet textarea{width:100%;min-height:220px;box-sizing:border-box;margin:6px 0 10px;border:1px solid transparent;border-radius:9px;background:var(--field);padding:9px 10px;font:inherit;font-size:15px;line-height:1.45;color:var(--fg);resize:vertical}.pastesheet .prow{display:flex;gap:8px}.addmore[hidden]{display:none}#form.donebot #sec-name>.sec-head .editbtn{display:none!important}/* section order. Editing: Info (name, address, cuisine, type, photos, vibe, description, phone, website, booking), then hours, menu, food, good to know (+ time), features, price, pricing, deals, events */.form.eorder>*,.form.eorder :where(#sec-name>*,#sec-name>.sec-edit>*,#g-info>*,#slot-types>*,#sec-types>*,#e-types>*){order:30}.form.eorder #sec-name,.form.eorder #sec-name>.sec-edit,.form.eorder #g-info,.form.eorder #slot-types,.form.eorder #sec-types,.form.eorder #e-types{display:contents}.form.eorder #jumpBar,.form.eorder #edNote,.form.eorder #pWrap{order:0}.form.eorder #g-info>.ghead{display:none}.form.eorder #sec-name>.sec-head{margin-top:14px}.form.eorder #sec-name>.sec-head{order:2}.form.eorder #sec-name>.sec-edit>.tagsearch,.form.eorder #dupBar{order:3}.form.eorder #sec-addr{order:4}.form.eorder #e-types>.tplabel,.form.eorder #cuisineTxt{order:5}.form.eorder :where(#sec-types>*,#e-types>*){order:6}.form.eorder #e-types>.tplabel,.form.eorder #e-types>#cuisineTxt{order:5}.form.eorder #pGrid{order:7;margin:10px 0}.form.eorder #slot-vibe{order:8}.form.eorder #sec-name>.sec-edit>.descrow,.form.eorder #fDesc,.form.eorder #sec-name>.sec-edit>.desclab{order:7}.form.eorder #sec-phone{order:10}.form.eorder #sec-url{order:11}.form.eorder #sec-book{order:12}.form.eorder #g-need{order:13}.form.eorder #slot-hours{order:14}.form.eorder #sec-menu{order:15}.form.eorder #g-food{order:30}.form.eorder #g-tips{order:19}.form.eorder #g-story{order:19}.form.eorder #sec-time{order:20}.form.eorder #slot-features{order:18}.form.eorder #pricePick{order:16;margin:12px 0}.form.eorder #g-pricing{order:17}.form.eorder #g-deals{order:22}.form.eorder #g-events{order:23}/* place page: name, address, type and vibe, photos, description, buttons, need to know, hours, food, good to know, features, pricing, deals, events */.form:not(.eorder)>*,.form:not(.eorder) :where(#sec-name>*,#vHdr>*,#g-info>*){order:30}.form:not(.eorder) #sec-name,.form:not(.eorder) #vHdr,.form:not(.eorder) #g-info:not(.allempty):not(.novis){display:contents}.form:not(.eorder) #edNote{order:0}.form:not(.eorder) :where(#sec-name>*){order:1}.form:not(.eorder) #vDeal,.form:not(.eorder) #vSurch{order:2}.form:not(.eorder) :where(#vHdr>*){order:3}.form:not(.eorder) #vTv,.form:not(.eorder) #vGood{order:4}.form:not(.eorder) #pWrap{order:5;margin-top:8px}.form:not(.eorder) #vDesc{order:6}.form:not(.eorder) #vHdr>.hbtns{order:7}#vHdr>.hdfee{order:7}.form:not(.eorder) #g-need,.form:not(.eorder) #slot-types{order:8}.form:not(.eorder) :where(#g-info>*){order:9}.form:not(.eorder) #g-info>.ghead{display:none}.form:not(.eorder) #g-food{order:30}.form:not(.eorder) #g-tips{order:12}.form:not(.eorder) #g-info>#slot-features{order:11}.form:not(.eorder) #g-pricing{order:10}.form:not(.eorder) #g-deals{order:14}.form:not(.eorder) #g-events{order:15}#sec-addr.inname{border:0;padding:0;margin:10px 0 12px}#sec-addr.inname>.sec-head{display:flex}#sec-addr.inname .editbtn{display:none!important}.tidyask{margin:8px 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:14px}.tidyaskrow{display:flex;gap:8px}.tidyaskrow .btn{flex:1}.lphead{font-size:12px;font-weight:600;color:var(--muted);margin:8px 0 6px}.lprow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.lpt{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--field)}.lpt img{width:100%;height:100%;object-fit:cover;display:block}#locsEd .lpt button.px{position:absolute;top:4px;right:4px;width:22px;height:22px;min-height:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:22px;text-align:center;border:0;padding:0;cursor:pointer;display:block}#locsEd>.lprow{margin-bottom:10px}#locsEd .lprow button.lpadd{aspect-ratio:1;width:auto;height:auto;border:2px dashed var(--line);border-radius:10px;background:none;color:var(--accent);font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}#locsEd .lprow button.lpadd b{font-size:22px;line-height:1}#hoursMain,#pm-pricing,#pm-tips,#pm-features{field-sizing:content}.descrow{display:flex;align-items:center}.descrow .tidybtn{margin-left:auto}.tidybtn{margin-left:auto;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--accent);font-size:14px;font-weight:600;padding:2px 0;cursor:pointer}.ckico{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:none}.ckbox{display:flex;flex-direction:column;gap:8px;margin:8px 0}.ckbox:empty{display:none}.ckcard .ckname{font-weight:600}.cklab{font-weight:600;white-space:nowrap}.ckrow .lochd .locin{min-width:0}#hoursEd,#dealsEd,#eventsEd{display:flex;flex-direction:column;gap:8px;margin-top:8px}#hoursEd:empty{display:none}.sec-edit>.addmore{margin-top:8px}.app .sec-edit .loccard textarea.locin,.loccard textarea.locin{min-height:44px;height:auto;field-sizing:content;max-height:9em}.addrow{display:flex;gap:8px;flex-wrap:wrap}.addrow .addmore{flex:1 1 140px}
 .addmore{width:100%;background:none;border:1.5px dashed var(--line);border-radius:12px;padding:10px;color:var(--muted);font:600 14px inherit;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}.addmore:hover,.addmore:focus-visible{color:var(--accent);border-color:var(--accent)}.seashd{flex:1;font-weight:600;font-size:13px;color:var(--muted)}.seasrow{display:flex;gap:6px;align-items:center}.seasrow .locin{flex:1}.seasto{color:var(--muted);font-size:13px}#form.editall #sec-ohours,#form.all-open #sec-ohours,#form.drafting #sec-ohours{display:none}
 .fbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg);font-weight:600}
 .fbtn[aria-expanded="true"]{border-color:var(--accent)}
@@ -593,7 +595,7 @@ details.days[open] summary::after{transform:rotate(90deg)}
       <div class="edhead">
         <button type="button" class="back" id="backBtn">&larr; All places</button>
         <span id="edState" class="mono"></span>
-        <button type="button" class="pastebtn" id="pasteBtn" hidden aria-label="Paste from Claude" title="Paste from Claude"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></button><button type="button" class="mappeek" id="mapPeek" aria-pressed="false" aria-label="Show map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+        <button type="button" class="pastebtn" id="pasteBtn" hidden aria-label="Paste info" title="Paste info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 12h6"/><path d="M9 16h6"/></svg><span>Paste info</span></button><button type="button" class="mappeek" id="mapPeek" aria-pressed="false" aria-label="Show map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></button>
       </div>
       <div class="scroll">
         <div class="form" id="form">
@@ -1109,7 +1111,8 @@ function allLocs(d){var main={i:-1,n:d.locName||suburbOf(d.loc)||'Main',loc:d.lo
   return [main].concat((d.locs||[]).map(function(l,i){var lht=locHoursText(l),hh=null;if(lht){var tmp={hours:{},kitchen:{},ohours:[],season:[],tips:[]};applyAllHours(tmp,lht);if(DAYS.some(function(x){return (tmp.hours[x]||'').trim()}))hh=tmp.hours}return {i:i,n:l.n||suburbOf(l.loc)||'Location '+(i+2),loc:l.loc,lat:l.lat,lng:l.lng,hours:hh||d.hours||{},own:!!hh}}))}
 function nearestLoc(d){if(!ME||!(d.locs||[]).length)return d;var best=d,bm=distM(ME,d);(d.locs||[]).forEach(function(l){if(l.lat==null)return;var m=distM(ME,l);if(m<bm){bm=m;best={lat:l.lat,lng:l.lng,loc:l.loc,name:d.name}}});return best}
 function clean(id,x){var o=clean0(id,x);if(o&&x&&x.fix&&typeof x.fix==='object')try{undoFixes(o,x.fix)}catch(e){}return o}
-function clean0(id,x){
+function clean0(id,x){var o0=clean0b(id,x);if(o0)moveFunc(o0);return o0}
+function clean0b(id,x){
   var lat=Number(x.lat),lng=Number(x.lng);
   if(!isFinite(lat)||!isFinite(lng))return null;
   var types=oneType(Array.isArray(x.types)?cleanFood(x.types,6):typesFromOld(x));
@@ -1119,7 +1122,7 @@ function clean0(id,x){
     url:String(x.url||''),book:String(x.book||''),menu:firstMenuLink(cleanMLinks(x.mlinks,x.menu,x.mlk)),mlinks:cleanMLinks(x.mlinks,x.menu,x.mlk),editedAt:Number(x.editedAt)||0,phone:String(x.phone||''),raw:(function(r){if(x.fsrc!=='menu')delete r.food;return r})(cleanRaw(x.raw)),hours:cleanDays(x.hours),kitchen:cleanDays(x.kitchen),ohours:cleanOHours(x.ohours),deals:cleanDays(x.deals),
     lat:lat,lng:wrapLng(lng),loc:String(x.loc||''),locName:String(x.locName||'').slice(0,40),locs:cleanLocs(x.locs),hnotes:cleanHNotes(x.hnotes),season:cleanSeason(x.season),fsrc:x.fsrc==='menu'?'menu':'',dishes:cleanDishes(x.dishes),ts:Number(x.ts)||0};if(typeof x.notes==='string'&&x.notes.trim())o.notes=x.notes;return o;
 }
-function payload(p){return JSON.parse(JSON.stringify({name:p.name||'',types:oneType(p.types),cat:placeColor(p),price:p.price||0,photos:cleanPhotos(p.photos),menus:cleanMenus(p.menus),events:cleanEvents(p.events),dealc:cleanCards(p.dealc),evc:cleanCards(p.evc),setc:cleanSetCards(p.setc),desc:String(p.desc||'').replace(/\s+/g,' ').trim().slice(0,240),prices:cleanPrices(p.prices).map(function(g){return {n:g.n,w:g.w,it:g.it.map(function(r){return {a:r[0],b:r[1],c:r[2]}})}}),food:p.food||[],cuisine:p.cuisine||[],vibe:p.vibe||[],features:p.features||[],time:p.time||'',tips:p.tips||[],story:p.story||[],notes:p.notes||undefined,url:p.url||'',
+function payload(p){moveFunc(p);return JSON.parse(JSON.stringify({name:p.name||'',types:oneType(p.types),cat:placeColor(p),price:p.price||0,photos:cleanPhotos(p.photos),menus:cleanMenus(p.menus),events:cleanEvents(p.events),dealc:cleanCards(p.dealc),evc:cleanCards(p.evc),setc:cleanSetCards(p.setc),desc:String(p.desc||'').replace(/\s+/g,' ').trim().slice(0,240),prices:cleanPrices(p.prices).map(function(g){return {n:g.n,w:g.w,it:g.it.map(function(r){return {a:r[0],b:r[1],c:r[2]}})}}),food:p.food||[],cuisine:p.cuisine||[],vibe:p.vibe||[],features:p.features||[],time:p.time||'',tips:p.tips||[],story:p.story||[],notes:p.notes||undefined,url:p.url||'',
   book:p.book||'',menu:firstMenuLink(cleanMLinks(p.mlinks,p.menu)),mlinks:cleanMLinks(p.mlinks,p.menu),editedAt:p.editedAt||0,phone:p.phone||'',raw:cleanRaw(p.raw),hours:cleanDays(p.hours),kitchen:cleanDays(p.kitchen),ohours:cleanOHours(p.ohours),deals:cleanDays(p.deals),lat:p.lat,lng:p.lng,loc:p.loc||'',locName:p.locName||'',locs:cleanLocs(p.locs),hnotes:cleanHNotes(p.hnotes),season:cleanSeason(p.season),fsrc:p.fsrc==='menu'?'menu':'',dishes:cleanDishes(p.dishes),ts:p.ts||Date.now()}))}
 function loadLocal(){
   var m=new Map();
@@ -1711,10 +1714,13 @@ function todayKey(){return DAYS[(new Date().getDay()+6)%7]}
 function hm(t,ap){
   t=String(t).toLowerCase().trim();
   if(/midnight/.test(t))return 24*60;if(/noon|midday/.test(t))return 12*60;if(/late/.test(t))return 26*60;
-  var m=t.match(/(\d{1,2})(?::(\d\d))?\s*(am|pm)?/);if(!m)return null;
-  var h=Number(m[1])%12,mi=Number(m[2]||0),a=m[3]||ap;
-  if(a==='pm')h+=12;else if(!a&&Number(m[1])<12&&Number(m[1])<=6)h+=12;
-  if(Number(m[1])===24)h=24;
+  // 24-hour times too: "17:00", "0930", "17.30", "00:30"
+  var m4=t.match(/^(\d{2})(\d{2})$/);if(m4&&!/am|pm/.test(t)){var H4=Number(m4[1]),M4=Number(m4[2]);if(H4<=24&&M4<60)return H4*60+M4}
+  var m=t.match(/(\d{1,2})(?:[:.](\d\d))?\s*(am|pm)?/);if(!m)return null;
+  var raw=Number(m[1]),h=raw%12,mi=Number(m[2]||0),a=m[3]||ap;
+  if(!m[3]&&(raw>=13||raw===0||/^0\d/.test(m[1])||(m[2]!=null&&/^\d{2}$/.test(m[1])&&raw>=10&&!ap)))return Math.min(raw,24)*60+mi;
+  if(a==='pm')h+=12;else if(!a&&raw<12&&raw<=6)h+=12;
+  if(raw===24)h=24;
   return h*60+mi;
 }
 function dayRanges(v){
@@ -1722,7 +1728,7 @@ function dayRanges(v){
   if(/24\s*(?:hours|hrs|\/7)/i.test(v))return [[0,24*60]];
   var out=[];
   v.split(/\s*[,&;\/+]\s*|\s+and\s+/).forEach(function(part){
-    var m=part.match(/([\d:]+\s*(?:am|pm)?|noon|midday)\s*(?:–|-|to|till|until)\s*([\d:]+\s*(?:am|pm)?|late|midnight|noon|close)/i);if(!m)return;
+    var m=part.match(/([\d:.]+\s*(?:am|pm)?|noon|midday)\s*(?:–|-|to|till|until)\s*([\d:.]+\s*(?:am|pm)?|late|midnight|noon|close)/i);if(!m)return;
     var endAp=(m[2].match(/am|pm/i)||[''])[0].toLowerCase();
     var a=hm(m[1],/am|pm/i.test(m[1])?null:endAp),b=/close/i.test(m[2])?26*60:hm(m[2]);
     if(a==null||b==null)return;if(b<=a)b+=24*60;out.push([a,b]);
@@ -1751,9 +1757,9 @@ var TAGS={
     sug:['Cocktails','Wine','Beer','Coffee','Dumplings','Burgers','Pizza','Pasta','Seafood','Oysters','Sushi','Ramen','Tacos','Steak','Dessert','Crepes','Brunch','Gelato']},
   vibe:{label:'Vibe',max:12,eatOnly:false,sugN:20,ph:'What\u2019s it like?',
     sug:['Low-key','Cosy','Lively','Intimate','Classy','Quiet','Crowded','Moody','Bright','Retro','Rustic','Minimal','Grand','Hidden','Scenic','Outdoor','Interactive']},
-  features:{label:'Features',max:20,len:120,eatOnly:false,sugN:12,ph:'What do they have?',sug:['Outdoor seating','Booth seating','Bar seating','Private rooms','Live music','DJs','Dance floor','Karaoke','Pool tables','Arcade games','Board games','Darts','Table tennis','Rooftop','Open kitchen','Fireplace','Fire pit','Free Wi-Fi','Power outlets','Dog friendly','Kids menu','BYO','Licensed bar','Set menus','Massages','Facials','Body treatments','Cold plunges','Saunas','Steam rooms','Hot tub','Gym','Picnic area','BBQs','Shop']},
+  features:{label:'Features',max:20,len:120,eatOnly:false,sugN:12,ph:'What do they have?',sug:['Outdoor seating','Outdoor heaters','Booth seating','Bar seating','Live music','DJs','Dance floor','Karaoke','Pool tables','Arcade games','Board games','Darts','Table tennis','Rooftop','Open kitchen','Fireplace','Fire pit','Free Wi-Fi','Power outlets','Pet friendly','Kids menu','BYO','Set menus','Massages','Facials','Body treatments','Cold plunges','Saunas','Steam rooms','Hot tub','Gym','Picnic area','BBQs','Shop']},
   tips:{label:'Good to know',max:40,eatOnly:false,sugN:8,ph:'Write anything useful',len:200,
-    sug:['No à la carte','BYO','Cash only','Card only','Bookings recommended','Walk-ins only','Queue early','Dog friendly','Wheelchair accessible','Vegan options','Gluten free options','Vegetarian options','Free parking','Kitchen closes early','Happy hour','Minimum spend','Cakeage fee']}
+    sug:['No à la carte','BYO','Cash only','Card only','Bookings recommended','Booking essential','Walk-ins only','Often a queue','Pet friendly','Wheelchair accessible','Vegan options','Vegan','Vegetarian options','Vegetarian','Gluten free options','Gluten free','Free parking','Kitchen closes early','Happy hour','Minimum spend','Cakeage fee']}
 };
 var TAG_KEYS=['types','cuisine','food','vibe','features','tips'];
 // Search only: "dessert" finds places with desserts on the menu, "delivery" finds places that deliver
@@ -1846,15 +1852,17 @@ function is24(h){return /\b24\s*(?:hours|hrs|h|\/7)\b|\b24-hour|\bopen all day a
 function feat24(d){var on=[];DAYS.forEach(function(x,i){if(is24((d.hours||{})[x]))on.push(i)});if(!on.length)return [];if((d.features||[]).some(function(f){return /\b24\s*(?:hours|hrs|\/7)|24-hour/i.test(f)}))return [];return [on.length===7?'Open 24 hours':'Open 24 hours ('+dayWords(on)+')']}
 function lateFeat(d){return feat24(d)}
 function lateOn(p,days){return days.some(function(x){var h=String((p.hours||{})[x]||'').trim();if(!h||/closed/i.test(h))return false;var m=h.match(/(?:–|-|until|till|to)\s*([^–-]+)$/i);if(!m)return false;var e=hm(m[1],'pm');if(e==null)return false;return e>=23*60||e<=5*60})}
+// "&", "+", "and" and "n" between words all mean the same: "fish & chips" finds "Fish and chips"
+function ampN(t){return norm(t).replace(/\s*&\s*|\s+\+\s+|\s+'?n'?\s+/g,' and ').replace(/\s+/g,' ')}
 function visiblePlaces(){
-  var sp=searchParts(S.q),toks=norm(sp.rest).split(/\s+/).filter(Boolean),dq=dealQuery(sp.rest);
+  var sp=searchParts(S.q),toks=norm(sp.rest).split(/\s+/).filter(function(t){return t&&!/^(?:&|\+|and|'?n'?)$/.test(t)}),dq=dealQuery(sp.rest);
   if(dq&&!Array.from(S.places.values()).some(function(p){return dqDayOf(p,dq)})&&!dq.gen)dq=null;
   var arr=Array.from(S.places.values()).filter(function(p){
     if(p.id===S.selId)return true;
     if(S.fGrp&&S.fGrp!=='all'&&!p.types.some(function(t){return typeColor(t)===S.fGrp})&&!(S.fGrp==='other'&&!p.types.length)&&!(S.fGrp==='dessert'&&hasDessert(p)))return false;
     if(!hasTag(p.types,S.fCat))return false;
     if(!hasTag(p.cuisine,S.fCuisine)||!hasFoodGroup(p,S.fFood)||!hasTag(p.vibe,S.fVibe)||!hasTag(tipTags(p),S.fTips))return false;
-    if(S.fFoodQ){var fq=norm(S.fFoodQ);if(!p.food.some(function(f){return norm(f).indexOf(fq)>=0})&&!(p.tips||[]).some(function(t){return /^dietary\b|vegan|vegetarian|gluten|dairy|nut[- ]free|halal|kosher|coeliac/i.test(t)&&norm(t).indexOf(fq)>=0}))return false}
+    if(S.fFoodQ){var fq=norm(S.fFoodQ),fqa=ampN(S.fFoodQ);if(!p.food.some(function(f){return norm(f).indexOf(fq)>=0||ampN(f).indexOf(fqa)>=0})&&!(p.tips||[]).some(function(t){return /^dietary\b|vegan|vegetarian|gluten|dairy|nut[- ]free|halal|kosher|coeliac/i.test(t)&&norm(t).indexOf(fq)>=0}))return false}
     if(S.fDeal!=='all'&&!dealOn(p,S.fDeal))return false;
     if(S.fOpen&&!((p.locs||[]).length?allLocs(p).some(function(x){return x.hours&&isOpenNow({hours:x.hours})}):isOpenNow(p)))return false;
     if(S.fDealToday&&!dealOn(p,todayKey()))return false;
@@ -2266,7 +2274,7 @@ function makePicker(ed,inp,kind){
     ed.appendChild(wrap);
     if(key==='types'){wrap.hidden=true;buildTypePicker(ed,inp)}
     $({types:'slot-types',cuisine:'slot-cuisine',food:'slot-food',vibe:'slot-vibe',features:'slot-features',tips:'slot-tips'}[key]).appendChild(sec);
-    if(key==='features'){var fsm=el('div','vsame');fsm.id='featuresSame';fsm.hidden=true;ed.appendChild(fsm)}
+    if(key==='features'||key==='tips'){var fsm=el('div','vsame');fsm.id=key+'Same';fsm.hidden=true;ed.appendChild(fsm)}
     if(key==='vibe'){var vsm=el('div','vsame');vsm.id='vibeSame';vsm.hidden=true;ed.appendChild(vsm);setupTagSuggest('vibe',wrap,inp);var gp=el('div','goodpick');gp.id='goodPick';ed.appendChild(gp)}
   });
   // set menus: one box per set menu
@@ -2550,7 +2558,8 @@ function paintLocsEd(){var box=$('locsEd');if(!box||!E)return;if(box.contains(do
     var x=el('button','locx','×');x.type='button';x.setAttribute('aria-label','Remove this location');x.addEventListener('click',function(){(l.ph||[]).forEach(function(p){if(E.kind==='saved')deletePhotoData(p.i);else if(E.newPhotos)delete E.newPhotos[p.i]});dropLocFromDeals(i);ls.splice(i,1);if(E.data.dealc)dealsRecalc();if(E.data.evc)eventsRecalc();touched();paintView();clearLocsEd(box);paintLocsEd();if($('dealsEd'))paintCardsEd('deals',true);if($('eventsEd'))paintCardsEd('events',true);if($('setmEd'))paintCardsEd('setm',true)});hd.appendChild(x);c.appendChild(hd);
     var ar=el('div','urlrow'),ad=el('input');ad.type='text';ad.maxLength=200;ad.placeholder='Address';ad.setAttribute('aria-label','Address');ad.value=l.loc||'';ad.className='locin';
     var fb=el('button','btn sm','Find');fb.type='button';
-    function find(){var q=ad.value.trim();if(!q)return;l.loc=q;fb.textContent='…';geocode(q).then(function(r){fb.textContent='Find';if(r){l.lat=Math.round(r.lat*1e5)/1e5;l.lng=Math.round(wrapLng(r.lng)*1e5)/1e5;if(!l.n){l.n=suburbOf(q);nm.value=l.n}touched();paintView();flyTo(l.lat,l.lng,Math.max(V.z,12));st.textContent='Pin placed'}else{st.textContent='Couldn’t find that address';touched()}})}
+    ad.addEventListener('change',function(){var v=fmtAddr(ad.value);if(v&&v!==ad.value){ad.value=v;l.loc=v;touched();paintView()}});
+    function find(){var q=fmtAddr(ad.value.trim());if(!q)return;ad.value=q;l.loc=q;fb.textContent='…';geocode(q).then(function(r){fb.textContent='Find';if(r){l.lat=Math.round(r.lat*1e5)/1e5;l.lng=Math.round(wrapLng(r.lng)*1e5)/1e5;if(!l.n){l.n=suburbOf(q);nm.value=l.n}touched();paintView();flyTo(l.lat,l.lng,Math.max(V.z,12));st.textContent='Pin placed'}else{st.textContent='Couldn’t find that address';touched()}})}
     fb.addEventListener('click',find);ad.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();find()}});ad.addEventListener('change',function(){if(ad.value.trim()!==l.loc)find()});
     ar.appendChild(ad);ar.appendChild(fb);c.appendChild(ar);var st=el('div','locst',l.lat!=null?'Pin placed':'');c.appendChild(st);var aw=el('div','addrwslot');aw.dataset.i=String(i);c.appendChild(aw);ad.addEventListener('input',function(){locAddrWarns()});
     // phone for this location; empty = same as the main location (saved as this location's own info)
@@ -3470,14 +3479,14 @@ function restorePlace(d,snap){var o=JSON.parse(snap);Object.keys(d).forEach(func
 // Paste from Claude: one box for the sorted info; each part goes under what's already in its box
 var PASTE_HEADS=[['locs',/^(?:locations|other locations|more locations|branches|stores|venues|outlets)$/],['name',/^name$/],['addr',/^(?:address|location)$/],['cuisine',/^cuisines?$/],['type',/^(?:type|types|kind of place)$/],['vibe',/^vibes?$/],['desc',/^(?:description|about)$/],['phone',/^(?:phone|phone number)$/],['url',/^(?:website|web|site)$/],['book',/^(?:booking|bookings|booking link|book)$/],['hours',/^(?:opening hours|hours|open)$/],['menu',/^(?:menu|menus|menu link)$/],['tips',/^(?:good to know|need to know|notes)$/],['features',/^features?$/],['price',/^(?:price|price level)$/],['pricing',/^(?:pricing|prices|price list)$/],['setm',/^(?:set menus?|set menu details|set menu specifics)$/],['deals',/^(?:deals|specials|happy hour)$/],['events',/^events?$/],['time',/^(?:time needed|time|how long)$/],['story',/^(?:the story|story|fun facts?|did you know|trivia|backstory|history)$/],['food',/^(?:food (?:and|&) drinks?|dishes)$/]];
 var PASTE_LINK=/^(?:url|book|menu)$/;
-function pasteHead(line,next,cur){if((cur==='events'||cur==='deals')&&CARD_LRE.test(line))return null;if(cur==='setm'&&SM_LRE.test(line))return null;var L=String(line).replace(/[*_`]+/g,'').replace(/^[^A-Za-z]+/,'').trim(),m=L.match(/^([A-Za-z][A-Za-z &\/]{1,30}?)(?:\s+(?:box|section|field))?(?:\s*\([^)]{0,30}\))?\s*(?::|\s[-–—]\s|$)\s*(.*)$/);if(!m)return null;var lab=m[1].trim().toLowerCase().replace(/\s*\/\s*/g,' and ').replace(/\s+/g,' '),val=(m[2]||'').trim(),k=null;if(/^set menu/.test(lab)&&/\$\s?\d/.test(val))return null;
+function pasteHead(line,next,cur){if((cur==='events'||cur==='deals')&&CARD_LRE.test(line))return null;if(cur==='hours'&&/:\s*\S/.test(line)&&/\d\s*(?:am|pm)\b|\d{1,2}[:.]\d{2}\s*[-–]|\bclosed\b|\b24 ?hours\b|\b24\/7\b/i.test(String(line).split(':').slice(1).join(':'))&&!/^\s*(?:phone|ph|tel|website|booking|menu|address)\b/i.test(line))return null;if(cur==='menu'&&/(?:https?:\/\/|www\.)\S+/i.test(line))return null;if(cur==='setm'&&SM_LRE.test(line))return null;var L=String(line).replace(/[*_`]+/g,'').replace(/^[^A-Za-z]+/,'').trim(),m=L.match(/^([A-Za-z][A-Za-z &\/]{1,30}?)(?:\s+(?:box|section|field))?(?:\s*\([^)]{0,30}\))?\s*(?::|\s[-–—]\s|$)\s*(.*)$/);if(!m)return null;var lab=m[1].trim().toLowerCase().replace(/\s*\/\s*/g,' and ').replace(/\s+/g,' '),val=(m[2]||'').trim(),k=null;if(/^set menu/.test(lab)&&/\$\s?\d/.test(val))return null;
   PASTE_HEADS.forEach(function(h){if(!k&&h[1].test(lab))k=h[0]});if(!k)return null;
   // "Name: Token Taste" then "Price: $49.00 pp" is a set menu, even with no "Set menus" heading above it
   if(k==='name'&&val&&/^[^A-Za-z]*(?:price|cost)[*_]*\s*:.*\d/i.test(String(next||'')))return {k:'setm',v:String(line).replace(/[*_`]+/g,'').trim()};
-  var isUrl=function(v){return /^(?:https?:\/\/|www\.)\S+$/i.test(String(v||'').trim())};
+  var isUrl=function(v){return /^(?:https?:\/\/|www\.)\S+$/i.test(String(v||'').trim())},hasUrl=function(v){return /(?:https?:\/\/|www\.)\S+/i.test(String(v||''))};
   // "Menu" with dishes under it (not a link) is the food list, unless it's a heading inside Pricing
-  if(k==='menu'&&!val&&!isUrl(next)&&cur!=='pricing'&&cur!=='tips')return {k:'food',v:''};
-  if(PASTE_LINK.test(k)&&!(isUrl(val)||(!val&&isUrl(next))||/^(?:none|n\/a|no (?:booking|menu) link|-)$/i.test(val)))return null;
+  if(k==='menu'&&!val&&!hasUrl(next)&&cur!=='pricing'&&cur!=='tips')return {k:'food',v:''};
+  if(PASTE_LINK.test(k)&&!(isUrl(val)||(!val&&(k==='menu'?hasUrl(next):isUrl(next)))||/^(?:none|n\/a|no (?:booking|menu) link|-)$/i.test(val)))return null;
   if(k==='price'&&val&&!/^(?:\$+(?![\w$])|[1-4]\b|(?:cheap|budget|inexpensive|mid[- ]?range|moderate|pricey|expensive|upscale|splurge|fine dining)\b)/i.test(val))return null;
   if(k==='phone'&&val&&!/\d/.test(val))return null;
   return {k:k,v:val}}
@@ -3492,19 +3501,19 @@ function pasteSort(text){var out={},cur='tips',hd=false,pre=[],ls=String(text||'
 function pasteFill(text){if(!E)return;var o=pasteSort(text),done=[];E.mvSnap=snapPlace(E.data);if(!Object.keys(o).length){toast('Nothing to fill');return}
   // other locations: added like Paste locations (ones with an address you already have are skipped)
   if(o.locs){var dl=E.data,lsx=dl.locs||(dl.locs=[]),hv=[dl.loc,(o.addr||[]).join(' ')].concat(lsx.map(function(l){return l.loc})).map(addrKey).filter(Boolean);
-    var nl=parsePasteLocs(o.locs.join('\n')).filter(function(f){return hv.indexOf(addrKey(f.loc))<0});nl.forEach(function(f){var l={n:f.n,loc:f.loc,lat:null,lng:null,h:f.h,ph:[],ov:{}};if(f.ph)l.ov.phone=f.ph;lsx.push(l);
+    var nl=parsePasteLocs(o.locs.join('\n')).map(function(f){if(f.loc)f.loc=fmtAddr(f.loc);return f}).filter(function(f){return hv.indexOf(addrKey(f.loc))<0});nl.forEach(function(f){var l={n:f.n,loc:f.loc,lat:null,lng:null,h:f.h,ph:[],ov:{}};if(f.ph)l.ov.phone=f.ph;lsx.push(l);
       if(l.loc)geocode(l.loc).then(function(r){if(r){l.lat=Math.round(r.lat*1e5)/1e5;l.lng=Math.round(wrapLng(r.lng)*1e5)/1e5;touched();paintView();repaintLocsEd()}},function(){})});if(nl.length){done.push(nl.length===1?'1 location':nl.length+' locations');repaintLocsEd()}}
   function one(k){return (o[k]||[]).filter(Boolean).join(' ').trim()}
   function addTo(el,val,sep){if(!el||!val)return false;var cur=el.value.replace(/\s+$/,'');el.value=cur?cur+sep+val:val;el.dispatchEvent(new Event('input',{bubbles:true}));return true}
   function setIfEmpty(el,val){if(!el||!val||el.value.trim())return false;el.value=val;el.dispatchEvent(new Event('input',{bubbles:true}));return true}
   if(setIfEmpty($('fName'),one('name')))done.push('Name');
-  if(one('addr')&&!$('fAddr').value.trim()){$('fAddr').value=one('addr');$('fAddr').dispatchEvent(new Event('input',{bubbles:true}));try{findAddress()}catch(e){}done.push('Address')}
-  if(o.type&&!E.data.types.length){var tv=one('type').split(/\s*[\/,·]\s*/)[0],tl=TYPE_LIST.filter(function(t){return norm(t[0])===norm(tv)})[0];toggleTypeText($('t-types'),tl?tl[0]:cap1(tv));done.push('Type')}
+  if(one('addr')&&!$('fAddr').value.trim()){$('fAddr').value=fmtAddr(one('addr'));$('fAddr').dispatchEvent(new Event('input',{bubbles:true}));try{if(!E.samePin)findAddress()}catch(e){}done.push('Address')}
+  if(o.type&&!E.data.types.length){one('type').split(/\s*[,·]\s*/).filter(Boolean).forEach(function(tw){var tl=TYPE_LIST.filter(function(t){return norm(t[0])===norm(tw)})[0];if(!tl){tw=tw.split(/\s*\/\s*/)[0];tl=TYPE_LIST.filter(function(t){return norm(t[0])===norm(tw)})[0]}if(!(E.data.types||[]).some(function(x){return norm(x)===norm(tl?tl[0]:tw)}))toggleTypeText($('t-types'),tl?tl[0]:cap1(tw))});done.push('Type')}
   if(o.cuisine&&addTo($('cuisineTxt'),(o.cuisine||[]).filter(Boolean).join(', '),', '))done.push('Cuisine');
   if(o.vibe&&addTo($('t-vibe'),(o.vibe||[]).filter(Boolean).join(', '),', '))done.push('Vibe');
-  if(o.desc&&addTo($('fDesc'),one('desc'),' '))done.push('Description');
-  [['phone','l-phone','Phone'],['url','l-url','Website'],['book','l-book','Booking'],['time','l-time','Time needed']].forEach(function(x){var v=one(x[0]);if(x[0]!=='time'&&x[0]!=='phone')v=(v.match(/(?:https?:\/\/|www\.)\S+/i)||[''])[0];if(setIfEmpty($(x[1]),v))done.push(x[2])});
-  var mlv=(one('menu').match(/(?:https?:\/\/|www\.)\S+/i)||[''])[0];if(mlv&&!(E.data.mlinks||[]).length){addMLink(mlv);done.push('Menu')}
+  if(o.desc&&addTo($('fDesc'),dropName(one('desc'),one('name')||$('fName').value),' '))done.push('Description');
+  [['phone','l-phone','Phone'],['url','l-url','Website'],['book','l-book','Booking'],['time','l-time','Time needed']].forEach(function(x){var v=one(x[0]);if(x[0]!=='time'&&x[0]!=='phone')v=(v.match(/(?:https?:\/\/|www\.)\S+/i)||[''])[0];if(x[0]==='phone')v=fmtPhone(v);if(setIfEmpty($(x[1]),v))done.push(x[2])});
+  if(o.menu&&!(E.data.mlinks||[]).length){var mAdded=0;o.menu.forEach(function(l){var u=(String(l).match(/(?:https?:\/\/|www\.)\S+/i)||[''])[0];if(!u)return;var r=addMLink(u);if(!r||r==='dup'||r==='full')return;mAdded++;var lab=String(l).replace(u,'').replace(/^[\s\-*\u2022]+/,'').replace(/[\s:\-\u2013\u2014]+$/,'').trim();var last=E.data.mlinks[E.data.mlinks.length-1];if(lab&&last){last.n=cap1(lab).slice(0,40);if(/\bmaps?\b|floor ?plan|site ?plan|layout/i.test(lab))last.t='map'}});if(mAdded){syncMLinks();done.push(mAdded>1?'Menus':'Menu')}}
   if(o.price&&!E.data.price){var pv=one('price'),lv=(pv.match(/^\$+/)||[''])[0].length||(/^[1-4]$/.test(pv)?+pv:/cheap|budget|inexpensive/i.test(pv)?1:/mid|moderate/i.test(pv)?2:/pricey|expensive|upscale/i.test(pv)?3:/splurge|fine dining/i.test(pv)?4:0);if(lv){E.data.price=Math.min(4,lv);E.pricePicked=true;paintPick();done.push('Price')}}
   if(o.story&&!(E.data.story||[]).length){var stl=cleanTips(o.story.join('\n').split('\n').map(function(t){return t.replace(/^\s*(?:[-*\u2022]|\d+[.)])\s+/,'').trim()}).filter(Boolean));if(stl.length){E.data.story=stl;setRaw('story',stl.join('\n'));var stx=$('storyTxt');if(stx)stx.value=stl.join('\n');done.push('The story')}}
   var tipsV=o.tips?o.tips.join('\n').replace(/\n{3,}/g,'\n\n'):'';
@@ -3523,6 +3532,7 @@ function pasteFill(text){if(!E)return;var o=pasteSort(text),done=[];E.mvSnap=sna
   var ed0=E;setTimeout(function(){if(E!==ed0)return;E.mvSnap=snapPlace(E.data);if(tipsV&&addTo($('pm-tips'),tipsV,'\n'))done.push('Good to know');var tt=$('t-tips');if(tt)tt.dispatchEvent(new FocusEvent('focusout',{bubbles:true}));
     // deals pasted as text become deal cards now, not later
     if(String(rawOf('deals')||'').trim())absorbDealsBox();
+    moveFunc(E.data);setTimeout(function(){if(E===ed0&&moveFunc(E.data)){paintForm();paintView();touched()}},300);
     paintForm();paintView();touched();toast(done.length?'Filled: '+done.join(', '):'Nothing new to fill')},0)}
 // pasting sorted info straight into a box offers to sort it into the boxes
 function pasteHeadCount(t){var ls=String(t||'').split('\n'),seen={};ls.forEach(function(l,i){var h=pasteHead(l,ls[i+1]||'');if(h)seen[h.k]=1});return Object.keys(seen).length}
@@ -3582,19 +3592,71 @@ $('mLink').addEventListener('click',function(){if(!E)return;var target=E,ov=el('
     paintMenus(true);paintView();touched();toast((r==='map'?'Map':'Menu')+' link added. Change it on its row if that\u2019s wrong')}
   fb.addEventListener('click',add);inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();add()}});cb.addEventListener('click',close);row.appendChild(fb);row.appendChild(cb);sh.appendChild(row);
   ov.appendChild(sh);ov.addEventListener('click',function(e){if(e.target===ov)close()});document.addEventListener('keydown',kd,true);document.body.appendChild(ov);inp.focus()});
-$('pasteBtn').addEventListener('click',function(){if(!E)return;var ov=el('div','fixwrap'),sh=el('div','fixsheet pastesheet');sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Paste from Claude');sh.appendChild(el('p','fixq','Paste from Claude'));
-  sh.appendChild(el('p','gtkalso','Paste the sorted info. Each part goes under what\u2019s already in its box.'));var ta=el('textarea');ta.setAttribute('aria-label','Sorted info from Claude');ta.placeholder='Name: \u2026\nAddress: \u2026\nOpening hours:\n\u2026\nLocations:\n\u2026';sh.appendChild(ta);var pp=el('div','pasteprev');sh.appendChild(pp);
+// ---- Paste info: the place's info as labelled text, and putting text back as the place's info ----
+function daysText(h,pre){h=h||{};var out=[],i=0;while(i<7){var v=String(h[DAYS[i]]||'').trim(),j=i;if(!v){i++;continue}while(j+1<7&&String(h[DAYS[j+1]]||'').trim()===v)j++;out.push((pre||'')+DAY_SHORT[DAYS[i]]+(j>i?'\u2013'+DAY_SHORT[DAYS[j]]:'')+' '+v);i=j+1}return out}
+function lblText(lbl,c){return lbl.map(function(x){var ls=String(c[x[0]]||'').split('\n').map(function(y){return y.trim()}).filter(Boolean);return ls.length?x[1]+':'+(ls.length>1?'\n'+ls.join('\n'):' '+ls[0]):''}).filter(Boolean).join('\n')}
+function placeText(d){var r=d.raw||{},o=[];function one(l,v){v=String(v==null?'':v).trim();if(v)o.push(l+': '+v)}function many(l,ls){ls=(ls||[]).map(function(x){return String(x).replace(/\s+$/,'')});while(ls.length&&!ls[0].trim())ls.shift();while(ls.length&&!ls[ls.length-1].trim())ls.pop();if(ls.length)o.push(l+':\n'+ls.join('\n'))}
+  function list(a){return (a||[]).map(function(x){return String(x).trim()}).filter(Boolean)}
+  one('Name',d.name);one('Address',d.loc);
+  var lc=(d.locs||[]).filter(function(l){return l&&(l.loc||l.n)}).map(function(l){var b=[(l.n?l.n+': ':'')+(l.loc||'')];var h=Array.isArray(l.h)?l.h:String(l.h||'').split('\n');list(h).forEach(function(x){b.push(x)});if(l.ov&&l.ov.phone)b.push('Phone: '+l.ov.phone);return b.join('\n')});
+  if(lc.length)o.push('Locations:\n'+lc.join('\n\n'));
+  one('Cuisine',list(d.cuisine).join(', '));one('Type',list(d.types).join(', '));one('Description',d.desc);one('Vibe',list(d.vibe).join(', '));
+  one('Phone',d.phone);one('Website',d.url);one('Booking',d.book);
+  var hr=String(r.hmain||'').trim()?String(r.hmain).split('\n'):daysText(d.hours).concat(daysText(d.kitchen,'Kitchen: '),[].concat.apply([],(d.ohours||[]).map(function(g){return daysText(g.h,g.n+': ')})),list(d.hnotes));
+  many('Opening hours',hr);
+  var ml=(d.mlinks||[]).map(function(m){return (m.n?m.n+': ':'')+m.u});if(!ml.length&&d.menu)ml=[d.menu];many('Menu',ml);
+  one('Time needed',d.time);
+  if(d.price)one('Price',new Array(Math.min(4,d.price)+1).join('$'));
+  var pr=String(r.pricing||r.mpricing||'').trim()?String(r.pricing||r.mpricing).split('\n'):[].concat.apply([],(d.prices||[]).map(function(g,n){var b=[];if(n)b.push('');if(g.n)b.push(g.n+(g.w?' ('+g.w+')':''));(g.it||[]).forEach(function(it){b.push([it[0],it[1],it[2]].filter(function(x){return String(x||'').trim()}).join(' '))});return b}));
+  many('Food & drinks',String(r.menutxt||'').trim()?String(r.menutxt).split('\n'):list(d.food));
+  many('Pricing',pr);
+  one('Features',list(d.features).join(', '));
+
+  var dl=(d.dealc||[]).map(function(c){return String(c.t||'').trim()||lblText(CARD_LBL,c)}).filter(Boolean);if(!dl.length)dl=daysText(d.deals).length?[daysText(d.deals).join('\n')]:[];if(dl.length)o.push('Deals:\n'+dl.join('\n\n'));
+  var ev=(d.evc||[]).map(function(c){return String(c.t||'').trim()||lblText(CARD_LBL,c)}).filter(Boolean);if(ev.length)o.push('Events:\n'+ev.join('\n\n'));
+  var sm=(d.setc||[]).map(function(c){return String(c.t||'').trim()||lblText(SM_LBL,c)}).filter(Boolean);if(sm.length)o.push('Set menus:\n'+sm.join('\n\n'));
+  many('Good to know',list(d.tips));many('The story',list(d.story));
+  return o.join('\n')}
+// Replaces the place's info with the text. Photos, uploaded menus and the pin stay.
+function pasteReplace(text){if(!E)return;var d=E.data;if(E.kind==='saved'&&!E.snap)E.snap=snapPlace(d);
+  var oldLocs=(d.locs||[]).slice(),oldLoc=d.loc,o=pasteSort(text),na=fmtAddr((o.addr||[]).filter(Boolean).join(' ').trim());
+  var KEEP={photos:1,menus:1,lat:1,lng:1,notes:1,ts:1,editedAt:1,id:1};
+  Object.keys(d).forEach(function(k){if(KEEP[k])return;var v=d[k];if(Array.isArray(v))d[k]=[];else if(typeof v==='string')d[k]='';else if(typeof v==='number')d[k]=0;else if(v&&typeof v==='object'){d[k]=DAYS.every(function(x){return x in v})?blankDays():{}}});
+  d.cat='other';E.ck=null;E.hc=[];E.tkept={};E.mv=null;E.mvSnap=null;E.pricePicked=false;
+  var hm=$('hoursMain');if(hm&&hm.value){hm.value='';hm.dispatchEvent(new Event('input',{bubbles:true}))}
+  paintForm();E.samePin=!!(oldLoc&&na&&addrKey(na)===addrKey(oldLoc));
+  pasteFill(text);E.samePin=false;
+  // other locations you already had keep their pin, photos and extra details
+  (d.locs||[]).forEach(function(l){var old=oldLocs.filter(function(x){return addrKey(x.loc)===addrKey(l.loc)})[0];if(!old)return;if(old.lat!=null){l.lat=old.lat;l.lng=old.lng}if(old.ph)l.ph=old.ph;var ov=Object.assign({},old.ov||{});delete ov.phone;l.ov=Object.assign(ov,l.ov||{})});
+  repaintLocsEd&&repaintLocsEd();paintView();touched()}
+var PI_LABEL={fName:'Name',fAddr:'Address',hoursMain:'Opening hours',fDesc:'Description',cuisineTxt:'Cuisine','t-types':'Type','pm-features':'Features','l-time':'Time needed','l-book':'Booking','l-url':'Website','l-phone':'Phone','t-vibe':'Vibe','pm-pricing':'Pricing',storyTxt:'The story','pm-tips':'Good to know','t-food':'Food & drinks'};
+var PI_SEC={'sec-addr':'Address','sec-name':'Name','sec-menu':'Menu','sec-vibe':'Vibe','sec-pricing':'Pricing','sec-setm':'Set menus','sec-deals':'Deals','sec-events':'Events','sec-tips':'Good to know','sec-story':'The story','g-food':'Food & drinks','sec-features':'Features','sec-hours':'Opening hours','sec-desc':'Description','sec-contact':'Phone','sec-time':'Time needed','sec-cuisine':'Cuisine'};
+function piLabelFor(t){if(!t)return '';var f=t.closest('[id]');while(f&&f.id!=='form'){if(PI_LABEL[f.id])return PI_LABEL[f.id];if(f.closest('#locsEd')||f.id==='locsEd')return 'Locations';if(f.id==='pricePick')return 'Price';if(f.id==='slot-types')return 'Type';if(PI_SEC[f.id])return PI_SEC[f.id];f=f.parentElement&&f.parentElement.closest('[id]')}return ''}
+// In the place boxes only photos can be changed; everything else goes through Paste info
+var RO_OK='#pWrap,.lprow,#jumpBar,#missBar,#loStrip,#loBanner,.lobanner,.actions,.dishbtn,.dlhead,.smjump,.sec-head,.moreinfo';
+function roLock(){var f=$('form');if(!f)return;Array.prototype.forEach.call(f.querySelectorAll('textarea,input:not([type=file]),select'),function(e){if(e.closest(RO_OK))return;if(e.tagName==='SELECT'||e.type==='checkbox'||e.type==='radio'){e.disabled=true;return}if(!e.readOnly){e.readOnly=true;e.classList.add('ro')}})}
+(function(){var f=$('form');if(!f)return;roLock();new MutationObserver(function(){roLock()}).observe(f,{childList:true,subtree:true});
+  f.addEventListener('click',function(e){var t=e.target;if(!E||t.closest(RO_OK))return;if(t.type==='file')return;var c=t.closest('button,[role=button],label,select,input,textarea,a[href]');if(!c||!f.contains(c))return;if(c.tagName==='A'&&!c.closest('.mrow,.mlink'))return;
+    e.preventDefault();e.stopImmediatePropagation();openPasteInfo(piLabelFor(c))},true);
+  ['beforeinput','paste','drop','cut'].forEach(function(ev){f.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&!t.closest(RO_OK)&&/^(TEXTAREA|INPUT)$/.test(t.tagName)&&t.type!=='file'){e.preventDefault();e.stopImmediatePropagation()}},true)})})();
+function openPasteInfo(at){if(!E)return;if(document.querySelector('.pastesheet'))return;var ov=el('div','fixwrap'),sh=el('div','fixsheet pastesheet');sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Paste info');sh.appendChild(el('p','fixq','Paste info'));
+  sh.appendChild(el('p','gtkalso','Paste info from Claude, or change any line. Saving replaces this place\u2019s info. Photos stay as they are.'));var ta=el('textarea');ta.setAttribute('aria-label','Place info');ta.value=placeText(E.data);ta.placeholder='Name: \u2026\nAddress: \u2026\nOpening hours:\n\u2026\nLocations:\n\u2026';sh.appendChild(ta);var pp=el('div','pasteprev'),pdt=el('details','pastechk');pdt.appendChild(el('summary',null,'Check where each part goes'));pdt.appendChild(pp);sh.appendChild(pdt);
   // Read-only preview: each part under the same section name the place page uses, in page order
   var PNAME={name:'Name',price:'Price level',desc:'Description',cuisine:'Cuisine',type:'Type',vibe:'Vibe',addr:'Address',book:'Booking',url:'Website',phone:'Phone',menu:'Menu link',time:'Time needed',hours:'Opening hours',locs:'Locations',food:'Food & drinks',pricing:'Pricing',setm:'Set menu details',features:'Features',deals:'Deals',events:'Events',tips:'Good to know'};
-  var prev=function(){var o=pasteSort(ta.value),ks=Object.keys(PNAME).filter(function(k){return o[k]&&o[k].some(function(x){return String(x).trim()})});pp.textContent='';if(!ta.value.trim()||!ks.length)return;pp.appendChild(el('div','ppt','Goes into'));var ul=el('div','pplist');ul.setAttribute('aria-readonly','true');
+  var prev=function(){var o=pasteSort(ta.value),ks=Object.keys(PNAME).filter(function(k){return o[k]&&o[k].some(function(x){return String(x).trim()})});pp.textContent='';if(!ta.value.trim()||!ks.length)return;var ul=el('div','pplist');ul.setAttribute('aria-readonly','true');
     ks.forEach(function(k){var sec=el('div','ppsec');sec.appendChild(el('div','pph',PNAME[k]));
       if(k==='locs'){var dl=E.data,hv=[dl.loc].concat((dl.locs||[]).map(function(l){return l.loc})).map(addrKey).filter(Boolean),all=parsePasteLocs(o.locs.join('\n'));all.forEach(function(f){var dup=hv.indexOf(addrKey(f.loc))>=0;sec.appendChild(el('div','ppl'+(dup?' ppdup':''),[f.n,f.loc].filter(Boolean).join(' \u00b7 ')+(dup?' (already added)':'')))})}
       else{var ls=o[k].map(function(x){return String(x).replace(/\s+$/,'')});while(ls.length&&!ls[0].trim())ls.shift();ls=ls.filter(function(x,n){return x.trim()||(ls[n-1]||'').trim()});ls.forEach(function(x){sec.appendChild(el('div',x.trim()?'ppl':'ppgap',x.trim()))})}
       ul.appendChild(sec)});pp.appendChild(ul)};ta.addEventListener('input',prev);
 
   function close(){ov.remove();document.removeEventListener('keydown',kd,true)}function kd(e){if(e.key==='Escape'){e.stopImmediatePropagation();close()}}
-  var row=el('div','prow'),fb=el('button','btn primary','Fill boxes'),cb=el('button','btn','Cancel');fb.type=cb.type='button';fb.addEventListener('click',function(){var t=ta.value;if(!t.trim()){ta.focus();return}close();pasteFill(t)});cb.addEventListener('click',close);row.appendChild(fb);row.appendChild(cb);sh.appendChild(row);
-  ov.appendChild(sh);ov.addEventListener('click',function(e){if(e.target===ov)close()});document.addEventListener('keydown',kd,true);document.body.appendChild(ov);ta.focus()});
+  var row=el('div','prow'),fb=el('button','btn primary','Save info'),cb=el('button','btn','Cancel');fb.type=cb.type='button';fb.addEventListener('click',function(){var t=ta.value;if(!t.trim()&&!confirm('Remove all of this place\u2019s info except photos?')){ta.focus();return}close();pasteReplace(t);toast('Info saved')});cb.addEventListener('click',close);row.appendChild(fb);row.appendChild(cb);sh.appendChild(row);
+  ov.appendChild(sh);ov.addEventListener('click',function(e){if(e.target===ov)close()});document.addEventListener('keydown',kd,true);document.body.appendChild(ov);prev();ta.focus();
+  var pos=0;if(at){var m=new RegExp('(^|\n)'+at.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+':','i').exec(ta.value);if(m)pos=m.index+m[1].length+at.length+1;else{ta.value=ta.value.replace(/\s*$/,'')+(ta.value.trim()?'\n':'')+at+': ';pos=ta.value.length;prev()}}else pos=0;
+  try{ta.setSelectionRange(pos,pos);var lh=parseFloat(getComputedStyle(ta).lineHeight)||20;ta.scrollTop=Math.max(0,ta.value.slice(0,pos).split('\n').length-3)*lh}catch(e){}}
+$('pasteBtn').addEventListener('click',function(){openPasteInfo('')});
+// tapping Edit on a saved place opens Paste info with its info
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#sec-name .editbtn');if(!b||!E||E.kind!=='saved')return;var ed0=E;setTimeout(function(){if(E===ed0&&$('form').classList.contains('editall'))openPasteInfo('')},60)});
 // Clear all: empties every box except the name, address (and other locations) and photos; Don't save brings it back
 $('clearAll').addEventListener('click',function(){if(!E)return;if(!confirm('Clear everything except the name, address and photos?'))return;
   var d=E.data,KEEP={name:1,loc:1,lat:1,lng:1,locs:1,locName:1,photos:1,notes:1,ts:1,editedAt:1,id:1};
@@ -3616,9 +3678,9 @@ function paintView(){paintMissingSoon();syncLocView();try{paintLoDiff();if(E)pai
   paintPick();paintPhotos();paintDup();
   $('undoAll').hidden=!(E.kind==='saved'&&E.snap&&$('form').classList.contains('editall')&&snapPlace(E.data)!==E.snap);
   // Done sits at the bottom while editing a saved place
-  var edAll=E.kind==='saved'&&$('form').classList.contains('editall');$('doneBtn').hidden=!edAll;$('pasteBtn').hidden=!(edAll||E.kind==='draft');$('clearAll').hidden=!(edAll||E.kind==='draft');$('form').classList.toggle('donebot',edAll);
+  var edAll=E.kind==='saved'&&$('form').classList.contains('editall');$('doneBtn').hidden=!edAll;$('pasteBtn').hidden=!(edAll||E.kind==='draft');$('clearAll').hidden=true;$('form').classList.toggle('donebot',edAll);
   setTimeout(function(){hideEmptyGroups();if(document.querySelector('.app').classList.contains('adding'))paintJump()},0);
-  var ad=autoDesc(d),dsc=tidyDesc(d.desc)||ad;$('vDesc').hidden=!dsc;$('vDesc').textContent=dsc;
+  var ad=autoDesc(d),dsc=tidyDesc(dropName(d.desc,d.name))||ad;$('vDesc').hidden=!dsc;$('vDesc').textContent=dsc;
   // the vibe sits on the cover photo (V6); with no photo it stays in the type line
   var vibeW=(d.vibe||[]).filter(function(v){return !goodOf(v)}).map(cap1),pvE=$('pVibe'),onPh=!!pvE&&!$('pWrap').hidden&&!!vibeW.length;if(pvE){pvE.textContent=vibeW.join(' · ');pvE.hidden=!onPh}
   var dcu=hasFood(d.types)?d.cuisine:[];var tvl=tidyDesc(d.desc)?[dcu.join(' / '),d.types.join(' / '),(onPh?[]:vibeW).join(', ')].map(function(x){return x.trim()}).filter(Boolean).map(function(x){return cap1(x)}).join(' · '):'';$('vTv').hidden=!tvl;$('vTv').textContent=tvl;paintGood(d);if(document.activeElement!==$('fDesc'))$('fDesc').value=d.desc||'';$('fDesc').placeholder=ad||'One short sentence about this place';requestAnimationFrame(fitDesc);
@@ -3806,13 +3868,13 @@ function sepRe(key){return /\s*[\/,;|\n]+\s*/}
 // Good to know: read free text and sort it into points
 var TIP_RULES=[
   ['BYO',/\bbyo[bw]?\b|bring your own/i],['Cash only',/cash[- ]only|no cards?\b|cards? not accepted/i],['Card only',/card[- ]only|cashless|no cash\b/i],
-  ['Bookings essential',/book(?:ing)?s?\s+(?:are\s+)?(?:essential|required|a must|mandatory)|must book/i],
+  ['Booking essential',/book(?:ing)?s?\s+(?:are\s+)?(?:essential|required|a must|mandatory)|must book/i],
   ['Bookings recommended',/book(?:ing)?s?\s+(?:are\s+)?(?:recommended|advised)|book ahead|reserve ahead|make a booking/i],
   ['Walk-ins only',/walk[- ]?ins?\s+only|no bookings|no reservations/i],
-  ['Queue early',/queue early|get there early|arrive early|go early|long (?:queue|line|wait)s?|(?:queue|line)s? (?:get|gets|is|are) (?:long|huge|massive)|line out the door/i],
-  ['Kid friendly',/kid[- ]friendly|kids welcome|family[- ]friendly|(?:great|good|perfect|ideal) for (?:families|kids)/i],['High chairs',/high ?chairs?/i],['Kids menu',/kids?['’]?\s*menu|children['’]?s menu/i],['No dogs',/no dogs|dogs? not (?:allowed|permitted)|not dog[- ]friendly/i],['Dog friendly',/dog[- ]friendly|dogs welcome|pet[- ]friendly/i],
-  ['Wheelchair accessible',/wheelchair|step[- ]free/i],['Vegan options',/vegan/i],['Vegetarian options',/vegetarian|veggie options/i],
-  ['Gluten free options',/gluten[- ]free|\bgf\b|coeliac|celiac/i],['Free Wi-Fi',/wi-?fi/i],['Free parking',/free parking|free (?:car ?park|on-?site parking)/i],['Street parking',/street parking|parking on the street/i],['Parking',/parking (?:available|on site|out the back|at the back|behind)|(?<!free\s)on-?site parking|car ?park (?:available|on site|out the back)/i],['Chef’s counter',/chef['’]?s counter|counter seat(?:s|ing)?|kitchen counter seat/i],['Open kitchen',/open kitchen/i],['Wood-fired grill',/wood[- ]fired (?:grill|oven|hearth)|charcoal grill|open fire (?:grill|cooking)/i],['Recliner seats',/recliners?(?: seats?)?|reclining seats/i],['Licensed bar',/\bbar (?:inside|on ?site|in the venue)|fully licensed|licensed bar/i],['Takeaway',/take ?away|takeout|take-out|pick-?up orders?|order online for pick-?up|order ahead for pick-?up/i],['Group friendly',/(?:great|good|perfect|ideal) for (?:large )?groups|groups welcome|group[- ]friendly|large groups(?![^.]*\b(?:must|required|have to|need to|banquet|set menu))/i],['City views',/city views?|views? (?:of|over|across) the city|skyline views?/i],['River views',/river views?|overlooks? the river|views? (?:of|over) the river/i],['Ocean views',/ocean views?|sea views?|bay views?|views? (?:of|over) the (?:ocean|sea|bay)/i],
+  ['Often a queue',/often a queue|expect (?:a )?queues?|queue early|get there early|arrive early|go early|long (?:queue|line|wait)s?|(?:queue|line)s? (?:get|gets|is|are) (?:long|huge|massive)|line out the door/i],
+  ['Kid friendly',/kid[- ]friendly|kids welcome|family[- ]friendly|(?:great|good|perfect|ideal) for (?:families|kids)/i],['High chairs',/high ?chairs?/i],['Kids menu',/kids?['’]?\s*menu|children['’]?s menu/i],['No dogs',/no dogs|dogs? not (?:allowed|permitted)|not dog[- ]friendly/i],['Pet friendly',/dog[- ]friendly|dogs? (?:are )?(?:welcome|allowed)|pets? (?:are )?(?:welcome|allowed)|pet[- ]friendly/i],
+  ['Wheelchair accessible',/wheelchair|step[- ]free/i],['Vegan',/(?:fully|all|100%|entirely|completely) vegan|vegan (?:restaurant|cafe|café|bakery|only)/i],['Vegan options',/vegan/i],['Vegetarian',/(?:fully|all|100%|entirely|completely) vegetarian|vegetarian (?:restaurant|cafe|café|only)/i],['Vegetarian options',/vegetarian|veggie options/i],
+  ['Gluten free',/(?:fully|all|100%|entirely|completely) gluten[- ]free|gluten[- ]free (?:restaurant|cafe|café|bakery|kitchen|only)/i],['Gluten free options',/gluten[- ]free|\bgf\b|coeliac|celiac/i],['Free Wi-Fi',/wi-?fi/i],['Free parking',/free parking|free (?:car ?park|on-?site parking)/i],['Street parking',/street parking|parking on the street/i],['Parking',/parking (?:available|on site|out the back|at the back|behind)|(?<!free\s)on-?site parking|car ?park (?:available|on site|out the back)/i],['Chef’s counter',/chef['’]?s counter|counter seat(?:s|ing)?|kitchen counter seat/i],['Open kitchen',/open kitchen/i],['Wood-fired grill',/wood[- ]fired (?:grill|oven|hearth)|charcoal grill|open fire (?:grill|cooking)/i],['Recliner seats',/recliners?(?: seats?)?|reclining seats/i],['Takeaway',/take ?away|takeout|take-out|pick-?up orders?|order online for pick-?up|order ahead for pick-?up/i],['Group friendly',/(?:great|good|perfect|ideal) for (?:large )?groups|groups welcome|group[- ]friendly|large groups(?![^.]*\b(?:must|required|have to|need to|banquet|set menu))/i],['City views',/city views?|views? (?:of|over|across) the city|skyline views?/i],['River views',/river views?|overlooks? the river|views? (?:of|over) the river/i],['Ocean views',/ocean views?|sea views?|bay views?|views? (?:of|over) the (?:ocean|sea|bay)/i],
   ['Kitchen closes early',/kitchen closes early/i],['Happy hour',/happy hour/i],['Minimum spend',/min(?:imum)? spend/i],['No à la carte',/set menu only|degustation only|tasting menu only|no [aà] la carte/i],
   ['Corkage fee',/corkage/i],['Cakeage fee',/cakeage/i]
 ];
@@ -4001,9 +4063,9 @@ FI.fork='<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1-3 3.5-3 6.5V13h3v
 FI.tag='<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>';
 FI.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>';
 // "Good for" tags live in the Vibe list but show on their own: tinted tags under the vibe
-var GOOD_FOR=[['Date night','heart'],['Small groups','users'],['Big groups','tb-users-group'],['Solo','tb-user'],['Family friendly','kid'],['Quick bite','tb-clock'],['Study','tb-book']];
+var GOOD_FOR=[['Date night','heart'],['Small groups','users'],['Big groups','tb-users-group'],['Solo','tb-user'],['Family friendly','kid'],['Quick bite','tb-clock'],['Study','tb-book'],['Functions','tb-calendar']];
 // older wordings count as the same Good for
-var GOOD_ALIAS={'groups':'Small groups','small group':'Small groups','group friendly':'Small groups','good for groups':'Small groups','group dining':'Big groups','big group':'Big groups','large groups':'Big groups','large group':'Big groups','parties':'Big groups','all ages':'Family friendly','kid friendly':'Family friendly','kids':'Family friendly','working':'Study','laptop friendly':'Study'};
+var GOOD_ALIAS={'groups':'Small groups','small group':'Small groups','group friendly':'Small groups','good for groups':'Small groups','group dining':'Big groups','big group':'Big groups','large groups':'Big groups','large group':'Big groups','parties':'Big groups','all ages':'Family friendly','kid friendly':'Family friendly','kids':'Family friendly','working':'Study','laptop friendly':'Study','function':'Functions','function room':'Functions','function rooms':'Functions','private room':'Functions','private rooms':'Functions','private dining':'Functions','private dining room':'Functions','private events':'Functions','events space':'Functions','event space':'Functions','events':'Functions'};
 FI['tb-user']='<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/>';FI['tb-book']='<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/>';
 FI.heart='<path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/>';FI.kid='<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 10l.01 0"/><path d="M15 10l.01 0"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/><path d="M12 3a2 2 0 0 0 0 4"/>';FI.coin='<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1"/><path d="M12 7v10"/>';
 function paintGood(d){var g=$('vGood');if(g){g.textContent='';g.appendChild(el('p','vglab','Good for'));(d.vibe||[]).forEach(function(v){var gf=goodOf(v);if(!gf)return;var sp=el('span','gpill');sp.innerHTML=iconSvg(gf[1]);sp.appendChild(document.createTextNode(gf[0]));g.appendChild(sp)});g.hidden=!g.querySelector('.gpill')}
@@ -4150,11 +4212,34 @@ function buildVibePicker(ed,ta){
     else if(e.key==='Escape'){close()}});
 }
 // Features: words to suggest while typing ("jacuzzi" -> Hot tub), preferring the wording your other places already use
+var TIP_SYN=[
+  ['No à la carte',/set menu only|degustation only|tasting menu only|no [aà] la carte/],
+  ['BYO',/\bbyo\b|bring your own/],
+  ['Cash only',/cash only|cash payments? only|no cards?\b/],
+  ['Card only',/card only|card payments? only|cashless|no cash\b/],
+  ['Booking essential',/book(?:ings?)? (?:are )?(?:essential|required|a must|mandatory)|reservations? (?:essential|required)|must book/],
+  ['Bookings recommended',/book(?:ings?)? (?:ahead|recommended|advised)|reservations? (?:recommended|advised)|reserve ahead|book in advance/],
+  ['Walk-ins only',/walk[- ]ins? only|no bookings|no reservations|bookings not taken/],
+  ['Often a queue',/queue early|get there early|arrive early|go early|expect (?:a )?queues?|long (?:queue|line|wait)s?|lines? out the door|often a queue/],
+  ['Pet friendly',/(?:dog|pet)[- ]friendly|(?:dogs?|pets?) (?:are )?(?:welcome|allowed)/],
+  ['Wheelchair accessible',/wheelchair|step[- ]free|accessible (?:entry|entrance)|ramp access/],
+  ['Vegan',/(?:fully|all|100%|entirely|completely) vegan|vegan (?:restaurant|cafe|café|bakery|only)/],
+  ['Vegan options',/vegan(?: friendly| options?| dishes| menu)?$|plant[- ]based options/],
+  ['Vegetarian',/(?:fully|all|100%|entirely|completely) vegetarian|vegetarian (?:restaurant|cafe|café|only)/],
+  ['Vegetarian options',/vegetarian(?: friendly| options?| dishes| menu)?$|veggie options/],
+  ['Gluten free',/(?:fully|all|100%|entirely|completely) gluten[- ]free|gluten[- ]free (?:restaurant|cafe|café|bakery|kitchen|only)/],
+  ['Gluten free options',/gluten[- ]free(?: friendly| options?| dishes| menu)?$|\bgf\b|coeliac|celiac/],
+  ['Free parking',/free parking|parking is free|free car ?park/],
+  ['Kitchen closes early',/kitchen closes early/],
+  ['Happy hour',/happy hour/],
+  ['Minimum spend',/min(?:imum)? spend/],
+  ['Cakeage fee',/cakeage|cake fee/]
+];
 var FEAT_SYN=[
-  ['Outdoor seating',/outdoor (?:seat|dining|area|tables)|outside (?:seat|tables)|courtyard|(?<!roof )terrace|patio/],
+  ['Outdoor heaters',/heaters?\b|heated (?:outdoor|terrace|courtyard|beer garden|deck|area outside|outdoor area)/],
+  ['Outdoor seating',/outdoor (?:seat|dining|area|tables)|outside (?:seat|tables|area|dining)|seat(?:ing|s)? outside|tables outside|courtyard|(?<!roof )terrace|patio|al ?fresco|footpath (?:dining|tables)|sidewalk tables/],
   ['Booth seating',/\bbooths?\b/],
   ['Bar seating',/bar seat|counter seat|chef[’']?s counter/],
-  ['Private rooms',/private (?:room|dining)|function rooms?|events? spaces?/],
   ['Live music',/live music|\bgigs?\b/],
   ['DJs',/\bdjs?\b/],
   ['Dance floor',/dance ?floor|\bdanc(?:e|es|ing)\b|\bclub\b|nightclub/],
@@ -4170,10 +4255,9 @@ var FEAT_SYN=[
   ['Fire pit',/fire ?pits?|log fire|open fire/],
   ['Free Wi-Fi',/wi-?fi|internet/],
   ['Power outlets',/power (?:outlets?|points?)|\bplugs?\b|sockets?|charging|\busb\b/],
-  ['Dog friendly',/(?:dog|pet)[- ]friendly|(?:dogs?|pets?) (?:are )?welcome/],
+  ['Pet friendly',/(?:dog|pet)[- ]friendly|(?:dogs?|pets?) (?:are )?(?:welcome|allowed)/],
   ['Kids menu',/kids[’']? (?:menu|meals?)|children[’']?s menu/],
   ['BYO',/\bbyo\b/],
-  ['Licensed bar',/licensed|full bar|alcohol served|serves alcohol/],
   ['Set menus',/set menus?|feed me|banquet|chef[’']?s selection|omakase/],
   ['Massages',/massages?|remedial|deep tissue/],
   ['Facials',/facials?|skin treatments?/],
@@ -4187,7 +4271,7 @@ var FEAT_SYN=[
   ['BBQs',/\bbbqs?\b|barbecues?|\bgrills?\b/],
   ['Shop',/\bshop\b|gift shop|\bmerch\b/]
 ];
-function tagSyn(key){return key==='vibe'?VIBE_SYN:FEAT_SYN}
+function tagSyn(key){return key==='vibe'?VIBE_SYN:key==='tips'?TIP_SYN:FEAT_SYN}
 function tagGroups(key,t){var n=norm(t),out=[];tagSyn(key).forEach(function(g){if(g[1].test(n)&&out.indexOf(g[0])<0)out.push(g[0])});return out}
 function tagUse(key){var m={};S.places.forEach(function(p,id){if(E&&E.id===id)return;(p[key]||[]).forEach(function(v){if(key==='vibe'&&goodOf(v))return;var k=norm(v);if(!m[k])m[k]={label:v,n:0};m[k].n++})});return m}
 function tagPref(key,g,use){var best=null;Object.keys(use).forEach(function(k){var u=use[k],gs=tagGroups(key,u.label);if(gs.length===1&&gs[0]===g&&(!best||u.n>best.n))best=u});return best||{label:g,n:0}}
@@ -4197,9 +4281,9 @@ function tagSuggest(key,piece){
   function add(l){var k=norm(l);if(seen[k]||k===n||(key==='vibe'&&goodOf(l)))return;seen[k]=1;out.push({label:l})}
   var gs=tagGroups(key,p);gs.forEach(function(g){add(tagPref(key,g,use).label)});if(gs.length)last='';
   Object.keys(use).sort(function(a,b){return use[b].n-use[a].n}).forEach(function(k){var u=use[k];
-    if(k.indexOf(n)===0||vibeLike(p,u.label)||(last.length>=3&&k.split(/[\s-]+/).some(function(w){return w.indexOf(last)===0})))add(u.label)});
+    if(k.indexOf(n)===0||vibeLike(p,u.label)||(last.length>=4&&k.split(/[\s-]+/).some(function(w){return w.indexOf(last)===0})))add(u.label)});
   tagSyn(key).map(function(g){return g[0]}).forEach(function(l){var k=norm(l);
-    if(k.indexOf(n)===0||(last.length>=3&&k.split(/[\s-]+/).some(function(w){return w.indexOf(last)===0})))add(l)});
+    if(k.indexOf(n)===0||(last.length>=4&&k.split(/[\s-]+/).some(function(w){return w.indexOf(last)===0})))add(l)});
   return out.slice(0,6);
 }
 function tagBetter(key,t,use){var k=norm(t),best=null;
@@ -4262,7 +4346,6 @@ function clashList(d){var out=[],vb=d.vibe||[],ft=d.features||[];
   if(v('Quiet')&&v('Lively'))out.push('Quiet and Lively are both in Vibe');
   if(v('Moody')&&v('Bright'))out.push('Moody and Bright are both in Vibe');
   if(v('Classy')&&d.price===1)out.push('Classy is in Vibe, but the price is $');
-  if(f('BYO')&&f('Licensed bar'))out.push('BYO and Licensed bar are both in Features. Is that right?');
   return out}
 function missJump(id){var t=$(id);if(!t)return;if(!t.offsetParent&&$('moreInfo')&&!$('moreInfo').hidden)$('moreInfo').click();
   t=$(id);if(!t)return;t.scrollIntoView({block:'center',behavior:reduceMotion?'auto':'smooth'});
@@ -4275,6 +4358,60 @@ function paintMissing(){var b=$('missBar');if(!b)return;b.textContent='';if(!E||
   if(!ms.length&&!cl.length){b.appendChild(el('p','mdone','Everything\u2019s filled in'))}
   b.hidden=false}
 function paintMissingSoon(){clearTimeout(MISS_T);MISS_T=setTimeout(paintMissing,60)}
+// one address format: "Shop 3, 12 Smith Street, Fitzroy, VIC 3065"
+var ADDR_TYPES={st:'Street',str:'Street',rd:'Road',ave:'Avenue',av:'Avenue',ln:'Lane',pl:'Place',cres:'Crescent',cr:'Crescent',ct:'Court',crt:'Court',dr:'Drive',pde:'Parade',tce:'Terrace',hwy:'Highway',blvd:'Boulevard',bvd:'Boulevard',cl:'Close',gr:'Grove',gve:'Grove',sq:'Square',arc:'Arcade',esp:'Esplanade',pkwy:'Parkway',cct:'Circuit',wy:'Way',mews:'Mews',walk:'Walk',rise:'Rise',row:'Row',hts:'Heights',mall:'Mall'};
+var ADDR_FULL=['street','road','avenue','lane','place','crescent','court','drive','parade','terrace','highway','boulevard','close','grove','square','arcade','esplanade','parkway','circuit','way','mews','walk','rise','row','heights','mall','alley','track','promenade','quay','strand','plaza','loop','link','vista'];
+var ADDR_STATES={'victoria':'VIC','vic':'VIC','new south wales':'NSW','nsw':'NSW','queensland':'QLD','qld':'QLD','western australia':'WA','wa':'WA','south australia':'SA','sa':'SA','tasmania':'TAS','tas':'TAS','northern territory':'NT','nt':'NT','australian capital territory':'ACT','act':'ACT'};
+function addrTitle(w){if(/^\d/.test(w))return w.toUpperCase();if(/^(?:of|and)$/i.test(w))return w.toLowerCase();return w.toLowerCase().replace(/(^|['’])([a-z])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/^Mc([a-z])/,function(m,b){return 'Mc'+b.toUpperCase()})}
+function addrCase(s){var words=s.split(/\s+/).filter(function(w){return /[a-z]/i.test(w)});var tidy=words.length&&words.every(function(w){return /^[A-Z][a-z'’]|^[A-Z]{2,3}$|^\d/.test(w)||/^(?:of|and|de|la)$/.test(w)});return tidy?s:s.split(/(\s+|-)/).map(function(w){return /^\s+$|^-$/.test(w)?w:addrTitle(w)}).join('')}
+function fmtAddr(a){
+  a=String(a||'').replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').trim().replace(/,?\s*(?:australia|aus|au)\.?$/i,'').replace(/[,\s]+$/,'');
+  if(!a)return '';
+  // state and postcode at the end
+  var tail='',m=a.match(/,?\s*\b(victoria|vic|new south wales|nsw|queensland|qld|western australia|wa|south australia|sa|tasmania|tas|northern territory|nt|australian capital territory|act)\b\.?,?\s*(\d{4})?$/i);
+  if(m&&(m[2]||/,/.test(a.slice(0,m.index+1))||m[1].length>3||/^(?:vic|nsw|qld|tas|act)$/i.test(m[1]))){tail=ADDR_STATES[m[1].toLowerCase()]+(m[2]?' '+m[2]:'');a=a.slice(0,m.index).replace(/[,\s]+$/,'')}
+  else{var pc=a.match(/,?\s*\b(\d{4})$/);if(pc&&/\D/.test(a.slice(0,pc.index))&&/,|\s\S+\s\S+/.test(a.slice(0,pc.index))){tail=pc[1];a=a.slice(0,pc.index).replace(/[,\s]+$/,'')}}
+  var parts=a.split(/\s*,\s*/).filter(Boolean);
+  // no commas: split the suburb off after the street type
+  if(parts.length===1){var ws=parts[0].split(' '),cut=-1;for(var i=1;i<ws.length-1;i++){var k=ws[i].toLowerCase().replace(/\.$/,'');if(ADDR_TYPES[k]||ADDR_FULL.indexOf(k)>=0)cut=i}if(cut>0)parts=[ws.slice(0,cut+1).join(' '),ws.slice(cut+1).join(' ')]}
+  parts=parts.map(function(p,pi){
+    p=p.replace(/\b(shop|unit|suite|level|lvl|kiosk|stall|tenancy)\b\.?/ig,function(w){w=w.toLowerCase().replace('.','');return w==='lvl'?'Level':w.charAt(0).toUpperCase()+w.slice(1)});
+    p=addrCase(p);
+    // street type at the end of a street part is spelled out ("Smith St" -> "Smith Street", "St Kilda" stays)
+    var ws=p.split(' ');if(ws.length>1){var last=ws[ws.length-1],k=last.toLowerCase().replace(/\.$/,'');if(ADDR_TYPES[k]&&/\d|[a-z]/i.test(ws[ws.length-2]))ws[ws.length-1]=ADDR_TYPES[k];p=ws.join(' ')}
+    return p});
+  if(tail){if(/^\d{4}$/.test(tail)&&parts.length)parts[parts.length-1]+=' '+tail;else parts.push(tail)}
+  return parts.join(', ');
+}
+// one phone format: 03 9000 0000, 0412 345 678, 1300 123 456, 13 12 34
+function fmtPhone(p){var raw=String(p||'').replace(/\s+/g,' ').trim();if(!raw)return '';
+  var ext='',em=raw.match(/\s*(?:ext\.?|x)\s*(\d+)$/i);if(em){ext=' ext '+em[1];raw=raw.slice(0,em.index)}
+  var d=raw.replace(/[^\d+]/g,'');
+  if(/^\+61/.test(d))d='0'+d.slice(3);else if(/^0061/.test(d))d='0'+d.slice(4);else if(/^61\d{9}$/.test(d))d='0'+d.slice(2);
+  d=d.replace(/^0(0[2-8])/,'$1');
+  if(/^\+/.test(d))return raw+ext;
+  var m;
+  if((m=d.match(/^(0[45]\d{2})(\d{3})(\d{3})$/)))return m[1]+' '+m[2]+' '+m[3]+ext;
+  if((m=d.match(/^(0[2378])(\d{4})(\d{4})$/)))return m[1]+' '+m[2]+' '+m[3]+ext;
+  if((m=d.match(/^(1[38]00)(\d{3})(\d{3})$/)))return m[1]+' '+m[2]+' '+m[3]+ext;
+  if((m=d.match(/^(13)(\d{2})(\d{2})$/)))return m[1]+' '+m[2]+' '+m[3]+ext;
+  if((m=d.match(/^(\d{4})(\d{4})$/)))return m[1]+' '+m[2]+ext;
+  return raw+ext}
+// Descriptions never say the place's name: "Bar Lume is a cosy wine bar" -> "Cosy wine bar"
+function dropName(t,n){t=String(t||'').trim();n=String(n||'').trim();if(!t||n.length<2)return t;var e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),B='(?:^|(?<=[^A-Za-z0-9]))',A='(?![A-Za-z0-9])';
+  var r=t.replace(new RegExp('^(?:the\\s+)?'+e+A+"\\s*(?:'s|\u2019s)\\s+",'i'),'Its ');
+  r=r.replace(new RegExp('^(?:the\\s+)?'+e+A+'\\s*(?:[,:\u2013\u2014-])?\\s*(?:(?:is|was|has been)\\s+)?(?:an?\\s+|the\\s+)?','i'),'');
+  r=r.replace(new RegExp(B+'(?:at|inside)\\s+(?:the\\s+)?'+e+A,'gi'),'here').replace(new RegExp(B+'(?:the\\s+)?'+e+A+"(?:'s|\u2019s)",'gi'),'its').replace(new RegExp(B+'(?:the\\s+)?'+e+A,'gi'),'it');
+  r=r.replace(/\s{2,}/g,' ').replace(/\s+([,.!?])/g,'$1').trim();if(!r)return t;return r.charAt(0).toUpperCase()+r.slice(1)}
+// Functions is a Good for, not a feature: "Function room" or "Private dining" in Features moves to Good for
+var FUNC_RE=/^(?:function|functions|function rooms?|private (?:dining )?rooms?|private dining|private events?|events? spaces?)$/i;
+// "Kid friendly" in Good to know ticks Family friendly in Good for and leaves Good to know
+var KIDS_RE=/^(?:kids?|child(?:ren)?|family|families)(?:[- ]?friendly| welcome)$|^all ages(?: welcome)?$|^family friendly$/i;
+function moveKids(d){if(!d||!Array.isArray(d.tips))return false;var hit=d.tips.some(function(t){return KIDS_RE.test(String(t).trim())});if(!hit)return false;d.tips=d.tips.filter(function(t){return !KIDS_RE.test(String(t).trim())});if(!Array.isArray(d.vibe))d.vibe=[];if(!d.vibe.some(function(v){return norm(v)==='family friendly'}))d.vibe.push('Family friendly');
+  if(d.raw){['tips','mtips'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.tips.join('\n')});if(typeof d.raw.vibe==='string')d.raw.vibe=d.vibe.join(', ')}return true}
+function moveFunc(d){var k=moveKids(d);if(!d||!Array.isArray(d.features))return k;var hit=d.features.some(function(f){return FUNC_RE.test(String(f).trim())});if(!hit)return k;
+  d.features=d.features.filter(function(f){return !FUNC_RE.test(String(f).trim())});if(!Array.isArray(d.vibe))d.vibe=[];if(!d.vibe.some(function(v){return norm(v)==='functions'}))d.vibe.push('Functions');
+  if(d.raw){['features','mfeatures'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.features.join(', ')});if(typeof d.raw.vibe==='string')d.raw.vibe=d.vibe.join(', ')}return true}
 function goodOf(t){var k=norm(t);if(GOOD_ALIAS[k])k=norm(GOOD_ALIAS[k]);for(var i=0;i<GOOD_FOR.length;i++)if(norm(GOOD_FOR[i][0])===k)return GOOD_FOR[i];return null}
 function iconSvg(k){return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(FI[k]||FI.info)+'</svg>'}
 FI["tb-seedling"]="<path d=\"M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3\"/> <path d=\"M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3\"/> <path d=\"M12 20l0 -10\"/>";
@@ -4726,7 +4863,7 @@ function organiseTips(text){
   });
   chk();
   // notes that belong in other sections
-  var TIP_MOVE=[['features',/^(?:Chef’s counter|Open kitchen|Wood-fired grill|Recliner seats|Licensed bar|Dog friendly|High chairs|Kids menu|Free Wi-Fi|Takeaway)$/],['good',/^Kid friendly$/]];
+  var TIP_MOVE=[['features',/^(?:Chef’s counter|Open kitchen|Wood-fired grill|Recliner seats|Pet friendly|High chairs|Kids menu|Free Wi-Fi|Takeaway)$/],['good',/^Kid friendly$/]];
   var oi=-1,keepSrc=[],gone={};out=out.filter(function(t){oi++;var s0=SIDE_N,kp=(function(){if(mvKept(t)||(src[oi]&&mvKept(src[oi])))return true;
     var lbl=t;TIP_RULES.forEach(function(r){if(lbl===t&&r[1].test(t))lbl=r[0]});
     var pr=t.match(/\bprivate (?:dining )?room\b(?:\s+(?:for|seats?|fits?|holds?)\s+(?:up to\s+)?(\d+))?/i);
@@ -4983,6 +5120,7 @@ function parseTagText(key,text,noRoll){
   // keep "Mochi (strawberry, grape)" together while splitting
   if(key==='food')text=String(text||'').replace(/\(([^)]*)\)/g,function(m,inner){return '('+inner.replace(/\s*&\s*/g,'\u0002').replace(/\s*\+\s*/g,'\u0002').replace(/\s*(?:[,\/;|\n]|\band\b|\bor\b)\s*/g,'\u0001')+')'});
   String(text||'').replace(/\s+(?:also|plus|as well as|along with)\s+/gi,', ').replace(/,?\s+with\s+(?=[a-z])/gi,key==='features'?', ':' with ').split(/\s*(?:[\/,;|\n+&]|\band\b|\bor\b(?!\s+so)|(?<=[.!?])\s)\s*/i).forEach(function(part){
+    if(key==='features'&&/^\s*(?:outdoor |outside |patio )?(?:heaters?|heating)\s*$/i.test(part))part='Outdoor heaters';
     part=part.replace(/\u0005/g,' and ').replace(/\u0006/g,' & ').trim().replace(/[.!?]+$/,'');if(!part)return;
     var qm=part.match(/^\u0003(\d+)\u0003$/);if(qm){var qv=QK[+qm[1]];pieces.push(key==='food'?foodPlural(qv):cap1(qv));return}
     if(/\u0003\d+\u0003/.test(part)&&!(key==='food'&&/\(/.test(part))){pieces.push(cap1(part.replace(/\u0003(\d+)\u0003/g,function(_,n){return QK[+n]}).replace(/\s+/g,' ').trim()));return}
@@ -5018,7 +5156,7 @@ function parseTagText(key,text,noRoll){
   });
   return out;
 }
-function paintTags(key){if(key==='vibe')setTimeout(paintVibePicker,0);if(key==='features')setTimeout(function(){paintTagSame('features')},0);if(key==='types'&&E&&E.data)E.data.types=oneType(E.data.types);
+function paintTags(key){if(key==='vibe')setTimeout(paintVibePicker,0);if(key==='features'||key==='tips')setTimeout(function(){paintTagSame(key)},0);if(key==='types'&&E&&E.data)E.data.types=oneType(E.data.types);
   var inp=$('t-'+key);if(key==='types')setTimeout(paintTypeChips,0);
   if(document.activeElement!==inp){var rw=rawOf(key);inp.value=rw!=null?rw:(key==='vibe'?E.data.vibe.filter(function(v){return !goodOf(v)}).join(', '):E.data[key].join(tagSep(key)))}
   if(key==='types'&&document.activeElement!==inp&&E.data.cuisine.length){var tv=inp.value,miss=E.data.cuisine.filter(function(c){return norm(tv).indexOf(norm(c))<0});if(miss.length)inp.value=miss.join(' / ')+(tv.trim()?' '+tv.trim():'')}
@@ -5132,8 +5270,7 @@ function startDraft(init){
   E.initLoc=E.data.loc;E.data.cat=placeColor(E.data);E.data.raw={};
   
   showEditor();renderList();
-  if(init.paste)setTimeout(function(){$('fName').focus()},0);
-  else if(!coarse)setTimeout(function(){$('fName').focus()},0);
+  var ed0=E;setTimeout(function(){if(E===ed0&&E.kind==='draft')openPasteInfo('')},80);
 }
 // One location: the place shown/edited is the shared version with that location's own boxes on top.
 // Name, type, cuisine, photos and the location list stay shared; address and hours belong to the location.
@@ -5355,7 +5492,7 @@ function cafeAddSync(){var b=$('ckadd-features'),pm=$('pm-features');if(!b||!E)r
   pm.addEventListener('input',function(){if(!E)return;ckSync(key);setRaw('m'+key,pm.value);ckPush(key);cafeAddSync()});
   var sec=r.closest('.sec');(sec||r.parentNode).addEventListener('focusout',function(e){if(!E||e.target===r)return;if(sec&&e.relatedTarget&&sec.contains(e.relatedTarget))return;r.dispatchEvent(new FocusEvent('focusout',{bubbles:true}));setTimeout(function(){ckSync(key,true)},0)});
 })})();
-(function(){var pf=$('pm-features');if(pf)setupTagSuggest('features',pf.parentNode,pf)})();
+(function(){['features','tips'].forEach(function(k){var pf=$('pm-'+k);if(pf)setupTagSuggest(k,pf.parentNode,pf)})})();
 (function(){var f=$('form'),b=el('div','missbar');b.id='missBar';b.hidden=true;b.setAttribute('aria-live','polite');f.insertBefore(b,f.firstChild)})();
 $('hoursMain').addEventListener('input',function(e){if(!E)return;setRaw('hmain',e.target.value);if(!E.hc)hcInit();hoursPush([e.target.value,hcText()].filter(function(x){return x&&x.trim()}).join('\n'))});
 // leaving the box: anything typed for another area or season moves into a card
@@ -5378,6 +5515,8 @@ $('form').addEventListener('input',function(e){
 // Menu and map links: guess from the link if it's a menu or a map (can be changed on its row)
 function linkKind(u){u=String(u||'');if(/google\.[a-z.]+\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps|maps\.apple\.com/i.test(u))return 'map';if(/menu|food|drinks?|wine|dining|carte/i.test(u))return '';return /(?:^|[^a-z])maps?(?:[^a-z]|$)|floor[-_ ]?plans?|site[-_ ]?plans?|layout|wayfinding|precinct/i.test(u)?'map':''}
 $('fAddr').addEventListener('input',function(e){E.data.loc=e.target.value;touched()});
+$('l-phone').addEventListener('change',function(e){if(!E)return;var v=fmtPhone(e.target.value);if(v!==e.target.value){e.target.value=v;E.data.phone=v;touched();paintView()}});
+$('fAddr').addEventListener('change',function(e){if(!E)return;var v=fmtAddr(e.target.value);if(v&&v!==e.target.value){e.target.value=v;E.data.loc=v;touched();paintView()}});
 $('fAddr').addEventListener('keydown',function(e){if(e.key==='Enter'&&$('addrDrop').hidden){e.preventDefault();findAddress()}});
 $('addrFind').addEventListener('click',findAddress);
 document.addEventListener('pointerdown',function(e){
@@ -5421,7 +5560,7 @@ $('backBtn').addEventListener('click',function(){
 $('saveBtn').addEventListener('click',function(){
   if(!E||E.kind!=='draft')return;
   mvSettle();
-  if(!E.data.price){$('pricePick').classList.add('need');$('pricePick').scrollIntoView({block:'center',behavior:'smooth'});toast('Pick a price range ($ to $$$$) first');return}
+  if(!E.data.price){$('pricePick').classList.add('need');toast('Add a price level first, like Price: $$');openPasteInfo('Price');return}
   var d=E.data;d.name=(d.name||'').trim()||'Untitled place';d.url=d.url.trim();d.ts=Date.now();d.cat=placeColor(d);
   var id='p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   var p=Object.assign({id:id},d),rw=Object.assign({},d.raw||{}),ex=E.extra||{tips:[],deals:[]};
@@ -5509,7 +5648,7 @@ function photonAddr(pr){
   var parts=[street,area,tail].filter(Boolean);
   if(!parts.length&&pr.country)parts.push(pr.country);
   else if(pr.country&&pr.countrycode&&pr.countrycode.toUpperCase()!=='AU')parts.push(pr.country);
-  return parts.join(', ');
+  return fmtAddr(parts.join(', '));
 }
 function photonSearch(q){
   var c=ME||screenToLL(V.w/2,V.h/2);
@@ -5678,7 +5817,7 @@ var CUISINE_STRICT=['southern','seafood','australian','irish','swiss','russian',
 var VOCAB_VIBE=[[/date night|romantic|(?<![-\w])dates?(?![-\w])(?! (?:specific|range|of))|date spot/,'Date night'],[/low[- ]key/,'Low-key'],[/wellness|relaxation/,'Wellness'],[/hot springs?|(?<!geo)thermal/,'Hot springs'],[/all ages/,'All ages'],[/\bcasual\b|laid[- ]back|relaxed|\bchill(?:ed|y)?\b/,'Casual'],[/lively|buzz(?:y|ing)|energetic|high[- ]energy|vibrant|bustling/,'Lively'],[/\bcos[yi]\b|cozy|intimate/,'Cosy'],
   [/fancy|upscale|fine dining|elegant|classy|luxur/,'Fancy'],[/late[- ]night|open late|till late|until late/,'Late night'],[/rooftop/,'Rooftop'],[/outdoor|courtyard|beer garden|al fresco|alfresco|terrace/,'Outdoor seating'],
   [/\bviews?\b|waterfront|harbour views|panoramic/,'Great views'],[/groups?\b|share plates|sharing/,'Group dining'],[/\bdjs?\b|dj sets?|turntabl/,'DJs'],[/live music|live (?:bands?|jazz|acoustic|sets?|performances?|musicians?)|\bbands? play|acoustic (?:sets?|nights?|music)|jazz (?:nights?|bands?|trios?|sessions?)|pianists?|piano (?:player|bar)|guitarists?|string quartet|\bmusicians?\b/,'Live music'],[/hidden|secret|speakeasy|laneway/,'Hidden gem'],
-  [/cheap|affordable|budget|bargain|everything is \$/,'Cheap eats'],[/quick bite|takeaway|take-away|grab and go/,'Quick bite'],[/family|kid[- ]friendly|kids/,'Family friendly'],[/dog[- ]friendly|pet[- ]friendly/,'Dog friendly']];
+  [/cheap|affordable|budget|bargain|everything is \$/,'Cheap eats'],[/quick bite|takeaway|take-away|grab and go/,'Quick bite'],[/family|kid[- ]friendly|kids/,'Family friendly'],[/dog[- ]friendly|pet[- ]friendly/,'Pet friendly']];
 var TYPE_RULES=[
   ['Restaurant',/restaurant|bistro|eatery|diner|trattoria|osteria|izakaya|brasserie|steakhouse|pizzeria|taqueria|noodle (?:bar|house)|dining room/],
   ['Food truck',/food truck|food van/],
@@ -6219,7 +6358,7 @@ function priceEl(lv){var s=el('span','price');s.setAttribute('aria-label',PRICE_
 var FRESH_RE=/\b(?:fresh(?:ly)?\s+(?:hand[- ]?made|made|baked|prepared|cooked)|(?:hand[- ]?made|made|baked|prepared|cooked)\s+fresh(?:ly)?|hand[- ]?made|baked)\b[^.!?\n]*\b(?:daily|every day|each day|every morning|each morning)\b|\bmade fresh daily\b/i;
 // what's left after the fresh-daily words: "Pasta handmade daily" -> "Pasta"
 function freshLeft(sn){return unchat(String(sn).replace(/\b(?:in|at|from)\s+(?:our|the|their)\b[^.!?\n]*/i,' ').replace(/\b(?:fresh(?:ly)?|hand[- ]?made|made|baked|prepared|cooked|daily|every day|each day|every morning|each morning|everything|all|is|are|we|our|it'?s)\b/gi,' ').replace(/[.!?]/g,' ')).replace(/^(?:and|&)\s+|\s+(?:and|&)$/i,'').trim()}
-var FEATURES=[[/\bbooths?\b(?! (?:for hire|hire))|booth seating/,'Booth seating'],[FRESH_RE,'Made fresh daily'],[/hand[- ]?(?:made|rolled|pulled|crafted)/,'Handmade'],[/\bwi-?fi\b/,'Free Wi-Fi'],[/\bopen 24(?:\s*hours|\s*hrs|\/7)\b|\b24\/7\b|\b24-hour\b|\bopen (?:all day and night|around the clock)\b/,'Open 24 hours'],[/al ?fresco|outdoor (?:seating|dining|tables)/,'Outdoor seating'],[/mineral pools?|hot pools?|thermal pools?|geothermal|hot springs? pools?/,'Hot mineral pools'],[/cold plunges?(?: pools?)?/,'Cold plunges'],[/\bsaunas?\b/,'Saunas'],[/steam rooms?/,'Steam rooms'],[/clay (?:rituals?|treatments?)/,'Clay rituals'],[/\byoga\b/,'Yoga'],[/breathwork/,'Breathwork'],[/fire (?:&|and) ice/,'Fire & Ice'],[/massages?/,'Massages'],[/facials?/,'Facials'],[/body treatments?/,'Body treatments'],[/private bathing|private baths?/,'Private bathing'],[/spa treatments?/,'Spa treatments'],[/cave pool/,'Cave pool'],[/hilltop pool/,'Hilltop pool'],[/(?:infinity|rooftop|swimming|lap) pool/,'Pool'],[/hot tubs?|jacuzzi|spa baths?/,'Hot tub'],[/\bgym\b/,'Gym'],[/pool tables?|billiards/,'Pool tables'],[/arcade games?|pinball/,'Arcade games'],[/dance ?floor/,'Dance floor'],[/beer garden/,'Beer garden'],[/karaoke rooms?/,'Karaoke rooms'],[/private (?:dining )?rooms?/,'Private rooms'],[/playground/,'Playground'],[/board games/,'Board games'],[/lockers?/,'Lockers'],[/parents?'? room|baby chang/,'Parents room'],[/picnic areas?/,'Picnic area'],[/lawns?\b|gardens?\b(?! view)/,'Gardens'],[/gift shop|\b(?:on-?site|in-?house) shop\b|\bshop on-?site\b|\bhas a shop\b/,'Shop'],[/conference|convention|function rooms?/,'Conference rooms'],[/\bdarts\b/,'Darts'],[/table tennis|ping pong/,'Table tennis'],[/bowling lanes?/,'Bowling lanes']];
+var FEATURES=[[/\bbooths?\b(?! (?:for hire|hire))|booth seating/,'Booth seating'],[FRESH_RE,'Made fresh daily'],[/hand[- ]?(?:made|rolled|pulled|crafted)/,'Handmade'],[/\bwi-?fi\b/,'Free Wi-Fi'],[/\bopen 24(?:\s*hours|\s*hrs|\/7)\b|\b24\/7\b|\b24-hour\b|\bopen (?:all day and night|around the clock)\b/,'Open 24 hours'],[/al ?fresco|outdoor (?:seating|dining|tables)/,'Outdoor seating'],[/mineral pools?|hot pools?|thermal pools?|geothermal|hot springs? pools?/,'Hot mineral pools'],[/cold plunges?(?: pools?)?/,'Cold plunges'],[/\bsaunas?\b/,'Saunas'],[/steam rooms?/,'Steam rooms'],[/clay (?:rituals?|treatments?)/,'Clay rituals'],[/\byoga\b/,'Yoga'],[/breathwork/,'Breathwork'],[/fire (?:&|and) ice/,'Fire & Ice'],[/massages?/,'Massages'],[/facials?/,'Facials'],[/body treatments?/,'Body treatments'],[/private bathing|private baths?/,'Private bathing'],[/spa treatments?/,'Spa treatments'],[/cave pool/,'Cave pool'],[/hilltop pool/,'Hilltop pool'],[/(?:infinity|rooftop|swimming|lap) pool/,'Pool'],[/hot tubs?|jacuzzi|spa baths?/,'Hot tub'],[/\bgym\b/,'Gym'],[/pool tables?|billiards/,'Pool tables'],[/arcade games?|pinball/,'Arcade games'],[/dance ?floor/,'Dance floor'],[/beer garden/,'Beer garden'],[/karaoke rooms?/,'Karaoke rooms'],[/private (?:dining )?rooms?|function rooms?/,'Function room'],[/playground/,'Playground'],[/board games/,'Board games'],[/lockers?/,'Lockers'],[/parents?'? room|baby chang/,'Parents room'],[/picnic areas?/,'Picnic area'],[/lawns?\b|gardens?\b(?! view)/,'Gardens'],[/gift shop|\b(?:on-?site|in-?house) shop\b|\bshop on-?site\b|\bhas a shop\b/,'Shop'],[/conference|convention|function rooms?/,'Conference rooms'],[/\bdarts\b/,'Darts'],[/table tennis|ping pong/,'Table tennis'],[/bowling lanes?/,'Bowling lanes']];
 function findFeatures(n){var r=FEATURES.filter(function(f){return f[0].test(n)}).map(function(f){return f[1]});if(r.indexOf('Made fresh daily')>=0)r=r.filter(function(x){return x!=='Handmade'});return r}
 // "Allow at least 3–4 hours" -> "3–4 hours"
 function shortTime(t){if(/^(?:about\s+)?(?:half(?: a)?|½)\s*day$/i.test(String(t).trim()))return '~4 hrs';if(/^(?:about\s+)?(?:a\s+)?(?:full|whole)\s+day$/i.test(String(t).trim()))return '~8 hrs';return String(t).replace(/^about\s+/i,'~').replace(/^at least\s+/i,'').replace(/hours/,'hrs').replace(/hour/,'hr').replace(/minutes?/,'min')+(/^at least/i.test(t)?'+':'')}
