@@ -3712,8 +3712,8 @@ function paintView(){paintMissingSoon();syncLocView();try{paintLoDiff();if(E)pai
   setTimeout(function(){hideEmptyGroups();if(document.querySelector('.app').classList.contains('adding'))paintJump()},0);
   var ad=autoDesc(d),dsc=tidyDesc(dropName(d.desc,d.name))||ad;$('vDesc').hidden=!dsc;$('vDesc').textContent=dsc;
   // the vibe sits on the cover photo (V6); with no photo it stays in the type line
-  var vibeW=(d.vibe||[]).filter(function(v){return !goodOf(v)}).map(cap1),pvE=$('pVibe'),onPh=!!pvE&&!$('pWrap').hidden&&!!vibeW.length;if(pvE){pvE.textContent=vibeW.join(' · ');pvE.hidden=!onPh}
-  var dcu=hasFood(d.types)?d.cuisine:[];var tvl=tidyDesc(d.desc)?[dcu.join(' / '),d.types.join(' / '),(onPh?[]:vibeW).join(', ')].map(function(x){return x.trim()}).filter(Boolean).map(function(x){return cap1(x)}).join(' · '):'';$('vTv').hidden=!tvl;$('vTv').textContent=tvl;paintGood(d);if(document.activeElement!==$('fDesc'))$('fDesc').value=d.desc||'';$('fDesc').placeholder=ad||'One short sentence about this place';requestAnimationFrame(fitDesc);
+  var vibeW=(d.vibe||[]).filter(function(v){return !goodOf(v)}).map(cap1),pvE=$('pVibe'),onPh=!!pvE&&!$('pWrap').hidden&&!!vibeW.length;if(pvE){pvE.textContent='';pvE.hidden=true}
+  var dcu=hasFood(d.types)?d.cuisine:[];var tvl=tidyDesc(d.desc)?[dcu.join(' / '),d.types.join(' / ')].map(function(x){return x.trim()}).filter(Boolean).map(function(x){return cap1(x)}).join(' · '):'';$('vTv').hidden=!tvl;$('vTv').textContent=tvl;paintGood(d);if(document.activeElement!==$('fDesc'))$('fDesc').value=d.desc||'';$('fDesc').placeholder=ad||'One short sentence about this place';requestAnimationFrame(fitDesc);
   $('vName').textContent=(d.name||'').trim()||'Untitled place';if(d.price)$('vName').appendChild(priceEl(d.price));if(d.time){var tsp=el('span','ptime');tsp.setAttribute('aria-label','Time needed '+d.time);tsp.appendChild(document.createTextNode(shortTime(d.time)));$('vName').appendChild(tsp)}
   v=$('v-pricing');v.textContent='';paintPricing(v,d);
   v=$('v-need');v.textContent='';var nr=needRows(d);$('sec-need').hidden=!nr.length;
