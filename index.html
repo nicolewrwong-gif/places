@@ -3666,7 +3666,7 @@ function piLabelFor(t){if(!t)return '';var f=t.closest('[id]');while(f&&f.id!=='
 var RO_OK='#pWrap,.lprow,#jumpBar,#missBar,#loStrip,#loBanner,.lobanner,.actions,.dishbtn,.dlhead,.smjump,.sec-head,.moreinfo';
 function roLock(){var f=$('form');if(!f)return;Array.prototype.forEach.call(f.querySelectorAll('textarea,input:not([type=file]),select'),function(e){if(e.closest(RO_OK))return;if(e.tagName==='SELECT'||e.type==='checkbox'||e.type==='radio'){e.disabled=true;return}if(!e.readOnly){e.readOnly=true;e.classList.add('ro')}if(e.placeholder&&e.placeholder!=='Add in Paste info')e.placeholder='Add in Paste info'})}
 (function(){var f=$('form');if(!f)return;roLock();new MutationObserver(function(){roLock()}).observe(f,{childList:true,subtree:true});
-  f.addEventListener('click',function(e){var t=e.target;if(!E||t.closest(RO_OK))return;if(t.type==='file')return;var c=t.closest('button,[role=button],label,select,input,textarea,a[href]');if(!c||!f.contains(c))return;if(c.tagName==='A'&&!c.closest('.mrow,.mlink'))return;
+  f.addEventListener('click',function(e){var t=e.target;if(!E||t.closest(RO_OK))return;if(!(f.classList.contains('editall')||E.kind==='draft'))return;if(t.type==='file')return;var c=t.closest('button,[role=button],label,select,input,textarea,a[href]');if(!c||!f.contains(c))return;if(c.tagName==='A'&&!c.closest('.mrow,.mlink'))return;
     e.preventDefault();e.stopImmediatePropagation();openPasteInfo(piLabelFor(c))},true);
   ['beforeinput','paste','drop','cut'].forEach(function(ev){f.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&!t.closest(RO_OK)&&/^(TEXTAREA|INPUT)$/.test(t.tagName)&&t.type!=='file'){e.preventDefault();e.stopImmediatePropagation()}},true)})})();
 function openPasteInfo(at){if(!E)return;if(document.querySelector('.pastesheet'))return;var ov=el('div','fixwrap'),sh=el('div','fixsheet pastesheet');sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Paste info');sh.appendChild(el('p','fixq','Paste info'));
@@ -4449,7 +4449,10 @@ function moveKids(d){if(!d||!Array.isArray(d.tips))return false;var hit=d.tips.s
 var EXTM_RE=/extensive (?:food )?menu|(?:huge|big|large|long|massive|wide|broad) menu|menu is (?:huge|extensive|big|massive|long)|(?:wide|huge|big|large) (?:range|selection|variety) of (?:dishes|food|meals)|lots of (?:dishes|options on the menu)/i;
 function moveMenu(d){if(!d||!Array.isArray(d.tips))return false;var isM=function(t){t=String(t).trim();return EXTM_RE.test(t)&&t.split(/\s+/).length<=7};if(!d.tips.some(isM))return false;d.tips=d.tips.filter(function(t){return !isM(t)});if(!Array.isArray(d.features))d.features=[];if(!d.features.some(function(f){return norm(f)==='extensive menu'}))d.features.push('Extensive menu');
   if(d.raw){['tips','mtips'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.tips.join('\n')});['features','mfeatures'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.features.join(', ')})}return true}
-function moveFunc(d){var k=moveKids(d);k=moveMenu(d)||k;if(!d||!Array.isArray(d.features))return k;var hit=d.features.some(function(f){return FUNC_RE.test(String(f).trim())});if(!hit)return k;
+// "People watching" is a Good to know line, not a Good for
+function movePeople(d){if(!d||!Array.isArray(d.vibe))return false;var re=/^(?:great |good )?(?:for )?people[- ]?watching$/i;if(!d.vibe.some(function(v){return re.test(String(v).trim())}))return false;d.vibe=d.vibe.filter(function(v){return !re.test(String(v).trim())});if(!Array.isArray(d.tips))d.tips=[];if(!d.tips.some(function(t){return /people[- ]?watching/i.test(t)}))d.tips.push('People watching');
+  if(d.raw){if(typeof d.raw.vibe==='string')d.raw.vibe=d.vibe.join(', ');['tips','mtips'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.tips.join('\n')})}return true}
+function moveFunc(d){var k=moveKids(d);k=moveMenu(d)||k;k=movePeople(d)||k;if(!d||!Array.isArray(d.features))return k;var hit=d.features.some(function(f){return FUNC_RE.test(String(f).trim())});if(!hit)return k;
   d.features=d.features.filter(function(f){return !FUNC_RE.test(String(f).trim())});if(!Array.isArray(d.vibe))d.vibe=[];if(!d.vibe.some(function(v){return norm(v)==='functions'}))d.vibe.push('Functions');
   if(d.raw){['features','mfeatures'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.features.join(', ')});if(typeof d.raw.vibe==='string')d.raw.vibe=d.vibe.join(', ')}return true}
 function goodOf(t){var k=norm(t);if(GOOD_ALIAS[k])k=norm(GOOD_ALIAS[k]);for(var i=0;i<GOOD_FOR.length;i++)if(norm(GOOD_FOR[i][0])===k)return GOOD_FOR[i];return null}
@@ -6221,9 +6224,10 @@ function pricingFromText(t){
   // tidy each price: "$5.30 - $6.00" -> "$5.30–6" ; "Mochi are" -> "Mochi"
   var tidyPr=centsPr;
   gs.forEach(function(g){g.it.forEach(function(r){if(/\s*\+$/.test(r[0]||'')){r[0]=r[0].replace(/\s*\+$/,'');if(!/^\+/.test(r[1]))r[1]='+'+r[1]}r[1]=tidyPr(r[1]);r[0]=String(r[0]||'').replace(/\s+(?:are|is|cost|costs|go for|for|at|priced at)$/i,'').trim();});});
-  gs.forEach(function(g){g.it.forEach(function(r){var k=String(r[0]||'').trim().toLowerCase();if(PL_WORD[k])r[0]=PL_WORD[k];else if(r[0])r[0]=cap1(String(r[0]).trim())});if(g.n){var gk=g.n.trim().toLowerCase();g.n=PL_WORD[gk]||cap1(g.n.trim())}});
+  var POVL={};Object.keys(POV).forEach(function(k){POVL[k.trim().toLowerCase()]=POV[k]});
+  gs.forEach(function(g){g.it.forEach(function(r){var k=String(r[0]||'').trim().toLowerCase();if(PL_WORD[k])r[0]=PL_WORD[k];else if(r[0])r[0]=cap1(String(r[0]).trim());r.k0=k});if(g.n){var gk=g.n.trim().toLowerCase();g.n=PL_WORD[gk]||cap1(g.n.trim())}});
   // overrides from the zoo-style lines above, and "Additional child … $13" goes under the item above it
-  gs.forEach(function(g){var keep=[];g.it.forEach(function(r){var po=POV[r[0]];if(po){if(po.pr!=null)r[1]=po.pr;if(po.note)r[2]=po.note}
+  gs.forEach(function(g){var keep=[];g.it.forEach(function(r){var po=(r.k0!=null&&POVL[r.k0])||POV[r[0]];if(po){if(po.pr!=null)r[1]=po.pr;if(po.note)r[2]=po.note}
     var ad=String(r[0]).match(/^(?:each\s+)?(?:additional|extra)\s+([a-z]+)\b/i);if(ad&&keep.length&&/\$\s?\d/.test(r[1])){var pv=keep[keep.length-1],an='+1 '+ad[1].toLowerCase()+' '+centsPr(r[1]);pv[2]=pv[2]&&!/^\d+\s*(?:min|hrs?|hours?)$/i.test(pv[2])?pv[2]+' · '+an:an;return}
     keep.push(r)});g.it=keep});
   // "Twilight entry after 5pm" -> "Twilight entry (after 5pm)", like "Rooms (per hour)"
