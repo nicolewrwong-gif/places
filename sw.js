@@ -1,5 +1,5 @@
 // Place Pins service worker: offline app shell + cached Google Fonts.
-const VERSION = 'v6';
+const VERSION = 'v7';
 const SHELL = `place-pins-shell-${VERSION}`;
 const RUNTIME = `place-pins-runtime-${VERSION}`;
 const ASSETS = [
