@@ -1767,9 +1767,9 @@ var TAGS={
     sug:['Cocktails','Wine','Beer','Coffee','Dumplings','Burgers','Pizza','Pasta','Seafood','Oysters','Sushi','Ramen','Tacos','Steak','Dessert','Crepes','Brunch','Gelato']},
   vibe:{label:'Vibe',max:12,eatOnly:false,sugN:20,ph:'What\u2019s it like?',
     sug:['Low-key','Cosy','Lively','Intimate','Classy','Quiet','Crowded','Moody','Bright','Retro','Rustic','Minimal','Grand','Hidden','Scenic','Outdoor','Interactive']},
-  features:{label:'Features',max:20,len:120,eatOnly:false,sugN:12,ph:'What do they have?',sug:['Outdoor seating','Outdoor heaters','Booth seating','Bar seating','Live music','DJs','Dance floor','Karaoke','Pool tables','Arcade games','Board games','Darts','Table tennis','Rooftop','Open kitchen','Fireplace','Fire pit','Free Wi-Fi','Power outlets','Pet friendly','Kids menu','BYO','Set menus','Extensive menu','Big portions','Open 24 hours','Massages','Facials','Body treatments','Cold plunges','Saunas','Steam rooms','Hot tub','Gym','Picnic area','BBQs','Shop']},
+  features:{label:'Features',max:20,len:120,eatOnly:false,sugN:12,ph:'What do they have?',sug:['Outdoor seating','Outdoor heaters','Booth seating','Bar seating','Live music','DJs','Dance floor','Karaoke','Pool tables','Arcade games','Board games','Darts','Table tennis','Rooftop','Open kitchen','Fireplace','Fire pit','Free Wi-Fi','Power outlets','Pet friendly','Kids menu','BYO','Set menus','Extensive menu','Big portions','Open 24 hours','Vegan options','Vegetarian options','Gluten free options','Dairy free options','Vegan','Vegetarian','Gluten free','Massages','Facials','Body treatments','Cold plunges','Saunas','Steam rooms','Hot tub','Gym','Picnic area','BBQs','Shop']},
   tips:{label:'Good to know',max:40,eatOnly:false,sugN:8,ph:'Write anything useful',len:200,
-    sug:['No à la carte','BYO','Cash only','Card only','Bookings recommended','Booking essential','Walk-ins only','Often a queue','Pet friendly','Wheelchair accessible','Vegan options','Vegan','Vegetarian options','Vegetarian','Gluten free options','Gluten free','Free parking','Kitchen closes early','Happy hour','Minimum spend','Cakeage fee']}
+    sug:['No à la carte','BYO','Cash only','Card only','Bookings recommended','Booking essential','Walk-ins only','Often a queue','Pet friendly','Wheelchair accessible','Free parking','Kitchen closes early','Happy hour','Minimum spend','Cakeage fee']}
 };
 var TAG_KEYS=['types','cuisine','food','vibe','features','tips'];
 // Search only: "dessert" finds places with desserts on the menu, "delivery" finds places that deliver
@@ -1872,7 +1872,7 @@ function visiblePlaces(){
     if(S.fGrp&&S.fGrp!=='all'&&!p.types.some(function(t){return typeColor(t)===S.fGrp})&&!(S.fGrp==='other'&&!p.types.length)&&!(S.fGrp==='dessert'&&hasDessert(p)))return false;
     if(!hasTag(p.types,S.fCat))return false;
     if(!hasTag(p.cuisine,S.fCuisine)||!hasFoodGroup(p,S.fFood)||!hasTag(p.vibe,S.fVibe)||!hasTag(tipTags(p),S.fTips))return false;
-    if(S.fFoodQ){var fq=norm(S.fFoodQ),fqa=ampN(S.fFoodQ);if(!p.food.some(function(f){return norm(f).indexOf(fq)>=0||ampN(f).indexOf(fqa)>=0})&&!(p.tips||[]).some(function(t){return /^dietary\b|vegan|vegetarian|gluten|dairy|nut[- ]free|halal|kosher|coeliac/i.test(t)&&norm(t).indexOf(fq)>=0}))return false}
+    if(S.fFoodQ){var fq=norm(S.fFoodQ),fqa=ampN(S.fFoodQ);if(!p.food.some(function(f){return norm(f).indexOf(fq)>=0||ampN(f).indexOf(fqa)>=0})&&!(p.tips||[]).concat(p.features||[]).some(function(t){return /^dietary\b|vegan|vegetarian|gluten|dairy|nut[- ]free|halal|kosher|coeliac/i.test(t)&&norm(t).indexOf(fq)>=0}))return false}
     if(S.fDeal!=='all'&&!dealOn(p,S.fDeal))return false;
     if(S.fOpen&&!((p.locs||[]).length?allLocs(p).some(function(x){return x.hours&&isOpenNow({hours:x.hours})}):isOpenNow(p)))return false;
     if(S.fDealToday&&!dealOn(p,todayKey()))return false;
@@ -2855,7 +2855,7 @@ function cafeHours(d,name){var n=norm(name),g=(d.ohours||[]).filter(function(x){
 // cafes named only in the hours ("The Terrace Café: Mon–Fri 8am–4pm") get a card too
 function cafeCardsFromHours(d){var have=(d.features||[]).map(cafeParts).filter(Boolean).map(function(c){return norm(c.name)});return (d.ohours||[]).filter(function(g){return CAFE_W.test(g.n)&&!have.some(function(h){var k=norm(g.n);return h===k||h.indexOf(k)>=0||k.indexOf(h)>=0})}).map(function(g){return g.n})}
 function cafeHere(d){return !!(d&&!hasFood(d.types)&&((d.features||[]).some(isCafeFeat)||cafeCardsFromHours(d).length))}
-function cafeDiet(d){if(!cafeHere(d))return [];return (d.tips||[]).filter(function(t){return !needOf(t)}).map(gtkHead).filter(function(g){return g[0]==='Dietary'}).map(function(g){return g[1]})}
+function cafeDiet(d){if(!cafeHere(d))return [];return (d.features||[]).filter(isDietFeat).concat((d.tips||[]).filter(function(t){return !needOf(t)}).map(gtkHead).filter(function(g){return g[0]==='Dietary'}).map(function(g){return g[1]}))}
 
 function cafeCard(t,fd,diet,d){var cp=cafeParts(t)||{kind:'cafe',name:String(t),det:''},name=cp.name,dets=cp.det.split(/\s*,\s*/).filter(Boolean),loc=[],food=[],seat=[],other=[];
   dets.forEach(function(x){if(/^(?:near|by|at|next to|on|opposite|inside|in|upstairs|downstairs|beside|behind|outside|level|ground floor|top floor)\b/i.test(x))loc.push(x);else if(/\b(?:seating|seats|tables|terrace|deck|courtyard|patio|indoor|outdoor|alfresco|undercover|shade|views?)\b/i.test(x))seat.push(x);else if(/\b(?:open|closes|wifi|toilets?|card|cash)\b/i.test(x))other.push(x);else food.push(x)});
@@ -3858,7 +3858,7 @@ function paintView(){paintMissingSoon();syncLocView();try{paintLoDiff();if(E)pai
 
       if(lvr.length){var lu=el('ul','vtips vico'+(nblk?' gap':''));lvr.forEach(function(r){var e=el('li');var ic=el('span','gico');ic.innerHTML=iconSvg('tb-stairs');e.appendChild(ic);var tx=el('span');tx.appendChild(el('strong','dayb',r[0]+':'));tx.appendChild(document.createTextNode(' '+r[1]));e.appendChild(tx);lu.appendChild(e)});vv.appendChild(lu)}
       return}
-    if(key==='features'){var fu=el('ul','vfeat'),cafeDone=false;var fl0=d.features.filter(function(t){return !featLevel(t)}).concat(lateFeat(d));fl0.filter(isCafeFeat).concat(cafeCardsFromHours(d)).concat(fl0.filter(function(t){return !isCafeFeat(t)})).forEach(function(t){if(isCafeFeat(t)){fu.appendChild(cafeCard(t,cafeDone?null:d.food,cafeDone?null:cafeDiet(d),d));cafeDone=true;return}var fi=el('li'),fm=String(t).match(/^(.*?)\s*\(([^)]+)\)$/);var fe=el('span','femo');fe.innerHTML=featIcon(t);fi.appendChild(fe);var ft=el('span','ftx',fm?fm[1]:t);if(fm)ft.appendChild(el('span','fsub',fm[2]));fi.appendChild(ft);fu.appendChild(fi)});vv.appendChild(fu);return}
+    if(key==='features'){var fu=el('ul','vfeat'),cafeDone=false;var fl0=d.features.filter(function(t){return !featLevel(t)&&!(cafeHere(d)&&isDietFeat(t))}).concat(lateFeat(d));fl0.filter(isCafeFeat).concat(cafeCardsFromHours(d)).concat(fl0.filter(function(t){return !isCafeFeat(t)})).forEach(function(t){if(isCafeFeat(t)){fu.appendChild(cafeCard(t,cafeDone?null:d.food,cafeDone?null:cafeDiet(d),d));cafeDone=true;return}var fi=el('li'),fm=String(t).match(/^(.*?)\s*\(([^)]+)\)$/);var fe=el('span','femo');fe.innerHTML=featIcon(t);fi.appendChild(fe);var ft=el('span','ftx',fm?fm[1]:t);if(fm)ft.appendChild(el('span','fsub',fm[2]));fi.appendChild(ft);fu.appendChild(fi)});vv.appendChild(fu);return}
     if(key==='types'){var tp=el('p','vtext vtype'),first=true;
       (hasFood(d.types)?d.cuisine:[]).forEach(function(c,i){if(i)tp.appendChild(document.createTextNode(' / '));var sp=el('span',null,c);tp.appendChild(sp);first=false});
       d.types.forEach(function(t,i){tp.appendChild(document.createTextNode(i?' / ':(first?'':' ')));var sp=el('span',null,first&&!i?t:t.toLowerCase());tp.appendChild(sp)});
@@ -4296,12 +4296,6 @@ var TIP_SYN=[
   ['Often a queue',/queue early|get there early|arrive early|go early|expect (?:a )?queues?|long (?:queue|line|wait)s?|lines? out the door|often a queue/],
   ['Pet friendly',/(?:dog|pet)[- ]friendly|(?:dogs?|pets?) (?:are )?(?:welcome|allowed)/],
   ['Wheelchair accessible',/wheelchair|step[- ]free|accessible (?:entry|entrance)|ramp access/],
-  ['Vegan',/(?:fully|all|100%|entirely|completely) vegan|vegan (?:restaurant|cafe|café|bakery|only)/],
-  ['Vegan options',/vegan(?: friendly| options?| dishes| menu)?$|plant[- ]based options/],
-  ['Vegetarian',/(?:fully|all|100%|entirely|completely) vegetarian|vegetarian (?:restaurant|cafe|café|only)/],
-  ['Vegetarian options',/vegetarian(?: friendly| options?| dishes| menu)?$|veggie options/],
-  ['Gluten free',/(?:fully|all|100%|entirely|completely) gluten[- ]free|gluten[- ]free (?:restaurant|cafe|café|bakery|kitchen|only)/],
-  ['Gluten free options',/gluten[- ]free(?: friendly| options?| dishes| menu)?$|\bgf\b|coeliac|celiac/],
   ['Free parking',/free parking|parking is free|free car ?park/],
   ['Kitchen closes early',/kitchen closes early/],
   ['Happy hour',/happy hour/],
@@ -4309,6 +4303,13 @@ var TIP_SYN=[
   ['Cakeage fee',/cakeage|cake fee/]
 ];
 var FEAT_SYN=[
+  ['Vegan',/(?:fully|all|100%|entirely|completely) vegan|vegan (?:restaurant|cafe|café|bakery|only)/],
+  ['Vegan options',/vegan(?: friendly| options?| dishes| menu)?$|plant[- ]based options/],
+  ['Vegetarian',/(?:fully|all|100%|entirely|completely) vegetarian|vegetarian (?:restaurant|cafe|café|only)/],
+  ['Vegetarian options',/vegetarian(?: friendly| options?| dishes| menu)?$|veggie options/],
+  ['Gluten free',/(?:fully|all|100%|entirely|completely) gluten[- ]free|gluten[- ]free (?:restaurant|cafe|café|bakery|kitchen|only)/],
+  ['Gluten free options',/gluten[- ]free(?: friendly| options?| dishes| menu)?$|\bgf\b|coeliac|celiac/],
+  ['Dairy free options',/dairy[- ]free(?: friendly| options?| dishes| menu)?$|lactose[- ]free/],
   ['Extensive menu',/extensive (?:food )?menu|(?:huge|big|large|long|massive|wide|broad) menu|menu is (?:huge|extensive|big|massive|long)|(?:wide|huge|big|large) (?:range|selection|variety) of (?:dishes|food|meals)|lots of (?:dishes|options on the menu)/],
   ['Outdoor heaters',/heaters?\b|heated (?:outdoor|terrace|courtyard|beer garden|deck|area outside|outdoor area)/],
   ['Outdoor seating',/outdoor (?:seat|dining|area|tables)|outside (?:seat|tables|area|dining)|seat(?:ing|s)? outside|tables outside|courtyard|(?<!roof )terrace|patio|al ?fresco|footpath (?:dining|tables)|sidewalk tables/],
@@ -4488,6 +4489,19 @@ var BIGP_RE=/^(?:big portions?|generous portions?|huge portions?|large portions?
 var HOL_RE=/^closed (?:for |over |during )?(?:the )?(?:christmas|xmas|new year|holidays?|summer|winter|\d+ weeks?|two weeks|a week|public holidays?|easter|january)\b|holiday closure|christmas closure|closed (?:on )?public holidays|closed from \d/i;
 function moveHol(d){if(!d||!Array.isArray(d.tips))return false;var hs=d.tips.filter(function(t){return HOL_RE.test(String(t).trim())});if(!hs.length)return false;d.tips=d.tips.filter(function(t){return hs.indexOf(t)<0});if(!Array.isArray(d.hnotes))d.hnotes=[];hs.forEach(function(h){if(d.hnotes.indexOf(h)<0)d.hnotes.push(h)});
   if(d.raw){['tips','mtips'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.tips.join('\n')});if(typeof d.raw.hmain==='string'&&d.raw.hmain.trim())hs.forEach(function(h){if(d.raw.hmain.indexOf(h)<0)d.raw.hmain=d.raw.hmain.replace(/\s*$/,'')+'\n'+h})}return true}
+// Dietary lines ("Vegan options", "Vegan and gluten free options", "Fully vegan") are features; lines with more detail stay in Good to know
+var DIET_FX={vegan:'Vegan',vegetarian:'Vegetarian','gluten free':'Gluten free','dairy free':'Dairy free'};
+function dietFeats(t){var s=String(t||'').trim().toLowerCase().replace(/[.!]+$/,'').replace(/\s+/g,' ').replace(/plant[- ]based/g,'vegan').replace(/\bveggie\b/g,'vegetarian').replace(/gluten-free|\bgf\b|co?eliac[- ]friendly/g,'gluten free').replace(/dairy-free/g,'dairy free');
+  if(!s||s.split(' ').length>8)return null;var W='(vegan|vegetarian|gluten free|dairy free)';
+  var m=s.match(new RegExp('^(?:(?:fully|all|100%|entirely|completely) )'+W+'(?: (?:restaurant|cafe|café|bakery|kitchen|menu))?$'))||s.match(new RegExp('^'+W+'(?: (?:restaurant|cafe|café|bakery|kitchen|only))?$'));
+  if(m)return [DIET_FX[m[1]]];
+  s=s.replace(/^(?:lots of|plenty of|good|great|many|some|has|have|offers?|with|heaps of|range of|a range of)\s+/,'').replace(/\s+(?:options?|friendly|dishes|choices|menu|items)(?:\s+available)?$|\s+available$/,'');
+  var ps=s.split(/\s*,\s*|\s+(?:and|&)\s+|\s*\/\s*/).filter(Boolean);if(!ps.length||!ps.every(function(x){return DIET_FX[x]}))return null;
+  return ps.map(function(x){return DIET_FX[x]+' options'})}
+function isDietFeat(t){return /^(?:vegan|vegetarian|gluten free|dairy free)(?: options)?$/i.test(String(t||'').trim())}
+function moveDiet(d){if(!d||!Array.isArray(d.tips))return false;var hit=false,keep=[];d.tips.forEach(function(t){var f=dietFeats(t);if(!f){keep.push(t);return}hit=true;if(!Array.isArray(d.features))d.features=[];f.forEach(function(x){var full=x.replace(/ options$/,'');if(d.features.some(function(y){return norm(y)===norm(x)||norm(y)===norm(full)}))return;if(x===full)d.features=d.features.filter(function(y){return norm(y)!==norm(x+' options')});d.features.push(x)})});
+  if(!hit)return false;d.tips=keep;
+  if(d.raw){['tips','mtips'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.tips.join('\n')});['features','mfeatures'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.features.join(', ')})}return true}
 function moveTipFeat(d){if(!d||!Array.isArray(d.tips))return false;var hit=false;[[BIGP_RE,'Big portions'],[H24_RE,'Open 24 hours']].forEach(function(x){if(!d.tips.some(function(t){return x[0].test(String(t).trim())}))return;hit=true;d.tips=d.tips.filter(function(t){return !x[0].test(String(t).trim())});if(!Array.isArray(d.features))d.features=[];if(!d.features.some(function(f){return norm(f)===norm(x[1])}))d.features.push(x[1])});
   if(hit&&d.raw){['tips','mtips'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.tips.join('\n')});['features','mfeatures'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.features.join(', ')})}return hit}
 var EXTM_RE=/extensive (?:food )?menu|(?:huge|big|large|long|massive|wide|broad) menu|menu is (?:huge|extensive|big|massive|long)|(?:wide|huge|big|large) (?:range|selection|variety) of (?:dishes|food|meals)|lots of (?:dishes|options on the menu)/i;
@@ -4500,7 +4514,12 @@ function movePeople(d){if(!d||!Array.isArray(d.vibe))return false;var re=/^(?:gr
 function repairPrices(d){if(!d||!Array.isArray(d.prices)||!d.raw)return false;var t=String(d.raw.pricing||d.raw.mpricing||'');if(!t.trim()||!/[\u2013\u2014-]/.test(t))return false;var gs;try{gs=pricingFromText(t)}catch(e){return false}if(!Array.isArray(gs))return false;
   var m={};gs.forEach(function(g){(g.it||[]).forEach(function(r){if(r&&r[0])m[norm(r[0])]=r[1]})});var hit=false;
   d.prices.forEach(function(g){(g.it||[]).forEach(function(r){var np=m[norm(r[0]||'')];if(np&&np!==r[1]&&/[\u2013\u2014-]/.test(np)&&!/[\u2013\u2014-]/.test(String(r[1]||''))&&String(np).indexOf(String(r[1]||'').trim())===0){r[1]=np;hit=true}})});return hit}
-function moveFunc(d){var k=moveKids(d);k=repairPrices(d)||k;k=moveMenu(d)||k;k=movePeople(d)||k;k=moveTipFeat(d)||k;k=moveHol(d)||k;if(!d||!Array.isArray(d.features))return k;var hit=d.features.some(function(f){return FUNC_RE.test(String(f).trim())});if(!hit)return k;
+// the movers take lines out of Good to know; the box text loses only those lines, so a line waiting to be put back (kept as typed) isn't lost
+function moveFunc(d){var t0=d&&Array.isArray(d.tips)?d.tips.slice():null,r0=d&&d.raw?{tips:d.raw.tips,mtips:d.raw.mtips}:null;var k=moveFunc0(d);
+  if(k&&t0&&r0&&Array.isArray(d.tips)){var now=d.tips.map(norm),was=t0.map(norm),gone=was.filter(function(x){return now.indexOf(x)<0}),added=d.tips.filter(function(t){return was.indexOf(norm(t))<0});if(typeof E!=='undefined'&&E&&d===E.data)E.mfGone=(E.mfGone||[]).concat(t0.filter(function(t){return gone.indexOf(norm(t))>=0}));
+    ['tips','mtips'].forEach(function(f){if(typeof r0[f]!=='string')return;var ls=r0[f].split('\n').filter(function(l){return gone.indexOf(norm(l))<0});added.forEach(function(t){if(!ls.some(function(l){return norm(l)===norm(t)}))ls.push(t)});d.raw[f]=ls.join('\n').replace(/^\n+|\n+$/g,'')})}
+  return k}
+function moveFunc0(d){var k=moveKids(d);k=repairPrices(d)||k;k=moveMenu(d)||k;k=movePeople(d)||k;k=moveTipFeat(d)||k;k=moveDiet(d)||k;k=moveHol(d)||k;if(!d||!Array.isArray(d.features))return k;var hit=d.features.some(function(f){return FUNC_RE.test(String(f).trim())});if(!hit)return k;
   d.features=d.features.filter(function(f){return !FUNC_RE.test(String(f).trim())});if(!Array.isArray(d.vibe))d.vibe=[];if(!d.vibe.some(function(v){return norm(v)==='functions'}))d.vibe.push('Functions');
   if(d.raw){['features','mfeatures'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.features.join(', ')});if(typeof d.raw.vibe==='string')d.raw.vibe=d.vibe.join(', ')}return true}
 function goodOf(t){var k=norm(t);if(GOOD_ALIAS[k])k=norm(GOOD_ALIAS[k]);for(var i=0;i<GOOD_FOR.length;i++)if(norm(GOOD_FOR[i][0])===k)return GOOD_FOR[i];return null}
@@ -4530,7 +4549,7 @@ FI['tb-toilet-paper']='<path d="M3 10a3 7 0 1 0 6 0a3 7 0 1 0 -6 0" /> <path d="
 var FAC_ICON=[[/toilets?|restrooms?|bathrooms?|\bwc\b|loos?\b/i,'tb-toilet-paper'],[/\bbbqs?\b|barbecues?|grills?/i,'tb-grill'],[/baby|parents? room|change tables?|nappy/i,'tb-baby-carriage'],[/showers?|change ?rooms?|changing rooms?/i,'tb-bath'],[/picnic/i,'tb-picnic-table'],[/water (?:fountain|tap|refill)|drinking water|bubblers?|taps?\b/i,'tb-droplet'],[/first aid|defib/i,'tb-first-aid-kit'],[/lockers?|cloak ?room|bag storage/i,'tb-lock'],[/wi-?fi/i,'tb-wifi'],[/wheelchair|accessible|ramp|lift\b|elevator/i,'tb-disabled'],[/bike (?:racks?|parking)|bicycle/i,'tb-bike'],[/\bev\b|charging|chargers?/i,'tb-charging-pile'],[/car ?park|parking/i,'tb-parking'],[/bins?\b|rubbish/i,'tb-trash'],[/seating|seats|benches|tables/i,'tb-armchair-2']];
 function facIcon(t){for(var i=0;i<FAC_ICON.length;i++)if(FAC_ICON[i][0].test(t))return FAC_ICON[i][1];return GTK_ICON.Facilities||'tb-list-check'}
 function gtkIcon(head,t){if(head==='Bring cash or ID')return iconSvg(/\bid\b|identification|licen[cs]e|passport/i.test(t)?'tb-id':'tb-cash');if(head==='Stairs or lift')return iconSvg(/\blift\b|elevator/i.test(t)?'tb-elevator':'tb-stairs');if(head==='Noise level')return iconSvg(/\bquiet|easy to (?:talk|chat)|calm|relaxed/i.test(t)&&!/\bloud|noisy|hard to/i.test(t)?'tb-volume-3':'tb-volume');if(head==='Dietary')return iconSvg(dietIcon(t));if(head==='Facilities')return iconSvg(facIcon(t));if(head==='Ordering'||/\b(?:pre-?order|order|pick[- ]?up|collect)/i.test(t)){var oi=orderIcon(t);if(oi)return iconSvg(oi)}if(head&&GTK_ICON[head])return iconSvg(GTK_ICON[head]);var k='tb-sparkles';for(var i=0;i<FEAT_ICON.length;i++)if(FEAT_ICON[i][0].test(t)){k=FEAT_ICON[i][1];break}return iconSvg(k)}
-function featIcon(t){var k='dot';for(var i=0;i<FEAT_ICON.length;i++)if(FEAT_ICON[i][0].test(t)){k=FEAT_ICON[i][1];break}return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FI[k]+'</svg>'}
+function featIcon(t){var k='dot';if(isDietFeat(t))k=dietIcon(t);else for(var i=0;i<FEAT_ICON.length;i++)if(FEAT_ICON[i][0].test(t)){k=FEAT_ICON[i][1];break}return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FI[k]+'</svg>'}
 // "Cash only, no Amex, 1.5% card surcharge" / "Walk-ins only, 30 min wait on Fri nights, they text you" -> separate notes
 function clauseKind(x){
   if(SURCHARGE_RE.test(x)||/surcharge|service (?:charge|fee)/i.test(x))return 'sur';
@@ -4663,6 +4682,8 @@ function organiseTips(text){
     if(CLOSURE_RE.test(sentence)){add(tidyClosure(sentence));return}
     if(CLOSED_ON_RE.test(String(sentence).replace(/[.!]+$/,''))){add(cap1(String(sentence).trim().replace(/[.!]+$/,'')),true);return}
     var sn0=String(sentence).trim().replace(/[.!]+$/,'');
+    // a line you kept in Good to know stays as written, even when the box is read again later
+    if(E&&keepList().length&&mvKept(sn0)){add(sn0,true);return}
     // "Over 18s only, ID checked at the door" -> Need to know: 18+ only, ID checked at the door
     if(/^(?:strictly\s+)?adults?\s+only$/i.test(sn0)){add('18+ only',true);return}
     var ag=sn0.match(/^(?:strictly\s+)?(?:(?:ages?|for ages|suitable for ages)\s+)?(?:over\s*(\d{2})s?|(\d{2})\s*\+|(\d{2})\s+(?:and|&)\s+over|(\d{2})\s+years?\s+(?:and|&)\s+over)\s*(?:only)?\s*(?:[,;-]\s*(.+))?$/i);if(ag&&+(ag[1]||ag[2]||ag[3]||ag[4])<18){add((ag[1]||ag[2]||ag[3]||ag[4])+'+ only'+(ag[5]?' · '+cap1(ag[5]):''),true);return}
@@ -5548,10 +5569,10 @@ function mvStart(){if(!E||E.mv)return;if(!mvPending().length){E.mvSnap=null;retu
 // no "Move …?" question any more: lines in Good to know stay where they were typed
 // take a moved note out of the box text: its own line, or the clause inside a line
 function mvRemove(txt,list){var out=String(txt);list.forEach(function(s){var lines=out.split('\n'),hit=false;lines=lines.filter(function(l){if(!hit&&norm(l)===norm(s)){hit=true;return false}return true});if(!hit)lines=lines.map(function(l){if(hit)return l;var i=l.toLowerCase().indexOf(String(s).toLowerCase().trim());if(i<0)return l;hit=true;return (l.slice(0,i)+l.slice(i+String(s).trim().length)).replace(/^[\s,;.]+|[\s,;]+$/g,'').replace(/\s*([,;])\s*[,;]\s*/g,'$1 ')}).filter(function(l,j){return l.trim()||!hit});if(!hit){var w=norm(s).split(' ').filter(function(x){return x.length>2});lines=lines.filter(function(l){if(hit)return true;var a=norm(l);if(w.length&&w.filter(function(x){return a.indexOf(x)>=0}).length>=Math.ceil(w.length*0.7)&&a.split(' ').length<=w.length+4){hit=true;return false}return true})}out=lines.join('\n')});return out}
-function mvApply(){var pm=$('pm-tips');if(!pm||!E.mv)return;restorePlace(E.data,E.mv.snap);var kl=keepList();paintForm();
+function mvApply(){var pm=$('pm-tips');if(!pm||!E.mv)return;(E.mfGone||[]).forEach(function(t){if(!String(E.mv.orig).split('\n').some(function(l){return norm(l)===norm(t)}))E.mv.orig=String(E.mv.orig).replace(/\s+$/,'')+(String(E.mv.orig).trim()?'\n':'')+t});E.mfGone=[];restorePlace(E.data,E.mv.snap);var kl=keepList();paintForm();
   pm.value=E.mv.orig;setRaw('mtips',E.mv.orig);pm.dispatchEvent(new Event('input',{bubbles:true}));try{crossFill('tips',$('t-tips').value)}catch(e){}
   var vis=mvRemove(E.mv.orig,E.mv.moved);if(vis!==E.mv.orig){pm.value=vis;setRaw('mtips',vis);pm.dispatchEvent(new Event('input',{bubbles:true}))}
-  paintForm();paintView();touched()}
+  try{moveFunc(E.data)}catch(e){}paintForm();paintView();touched()}
 function mvSettle(){if(E&&String(rawOf('deals')||'').trim()){try{absorbDealsBox()}catch(e){}}if(!E||!E.mv)return;var p=mvPending();if(p.length){p.forEach(function(x){E.mv.done.push(x[0]);keepAdd(x[0])});E.mv.snap=(function(o){o=JSON.parse(o);o.raw=o.raw||{};o.raw.keepmv=rawOf('keepmv');return JSON.stringify(o)})(E.mv.snap);mvApply()}E.mv=null;E.mvSnap=null;var a=document.querySelector('.tidyask');if(a)a.remove()}
 document.addEventListener('focusin',function(e){if(!E)return;var inT=e.target.closest&&e.target.closest('#sec-tips');if(inT&&!E.mvIn&&!E.mv)E.mvSnap=snapPlace(E.data);E.mvIn=!!inT});
 // Accessibility notes belong in Good to know: typed in Features, it asks to move them there
