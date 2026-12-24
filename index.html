@@ -5369,7 +5369,8 @@ function showEditor(){
 }
 // ---- Used by the "Add a place" page: read pasted text exactly as the app does, without saving anything ----
 window.PlacePins={
-  version:'1',
+  version:'2',
+  heads:function(lines){return (lines||[]).map(function(l){try{if(needOf(String(l)))return 'Need to know';return gtkHead(String(l))[0]||''}catch(e){return ''}})},
   check:function(text){return new Promise(function(res,rej){try{
     if(E)closeEditor(true);
     window.__ppQuiet=true;startDraft({name:'',lat:-37.8136,lng:144.9631,check:true});var ed=E;pasteReplace(String(text||''));
