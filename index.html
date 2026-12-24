@@ -6,6 +6,7 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}details.pastechk{margin:0 0 10px}details.pastechk>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--accent);padding:4px 0}.fixsheet.pastesheet textarea{min-height:min(52vh,460px)}
 #pasteBtn{white-space:nowrap;flex:none}#addrFind,#form .locadd,#locsEd .addmore,#copyCoords+span{display:none!important}
 #form textarea.ro,#form input.ro{cursor:pointer;caret-color:transparent}#form textarea.ro:focus,#form input.ro:focus{outline:2px solid var(--accent);outline-offset:1px}
+html.pppreview #map,html.pppreview .brand,html.pppreview #delBtn,html.pppreview #edState,html.pppreview .editbtn,html.pppreview #backBtn,html.pppreview #toast,html.pppreview #hint,html.pppreview #sync{display:none!important}html.pppreview .app{grid-template-rows:0 1fr!important}
 </style>
 <title>Place Pins</title>
 <script>try{var t=localStorage.getItem('place-pins:theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -1708,7 +1709,7 @@ $('fit').addEventListener('click',fitPlaces);
 cv.addEventListener('pointerleave',function(){$('coords').textContent=''});
 
 var toastT;
-function toast(m,act,fn){var t=$('toast');t.textContent='';t.appendChild(document.createTextNode(m));t.classList.toggle('act',!!fn);
+function toast(m,act,fn){if(window.__ppQuiet)return;var t=$('toast');t.textContent='';t.appendChild(document.createTextNode(m));t.classList.toggle('act',!!fn);
   if(fn){var b=document.createElement('button');b.type='button';b.className='tact';b.textContent=act||'Undo';b.addEventListener('click',function(){t.classList.remove('show','act');clearTimeout(toastT);fn()});t.appendChild(b)}
   t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show','act')},fn?6000:3400)}
 
@@ -5345,6 +5346,21 @@ function showEditor(){
   $('hint').hidden=true;
   invalidate();
 }
+// ---- Used by the "Add a place" page: read pasted text exactly as the app does, without saving anything ----
+window.PlacePins={
+  version:'1',
+  check:function(text){return new Promise(function(res,rej){try{
+    if(E)closeEditor(true);
+    window.__ppQuiet=true;startDraft({name:'',lat:-37.8136,lng:144.9631,check:true});var ed=E;pasteReplace(String(text||''));
+    setTimeout(function(){try{if(E!==ed){rej(new Error('busy'));return}
+      var d=JSON.parse(JSON.stringify(E.data));moveFunc(d);var out={data:d,text:placeText(d),sorted:pasteSort(String(text||''))};
+      try{out.missing=missList(d).map(function(m){return m[0]})}catch(e){out.missing=[]}
+      try{out.clash=clashList(d)}catch(e){out.clash=[]}
+      closeEditor(true);window.__ppQuiet=false;res(out)}catch(e){window.__ppQuiet=false;rej(e)}},900)}catch(e){window.__ppQuiet=false;rej(e)}})},
+  // shows the place page as it will look, without saving it
+  show:function(text){var self=this;return self.check(text).then(function(r){var d=JSON.parse(JSON.stringify(r.data));if(!d.price)d.price=1;d.ts=Date.now();var id='pp-preview';
+    var p=clean0(id,d)||d;p.id=id;S.places.delete(id);S.places.set(id,p);document.documentElement.classList.add('pppreview');openPlace(id);return r})}
+};
 function closeEditor(silent){
   mvSettle();if(E&&E.lo)foldLo();E=null;S.selId=null;
   $('editView').hidden=true;$('listView').hidden=false;
@@ -5366,7 +5382,7 @@ function startDraft(init){
   E.initLoc=E.data.loc;E.data.cat=placeColor(E.data);E.data.raw={};
   
   showEditor();renderList();
-  var ed0=E;setTimeout(function(){if(E===ed0&&E.kind==='draft')openPasteInfo('')},80);
+  var ed0=E;if(!init.check)setTimeout(function(){if(E===ed0&&E.kind==='draft')openPasteInfo('')},80);
 }
 // One location: the place shown/edited is the shared version with that location's own boxes on top.
 // Name, type, cuisine, photos and the location list stay shared; address and hours belong to the location.
