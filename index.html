@@ -1139,7 +1139,7 @@ function clean0b(id,x){
   var types=oneType(Array.isArray(x.types)?cleanFood(x.types,6):typesFromOld(x));
   types=types.map(function(t){return {'bathhouse with pools':'Bath house','cat cafe':'Cat café','beer garden':'Bar'}[norm(t)]||t});
   var o={id:id,name:String(x.name||''),types:types,cat:types.length?typeColor(types[0]):'other',
-    price:Math.max(0,Math.min(4,Math.round(Number(x.price)||0))),photos:cleanPhotos(x.photos),menus:cleanMenus(x.menus),events:cleanEvents(x.events),dealc:cleanCards(x.dealc),evc:cleanCards(x.evc),setc:cleanSetCards(x.setc),desc:typeof x.desc==='string'?x.desc.slice(0,240):'',prices:cleanPrices(x.prices),food:x.fsrc==='menu'?cleanFood(x.food,20):[],cuisine:cleanFood(x.cuisine,12),vibe:cleanFood(x.vibe,12,60),features:cleanFood(x.features,20,140).map(function(f){return /^booths?$/i.test(f)?'Booth seating':f}),time:String(x.time||'').slice(0,40),tips:cleanTips(x.tips),story:cleanTips(x.story),
+    price:Math.max(0,Math.min(4,Math.round(Number(x.price)||0))),photos:cleanPhotos(x.photos),menus:cleanMenus(x.menus),events:cleanEvents(x.events),dealc:cleanCards(x.dealc),evc:cleanCards(x.evc),setc:cleanSetCards(x.setc),desc:typeof x.desc==='string'?x.desc.slice(0,240):'',prices:cleanPrices(x.prices),food:x.fsrc==='menu'?cleanFood(x.food,20,60):[],cuisine:cleanFood(x.cuisine,12),vibe:cleanFood(x.vibe,12,60),features:cleanFood(x.features,20,140).map(function(f){return /^booths?$/i.test(f)?'Booth seating':f}),time:String(x.time||'').slice(0,40),tips:cleanTips(x.tips),story:cleanTips(x.story),
     url:String(x.url||''),book:String(x.book||''),menu:firstMenuLink(cleanMLinks(x.mlinks,x.menu,x.mlk)),mlinks:cleanMLinks(x.mlinks,x.menu,x.mlk),editedAt:Number(x.editedAt)||0,phone:String(x.phone||''),raw:(function(r){if(x.fsrc!=='menu')delete r.food;return r})(cleanRaw(x.raw)),hours:cleanDays(x.hours),kitchen:cleanDays(x.kitchen),ohours:cleanOHours(x.ohours),deals:cleanDays(x.deals),
     lat:lat,lng:wrapLng(lng),loc:String(x.loc||''),locName:String(x.locName||'').slice(0,40),locs:cleanLocs(x.locs),hnotes:cleanHNotes(x.hnotes),season:cleanSeason(x.season),fsrc:x.fsrc==='menu'?'menu':'',dishes:cleanDishes(x.dishes),ts:Number(x.ts)||0};if(typeof x.notes==='string'&&x.notes.trim())o.notes=x.notes;if(x.todo)o.todo=typeof x.todo==='string'&&x.todo.trim()?x.todo.trim().slice(0,60):true;return o;
 }
@@ -3585,6 +3585,10 @@ function pasteSort(text){var out={},cur='tips',hd=false,pre=[],ls=String(text||'
   ls=ls.filter(function(l){return !/^\s*```/.test(l)});ls.forEach(function(l,i){var nx='';for(var j=i+1;j<ls.length;j++)if(ls[j].trim()){nx=ls[j];break}var h=pasteHead(l,nx,cur);if(h){cur=h.k;hd=true;if(h.v)(out[cur]=out[cur]||[]).push(h.v);return}if(!hd){pre.push(l);return}var t=l.replace(/^\s*(?:[-*•·]|\d+[.)])\s+/,'').replace(/\*\*/g,'').replace(/\s+$/,'');if(!t.trim()){if(out[cur]&&out[cur].length&&out[cur][out[cur].length-1]!=='')out[cur].push('');return}(out[cur]=out[cur]||[]).push(t)});
   // a place name is one line: anything more under Name goes to Good to know, so nothing ends up hidden in the name
   if(out.name){var nl=out.name.filter(function(x){return String(x).trim()});if(nl.length>1){out.name=[nl[0]];out.tips=nl.slice(1).concat(out.tips&&out.tips.length?[''].concat(out.tips):[])}}
+  // "Menu:" can hold dishes as well as menu links: links stay under Menu, dishes go to Food & drinks (and links under Food & drinks go to Menu)
+  var urlRe=/(?:https?:\/\/|www\.)\S+/i;
+  if(out.menu){var keepM=[],dm=[];out.menu.forEach(function(l){if(!String(l).trim()||urlRe.test(l))keepM.push(l);else dm.push(l)});if(dm.length){out.menu=keepM;out.food=(out.food||[]).concat(out.food&&out.food.length?['']:[]).concat(dm)}}
+  if(out.food){var fm=out.food.filter(function(l){return urlRe.test(l)});if(fm.length){out.food=out.food.filter(function(l){return !urlRe.test(l)});out.menu=(out.menu||[]).concat(fm)}}
   // a title line before the first heading ("Chin Chin Melbourne") is skipped when it has the place's name; other lines there go to Good to know
   var pl=pre.map(function(x){return x.replace(/^\s*(?:[-*•·]|\d+[.)])\s+/,'').replace(/\*\*/g,'').replace(/^#+\s*/,'').replace(/\s+$/,'')}).filter(function(x){return x.trim()}),pn=norm((out.name||[]).join(' '));
   if(pl.length&&!(pl.length===1&&pn&&norm(pl[0]).indexOf(pn)>=0))out.tips=pl.concat(out.tips&&out.tips.length?[''].concat(out.tips):[]);
@@ -4433,7 +4437,6 @@ function setupTagSuggest(key,wrap,ta){
 function missList(d){var out=[],tv=d.types||[],food=tv.length&&hasFood(tv);
   function add(lab,id){out.push([lab,id])}
   if(!tv.length)add('Type','sec-types');
-  if(!d.price)add('Price','pricePick');
   if(!(d.photos||[]).length)add('Photos','pGrid');
   if(!String(d.desc||'').trim())add('Description','fDesc');
   if(!DAYS.some(function(x){return String((d.hours||{})[x]||'').trim()}))add('Hours','hoursMain');
@@ -5281,7 +5284,8 @@ function parseTagText(key,text,noRoll){
       var bm=part.match(/^(.*?)\s*\(([^)]*)\)?\s*(.*)$/);
       if(bm){var base=(bm[1]+' '+bm[3]).replace(/\u0003(\d+)\u0003/g,function(_,qi){return QK[+qi]||''}).replace(/\s+/g,' ').trim(),fl=bm[2].split('\u0001').map(function(x){return x.replace(/\u0002/g,' & ').replace(/^(?:flavou?rs?|options?|types?|choice of)\s*:?\s*/i,'').trim()}).filter(Boolean);
         if(base&&fl.length>=2&&fl.every(function(x){return x.split(/\s+/).length<=5})){var bh0=base.split(/\s+/).pop().toLowerCase(),multi=base.split(/\s+/).length>1;fl.forEach(function(f){f=f.replace(new RegExp('\\s+'+bh0+'s?$','i'),'');var it=foodWord(multi?(f.toLowerCase()+' '+base.toLowerCase()):shortItem(f.toLowerCase()+' '+base));if(it)pieces.push(it)});return}
-        part=base||bm[2].split('\u0001').join(', ')}
+        // one name in brackets is the dish's own name in its language ("Pork dumplings (xiao long bao)"): kept. Markers like (V), (GF) or (2 pcs) still go
+        var inner1=fl.length===1?fl[0]:'';if(base&&inner1&&/[A-Za-z\u00C0-\u024F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]{3}/.test(inner1)&&!/^(?:v|vg|ve|gf|df|vo|gfo|dfo|vgo|n|h|hot|spicy|mild|new|optional|add[- ]?on|seasonal|limited)$|\d|\b(?:pcs?|pieces?|serves?|each|per|size|small|medium|large|regular|min|option)\b/i.test(inner1)){part=base+' ('+inner1+')'}else part=base||bm[2].split('\u0001').join(', ')}
       part=part.replace(/\u0001/g,', ').replace(/\u0002/g,' & ').replace(/\s+/g,' ').trim()}
     part=shortItem(part);if(key==='food')part=foodWord(part);if(!part)return;var fv=key==='features'?findFeatures(norm(part)):[];if(fv.length===1&&norm(part).split(' ').length<=3){part=fv[0]}}
     var sp=splitKnown(key,part);if(sp)pieces=pieces.concat(sp);else pieces.push(part);
