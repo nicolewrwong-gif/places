@@ -597,6 +597,7 @@ html.pppreview #todoBtn{display:none!important}
         <div class="fsec" id="fsec-deal"><span class="lab">Deals on</span><div class="filters" id="dealFilters" role="group" aria-label="Filter by deal day"></div></div>
         <div class="fsec" id="fsec-cuisine"><span class="lab">Cuisine</span><div class="filters" role="group" aria-label="Filter by cuisine"></div></div>
         <div class="fsec" id="fsec-vibe"><span class="lab">Vibe</span><div class="filters" role="group" aria-label="Filter by vibe"></div></div>
+        <div class="fsec" id="fsec-good"><span class="lab">Good for</span><div class="filters" role="group" aria-label="Filter by good for"></div></div>
         <div class="fsec" id="fsec-food"><span class="lab">Food &amp; drinks</span><div class="filters" role="group" aria-label="Filter by food and drinks"></div></div>
         <div class="fsec" id="fsec-tips"><span class="lab">Good to know</span><div class="filters" role="group" aria-label="Filter by good to know"></div></div>
         <p class="fempty" id="filtEmpty">Add cuisines, vibes, food &amp; drinks or deals to your places and they’ll show up here to filter by.</p>
@@ -848,7 +849,7 @@ function oneType(ts){ts=(ts||[]).filter(Boolean);if(ts.length<2)return ts.slice(
 function placeColor(p){return p.types&&p.types.length?typeColor(p.types[0]):'other'}
 
 /* ---------- state ---------- */
-var S={places:new Map(),ready:false,selId:null,fCat:'all',fStatus:'all',fFood:'all',fCuisine:'all',fVibe:'all',fTips:'all',fDeal:'all',q:'',sort:'near',fFoodQ:''};
+var S={places:new Map(),ready:false,selId:null,fCat:'all',fStatus:'all',fFood:'all',fCuisine:'all',fVibe:'all',fGood:'all',fTips:'all',fDeal:'all',q:'',sort:'near',fFoodQ:''};
 var ME=null; // {lat,lng,acc} while location is on
 var E=null; // editor: {kind:'saved'|'draft', id, data}
 var V={w:300,h:300,cu:lng2u(10),cv:mercV(28),z:1.5};
@@ -1020,7 +1021,7 @@ function tidyDesc(t){t=fixTypos(String(t||'').replace(/\s+/g,' ').trim()).replac
 // Auto description when none is typed: "Cosy Korean bakery known for mochi and rice cakes."
 function autoDesc(d){
   var ty=typeLabel((d.types||[])[0]||'').replace(/^DIY · /,'').replace(/^Dessert$/i,'Dessert shop'),cz=(hasFood(d.types)?d.cuisine||[]:[]).filter(function(c){return !/fusion/i.test(c)})[0]||'';
-  var vb=(d.vibe||[]).filter(function(v){return /^[A-Za-z-]+$/.test(v)&&!/^(?:all|wellness)$/i.test(v)})[0]||'';
+  var vb=(d.vibe||[]).filter(function(v){return /^[A-Za-z-]+$/.test(v)&&!/^(?:all|wellness)$/i.test(v)&&!goodOf(v)})[0]||'';
   var bf=(d.tips||[]).map(function(t){var m=String(t).match(/^best for:\s*(.+)$/i);return m&&m[1]}).filter(Boolean)[0];
   // only say "known for" when a Best for note says so; otherwise it just sells / serves them
   var known=(bf?bf.split(/\s*,\s*/):[]).slice(0,2).map(function(x){return String(x).toLowerCase()});
@@ -1847,7 +1848,7 @@ function hasFoodGroup(p,f){
   return p.food.some(function(x){return x.toLowerCase()===f||foodGroupKey(x,cands)===f});
 }
 function activeFilterCount(){
-  return (S.fCuisine!=='all')+(S.fFood!=='all')+(S.fVibe!=='all')+(S.fTips!=='all')+(S.fDeal!=='all');
+  return (S.fCuisine!=='all')+(S.fFood!=='all')+(S.fVibe!=='all')+(S.fGood!=='all')+(S.fTips!=='all')+(S.fDeal!=='all');
 }
 // Deals search: "deals today", "friday specials", "happy hour fri", "what's on special this weekend"
 var DQ_GENERIC=/^(?:deals?|specials?|offers?|promos?|promotions?|discounts?|bargains?)$/,DQ_FILL=/^(?:on|for|the|this|whats|what|any|at|is|are|there|s|in|during|of|and|me|show|find|good|cheap)$/;
@@ -1891,7 +1892,7 @@ function visiblePlaces(){
     if(S.fTodo&&!p.todo)return false;
     if(S.fGrp&&S.fGrp!=='all'&&!p.types.some(function(t){return typeColor(t)===S.fGrp})&&!(S.fGrp==='other'&&!p.types.length)&&!(S.fGrp==='dessert'&&hasDessert(p)))return false;
     if(!hasTag(p.types,S.fCat))return false;
-    if(!hasTag(p.cuisine,S.fCuisine)||!hasFoodGroup(p,S.fFood)||!hasTag(p.vibe,S.fVibe)||!hasTag(tipTags(p),S.fTips))return false;
+    if(!hasTag(p.cuisine,S.fCuisine)||!hasFoodGroup(p,S.fFood)||!hasTag(p.vibe,S.fVibe)||(S.fGood!=='all'&&!(p.vibe||[]).some(function(v){var gf=goodOf(v);return gf&&gf[0].toLowerCase()===S.fGood}))||!hasTag(tipTags(p),S.fTips))return false;
     if(S.fFoodQ){var fq=norm(S.fFoodQ),fqa=ampN(S.fFoodQ);if(!p.food.some(function(f){return norm(f).indexOf(fq)>=0||ampN(f).indexOf(fqa)>=0})&&!(p.tips||[]).concat(p.features||[]).some(function(t){return /^dietary\b|vegan|vegetarian|gluten|dairy|nut[- ]free|halal|kosher|coeliac/i.test(t)&&norm(t).indexOf(fq)>=0}))return false}
     if(S.fDeal!=='all'&&!dealOn(p,S.fDeal))return false;
     if(S.fOpen&&!((p.locs||[]).length?allLocs(p).some(function(x){return x.hours&&isOpenNow({hours:x.hours})}):isOpenNow(p)))return false;
@@ -1981,13 +1982,13 @@ function itemEl(p){
 function tagCounts(key){
   var m=new Map();
   S.places.forEach(function(p){
-    (p[key]||[]).forEach(function(f){var k=f.toLowerCase(),e=m.get(k);if(e)e.n++;else m.set(k,{label:f,n:1})});
+    (p[key==='good'?'vibe':key]||[]).forEach(function(f){if(key==='vibe'&&goodOf(f))return;if(key==='good'){var gf=goodOf(f);if(!gf)return;f=gf[0]}var k=f.toLowerCase(),e=m.get(k);if(e)e.n++;else m.set(k,{label:f,n:1})});
   });
   return Array.from(m.entries()).sort(function(a,b){return b[1].n-a[1].n||a[1].label.localeCompare(b[1].label)});
 }
 function renderPanel(){
   var any=false;
-  ['cuisine','food','vibe','tips'].forEach(function(key){
+  ['cuisine','food','vibe','good','tips'].forEach(function(key){
     var fk='f'+key.charAt(0).toUpperCase()+key.slice(1),fc=key==='food'?foodGroups():key==='tips'?tipCounts():tagCounts(key),sec=$('fsec-'+key),box=sec.querySelector('.filters');
     if(S[fk]!=='all'&&!fc.some(function(e){return e[0]===S[fk]}))S[fk]='all';
     sec.hidden=!fc.length;box.textContent='';if(fc.length)any=true;
@@ -2022,7 +2023,7 @@ function renderFilters(){
   var a0=el('button','chip');a0.type='button';a0.dataset.g='all';a0.setAttribute('aria-pressed',S.fGrp==='all'?'true':'false');a0.appendChild(document.createTextNode('All'));a0.appendChild(el('span','n',String(all.length)));box.appendChild(a0);
   gs.forEach(function(g){var b=el('button','chip');b.type='button';b.dataset.g=g;b.setAttribute('aria-pressed',S.fGrp===g?'true':'false');var d=el('span','dot');d.style.background='var(--c-'+g+')';b.appendChild(d);b.appendChild(document.createTextNode(GROUP_NAME[g]));b.appendChild(el('span','n',String(all.filter(function(p){return inGrp(p,g)}).length)));box.appendChild(b)});
 }
-function clearFilters(){S.fCuisine=S.fFood=S.fVibe=S.fTips=S.fDeal='all';S.fCat='all';S.fGrp='all'}
+function clearFilters(){S.fCuisine=S.fFood=S.fVibe=S.fGood=S.fTips=S.fDeal='all';S.fCat='all';S.fGrp='all'}
 function renderList(){try{var tf=$('todoFilt'),anyT=Array.from(S.places.values()).some(function(p){return p.todo});if(!anyT&&S.fTodo){S.fTodo=false;tf.classList.remove('on');tf.setAttribute('aria-pressed','false')}tf.hidden=!anyT;var nT=Array.from(S.places.values()).filter(function(p){return p.todo}).length;tf.textContent='Unfinished'+(nT?' ('+nT+')':'')}catch(e){}
   var ul=$('list');ul.textContent='';
   if(!S.ready){ul.appendChild(el('li','empty','Loading your places'));return}
@@ -2199,7 +2200,7 @@ document.addEventListener('click',function(e){if(!e.target.closest||!e.target.cl
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('todoMenu').hidden){e.stopImmediatePropagation();e.preventDefault();todoMenuClose();$('todoBtn').focus()}},true);
 $('todoFilt').addEventListener('click',function(){S.fTodo=!S.fTodo;this.setAttribute('aria-pressed',S.fTodo?'true':'false');this.classList.toggle('on',S.fTodo);renderList();invalidate()});
 $('openBtn').addEventListener('click',function(){S.fOpen=!S.fOpen;this.setAttribute('aria-pressed',S.fOpen?'true':'false');this.classList.toggle('on',S.fOpen);renderList();invalidate()});
-$('filtClear').addEventListener('click',function(){S.fCuisine=S.fFood=S.fVibe=S.fTips=S.fDeal='all';S.fFoodQ='';refilter(true)});
+$('filtClear').addEventListener('click',function(){S.fCuisine=S.fFood=S.fVibe=S.fGood=S.fTips=S.fDeal='all';S.fFoodQ='';refilter(true)});
 
 
 /* ---------- place view + editor ---------- */
@@ -4516,7 +4517,7 @@ var FUNC_RE=/^(?:function|functions|function rooms?|private (?:dining )?rooms?|p
 // "Kid friendly" in Good to know ticks Family friendly in Good for and leaves Good to know
 var KIDS_RE=/^(?:kids?|child(?:ren)?|family|families)(?:[- ]?friendly| welcome)$|^all ages(?: welcome)?$|^family friendly$/i;
 function moveKids(d){if(!d||!Array.isArray(d.tips))return false;var hit=d.tips.some(function(t){return KIDS_RE.test(String(t).trim())});if(!hit)return false;d.tips=d.tips.filter(function(t){return !KIDS_RE.test(String(t).trim())});if(!Array.isArray(d.vibe))d.vibe=[];if(!d.vibe.some(function(v){return norm(v)==='family friendly'}))d.vibe.push('Family friendly');
-  if(d.raw){['tips','mtips'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.tips.join('\n')});if(typeof d.raw.vibe==='string')d.raw.vibe=d.vibe.join(', ')}return true}
+  if(d.raw){['tips','mtips'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.tips.join('\n')});if(typeof d.raw.vibe==='string')d.raw.vibe=d.vibe.filter(function(v){return !goodOf(v)}).join(', ')}return true}
 // "Extensive menu" (or "Huge menu") in Good to know is a feature
 var BIGP_RE=/^(?:big portions?|generous portions?|huge portions?|large portions?|big servings?|generous servings?|huge servings?)$/i,H24_RE=/^(?:open 24 ?(?:hours|hrs|\/7)|24 ?(?:hours|hrs)|24\/7|open all night)$/i;
 var HOL_RE=/^closed (?:for |over |during )?(?:the )?(?:christmas|xmas|new year|holidays?|summer|winter|\d+ weeks?|two weeks|a week|public holidays?|easter|january)\b|holiday closure|christmas closure|closed (?:on )?public holidays|closed from \d/i;
@@ -4542,7 +4543,7 @@ function moveMenu(d){if(!d||!Array.isArray(d.tips))return false;var isM=function
   if(d.raw){['tips','mtips'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.tips.join('\n')});['features','mfeatures'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.features.join(', ')})}return true}
 // "People watching" is a Good to know line, not a Good for
 function movePeople(d){if(!d||!Array.isArray(d.vibe))return false;var re=/^(?:great |good )?(?:for )?people[- ]?watching$/i;if(!d.vibe.some(function(v){return re.test(String(v).trim())}))return false;d.vibe=d.vibe.filter(function(v){return !re.test(String(v).trim())});if(!Array.isArray(d.tips))d.tips=[];if(!d.tips.some(function(t){return /people[- ]?watching/i.test(t)}))d.tips.push('People watching');
-  if(d.raw){if(typeof d.raw.vibe==='string')d.raw.vibe=d.vibe.join(', ');['tips','mtips'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.tips.join('\n')})}return true}
+  if(d.raw){if(typeof d.raw.vibe==='string')d.raw.vibe=d.vibe.filter(function(v){return !goodOf(v)}).join(', ');['tips','mtips'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.tips.join('\n')})}return true}
 // Places saved before the price fix: put back a range that was cut short ("Desserts $16.50" -> "$16.50–$28.00")
 function repairPrices(d){if(!d||!Array.isArray(d.prices)||!d.raw)return false;var t=String(d.raw.pricing||d.raw.mpricing||'');if(!t.trim()||!/[\u2013\u2014-]/.test(t))return false;var gs;try{gs=pricingFromText(t)}catch(e){return false}if(!Array.isArray(gs))return false;
   var m={};gs.forEach(function(g){(g.it||[]).forEach(function(r){if(r&&r[0])m[norm(r[0])]=r[1]})});var hit=false;
@@ -4554,7 +4555,7 @@ function moveFunc(d){var t0=d&&Array.isArray(d.tips)?d.tips.slice():null,r0=d&&d
   return k}
 function moveFunc0(d){var k=moveKids(d);k=repairPrices(d)||k;k=moveMenu(d)||k;k=movePeople(d)||k;k=moveTipFeat(d)||k;k=moveDiet(d)||k;k=moveHol(d)||k;if(!d||!Array.isArray(d.features))return k;var hit=d.features.some(function(f){return FUNC_RE.test(String(f).trim())});if(!hit)return k;
   d.features=d.features.filter(function(f){return !FUNC_RE.test(String(f).trim())});if(!Array.isArray(d.vibe))d.vibe=[];if(!d.vibe.some(function(v){return norm(v)==='functions'}))d.vibe.push('Functions');
-  if(d.raw){['features','mfeatures'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.features.join(', ')});if(typeof d.raw.vibe==='string')d.raw.vibe=d.vibe.join(', ')}return true}
+  if(d.raw){['features','mfeatures'].forEach(function(k){if(typeof d.raw[k]==='string')d.raw[k]=d.features.join(', ')});if(typeof d.raw.vibe==='string')d.raw.vibe=d.vibe.filter(function(v){return !goodOf(v)}).join(', ')}return true}
 function goodOf(t){var k=norm(t);if(GOOD_ALIAS[k])k=norm(GOOD_ALIAS[k]);for(var i=0;i<GOOD_FOR.length;i++)if(norm(GOOD_FOR[i][0])===k)return GOOD_FOR[i];return null}
 function iconSvg(k){return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(FI[k]||FI.info)+'</svg>'}
 FI["tb-seedling"]="<path d=\"M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3\"/> <path d=\"M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3\"/> <path d=\"M12 20l0 -10\"/>";
@@ -5308,9 +5309,11 @@ function parseTagText(key,text,noRoll){
   });
   return out;
 }
+// the Vibe box shows vibe words only; Good for words have their own line
+function vibeOnlyText(t){return String(t||'').split(/\s*,\s*/).filter(function(x){return x.trim()&&!goodOf(x.trim())}).join(', ')}
 function paintTags(key){if(key==='vibe')setTimeout(paintVibePicker,0);if(key==='features'||key==='tips')setTimeout(function(){paintTagSame(key)},0);if(key==='types'&&E&&E.data)E.data.types=oneType(E.data.types);
   var inp=$('t-'+key);if(key==='types')setTimeout(paintTypeChips,0);
-  if(document.activeElement!==inp){var rw=rawOf(key);inp.value=rw!=null?rw:(key==='vibe'?E.data.vibe.filter(function(v){return !goodOf(v)}).join(', '):E.data[key].join(tagSep(key)))}
+  if(document.activeElement!==inp){var rw=rawOf(key);inp.value=rw!=null?(key==='vibe'?vibeOnlyText(rw):rw):(key==='vibe'?E.data.vibe.filter(function(v){return !goodOf(v)}).join(', '):E.data[key].join(tagSep(key)))}
   if(key==='types'&&document.activeElement!==inp&&E.data.cuisine.length){var tv=inp.value,miss=E.data.cuisine.filter(function(c){return norm(tv).indexOf(norm(c))<0});if(miss.length)inp.value=miss.join(' / ')+(tv.trim()?' '+tv.trim():'')}
 }
 
