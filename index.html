@@ -3747,13 +3747,13 @@ function openPasteInfo(at){if(!E)return;if(document.querySelector('.pastesheet')
       ul.appendChild(sec)});pp.appendChild(ul)};ta.addEventListener('input',prev);
 
   function close(){ov.remove();document.removeEventListener('keydown',kd,true)}function kd(e){if(e.key==='Escape'){e.stopImmediatePropagation();close()}}
-  var row=el('div','prow'),fb=el('button','btn primary','Save info'),cb=el('button','btn','Cancel');fb.type=cb.type='button';fb.addEventListener('click',function(){var t=ta.value;if(!t.trim()&&!confirm('Remove all of this place\u2019s info except photos?')){ta.focus();return}close();pasteReplace(t);toast('Info saved')});cb.addEventListener('click',close);row.appendChild(fb);row.appendChild(cb);sh.appendChild(row);
+  var row=el('div','prow'),fb=el('button','btn primary','Save info'),cb=el('button','btn','Cancel');fb.type=cb.type='button';fb.addEventListener('click',function(){var t=ta.value;if(!t.trim()&&!confirm('Remove all of this place\u2019s info except photos?')){ta.focus();return}close();pasteReplace(t);toast('Info saved')});cb.addEventListener('click',close);row.appendChild(fb);row.appendChild(cb);var phb=el('button','btn','Add photos');phb.type='button';phb.style.marginLeft='auto';phb.addEventListener('click',function(){close();$('pFile').click()});row.appendChild(phb);sh.appendChild(row);
   ov.appendChild(sh);ov.addEventListener('click',function(e){if(e.target===ov)close()});document.addEventListener('keydown',kd,true);document.body.appendChild(ov);prev();ta.focus();
   var pos=0;if(at){var m=new RegExp('(^|\n)'+at.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+':','i').exec(ta.value);if(m)pos=m.index+m[1].length+at.length+1;else{ta.value=ta.value.replace(/\s*$/,'')+(ta.value.trim()?'\n':'')+at+': ';pos=ta.value.length;prev()}}else pos=0;
   try{ta.setSelectionRange(pos,pos);var lh=parseFloat(getComputedStyle(ta).lineHeight)||20;ta.scrollTop=Math.max(0,ta.value.slice(0,pos).split('\n').length-3)*lh}catch(e){}}
 $('pasteBtn').addEventListener('click',function(){openPasteInfo('')});
 // tapping Edit on a saved place opens Paste info with its info
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#sec-name .editbtn');if(!b||!E||E.kind!=='saved')return;var ed0=E;setTimeout(function(){if(E===ed0&&$('form').classList.contains('editall'))openPasteInfo('')},60)});
+
 // Clear all: empties every box except the name, address (and other locations) and photos; Don't save brings it back
 $('clearAll').addEventListener('click',function(){if(!E)return;if(!confirm('Clear everything except the name, address and photos?'))return;
   var d=E.data,KEEP={name:1,loc:1,lat:1,lng:1,locs:1,locName:1,photos:1,notes:1,ts:1,editedAt:1,id:1};
@@ -3770,7 +3770,7 @@ $('undoAll').addEventListener('click',function(){
 });
 function paintPick(){if(!E)return;Array.prototype.forEach.call($('pricePick').querySelectorAll('button'),function(b){var on=Number(b.dataset.lv)===E.data.price;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')})}
 $('pricePick').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!E)return;var lv=Number(b.dataset.lv);E.data.price=E.data.price===lv?0:lv;E.pricePicked=true;$('pricePick').classList.remove('need');paintPick();paintView();touched()});
-function paintView(){paintMissingSoon();syncLocView();try{paintLoDiff();if(E)paintLoBanner()}catch(e){}dealsIdleAbsorb();if(E)$('form').classList.toggle('drafting',E.kind==='draft');setTimeout(fitBoxes,0);try{paintMenus()}catch(e){}try{paintLocsEd()}catch(e){}try{paintHoursEd()}catch(e){}try{paintCardsEd('deals');paintCardsEd('events');paintCardsEd('setm')}catch(e){}try{paintCkEd()}catch(e){}try{paintTidy()}catch(e){}try{paintCkTidy()}catch(e){}try{paintDescTidy()}catch(e){}
+function paintView(){paintMissingSoon();syncLocView();try{paintLoDiff();if(E)paintLoBanner()}catch(e){}dealsIdleAbsorb();if(E)$('form').classList.toggle('drafting',false);setTimeout(fitBoxes,0);try{paintMenus()}catch(e){}try{paintLocsEd()}catch(e){}try{paintHoursEd()}catch(e){}try{paintCardsEd('deals');paintCardsEd('events');paintCardsEd('setm')}catch(e){}try{paintCkEd()}catch(e){}try{paintTidy()}catch(e){}try{paintCkTidy()}catch(e){}try{paintDescTidy()}catch(e){}
   if(!E)return;var d=E.data,tk=todayKey(),v;CUR_STATE=placeState(d);
   paintPick();paintPhotos();paintDup();
   $('undoAll').hidden=!(E.kind==='saved'&&E.snap&&$('form').classList.contains('editall')&&snapPlace(E.data)!==E.snap);
@@ -3786,7 +3786,7 @@ function paintView(){paintMissingSoon();syncLocView();try{paintLoDiff();if(E)pai
   v=$('v-need');v.textContent='';var nr=needRows(d);$('sec-need').hidden=!nr.length;
   nr=nr.filter(function(r){return r.v.some(textNow)}).concat(nr.filter(function(r){return !r.v.some(textNow)}));
   nr.forEach(function(r){v.appendChild(needRowEl(r))});
-  v=$('v-story');if(v){v.textContent='';var sty=d.story||[];if(sty.length){var sul=el('ul','vstory');sty.forEach(function(t){sul.appendChild(el('li',null,t))});v.appendChild(sul)}else v.appendChild(muted('Not set'));var gst=$('g-story'),fm=$('form');if(gst)gst.hidden=!sty.length&&!(E&&(E.kind==='draft'||fm.classList.contains('all-open')||fm.classList.contains('editall')))}
+  v=$('v-story');if(v){v.textContent='';var sty=d.story||[];if(sty.length){var sul=el('ul','vstory');sty.forEach(function(t){sul.appendChild(el('li',null,t))});v.appendChild(sul)}else v.appendChild(muted('Not set'));var gst=$('g-story'),fm=$('form');if(gst)gst.hidden=!sty.length&&!(E&&(fm.classList.contains('all-open')||fm.classList.contains('editall')))}
   v=$('v-time');v.textContent='';if(d.time)v.appendChild(el('p','vtext',cap1(shortTime(d.time))));else v.appendChild(muted('Not set'));var nbt=bookTagEl(d);if(nbt)$('vName').appendChild(nbt);if(d.todo)$('vName').appendChild(todoTagEl(d.todo));var nst=sellTagEl(d);if(nst){$('vName').appendChild(nst)}var nmt=minTagEl(d);if(nmt){$('vName').appendChild(nmt)}
   var ea=d.editedAt||d.ts;$('vAsOf').textContent=ea>1577836800000?'as of '+asOf(ea):'';
   var tdi=todayDealItems(d),vdl=$('vDeal');vdl.hidden=!tdi.length||E.kind==='draft';vdl.textContent='';if(tdi.length){vdl.classList.toggle('multi',tdi.length>1);vdl.setAttribute('aria-label','Deals today');tdi.forEach(function(it){vdl.appendChild(el('span','tdl',it.name+(it.sub?' ('+it.sub+')':'')))})}
@@ -5381,24 +5381,24 @@ function paintDays(){
 // while editing, Address sits right under the name; on the place page it goes back to its own spot
 function placeAddr(editing){$('form').classList.toggle('eorder',!!editing);var a=$('sec-addr'),db=$('dupBar');if(!a||!db)return;if(editing){if(a.parentNode!==db.parentNode||a.previousElementSibling!==db)db.parentNode.insertBefore(a,db.nextSibling);a.classList.add('inname')}else{a.classList.remove('inname');$('slot-addr').appendChild(a)}}
 function setAllOpen(on){paintMissingSoon();
-  placeAddr(on||(E&&E.kind==='draft'));
+  placeAddr(on);
   $('form').classList.toggle('all-open',on);
   Array.prototype.forEach.call(document.querySelectorAll('#form .sec'),function(s){s.classList.toggle('open',on)});
 }
 function showEditor(){
   $('listView').hidden=true;$('editView').hidden=false;
   document.querySelector('.app').classList.add('editing');
-  document.querySelector('.app').classList.toggle('adding',E.kind==='draft');
+  document.querySelector('.app').classList.toggle('adding',false);
   var draft=E.kind==='draft';
   $('saveBtn').hidden=!draft;
   $('delBtn').textContent=draft?'Discard':'Delete place';
   $('delBtn').classList.remove('arm');delArm=0;
   $('edNote').hidden=true;
-  $('form').classList.remove('showempty','editall');setAllOpen(draft);
-  placeAddr(draft);
+  $('form').classList.remove('showempty','editall');setAllOpen(false);
+  placeAddr(false);
   
   setEdState(draft?'Not saved yet':'');
-  setAllOpen(draft);
+  setAllOpen(false);
   paintForm();
   $('editView').querySelector('.scroll').scrollTop=0;
   $('hint').hidden=true;
@@ -5510,6 +5510,8 @@ function touched(){
 }
 $('form').addEventListener('click',function(e){
   var b=e.target.closest('.editbtn');if(!b)return;
+  // info is read only and shown as the place page: Edit opens Paste info
+  if(E&&b.closest('#sec-name')&&!b.dataset.boxes){openPasteInfo('');return}
   if(E&&E.kind==='saved'&&b.closest('#sec-name')){
     // one Edit button: open every section at once
     var on=!$('form').classList.contains('editall');
@@ -5731,7 +5733,6 @@ $('backBtn').addEventListener('click',function(){
 $('saveBtn').addEventListener('click',function(){
   if(!E||E.kind!=='draft')return;
   mvSettle();
-  if(!E.data.price){$('pricePick').classList.add('need');toast('Add a price level first, like Price: $$');openPasteInfo('Price');return}
   var d=E.data;d.name=(d.name||'').trim()||'Untitled place';d.url=d.url.trim();d.ts=Date.now();d.cat=placeColor(d);
   var id='p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   var p=Object.assign({id:id},d),rw=Object.assign({},d.raw||{}),ex=E.extra||{tips:[],deals:[]};
